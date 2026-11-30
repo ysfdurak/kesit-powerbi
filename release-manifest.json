@@ -1,8 +1,9 @@
 {
   "schema": 1,
-  "date": "2026-11-28",
-  "sourceCommit": "fd38799f95ed2059ff488b10a60f8981928388b3",
+  "date": "2026-11-30",
+  "sourceCommit": "5bd88dd26f7edeb9e9288d16def235b4464688a5",
   "checks": [
+    "Radar 30.11: tarih ve filtreler derslerinde Kasım 2026 dilimleyici değişiklikleri; filtreler dersine 1 soru (sona, ilerleme anahtarları kaymaz); lessonval, extval, longest SORUN 0",
     "6 kurtarma kontrolü",
     "443 referans çözüm",
     "Sahte cevap reddi",
@@ -26,16 +27,16 @@
     "553 referans çözüm (newdata)"
   ],
   "files": {
-    "index.html": "6e4634e15ee88aa0e67e768f4703bf0a2db15d16ed34a2a1e98428b6edfbb88c",
-    "kesit.js": "8834946bd814220c96057ee39874610010ce71ff53ab976cd20071d15da9062e",
+    "index.html": "b4ec216bbcb8e7ee6a00b36e5d83d24acf3b7870561997b81a41c5b3806c6aed",
+    "kesit.js": "46ca5531d05cd5adfb788450c43a8d2968dac2866cbce4a4f3ef54f3fdd16717",
     "config.js": "5462cd70d50ac5ddb43b91b99ab64795b2d7b9bece75888f323602f734e83f8b",
-    "sw.js": "f296c624e8d9e9c6eab5fc017455022e084fd81968ee224c2b19be2924dd98a5",
+    "sw.js": "d759037196035c2cc7deb9044f4d3710dcabf698e8ab69e5eb6e96394714b78a",
     "veri/wms-sevkiyat/sevkiyat.csv": "01e1d34773073f013b630a031abb992d5b8b2387e79a77c14caad4733020444a",
     "veri/wms-sevkiyat/BRIF-UAT.md": "6c20ca28f337328b0f2db26ef4b261bd895f9ab16d9926f17dfcc07876d14664",
     "ders/dp600/index.html": "5e7d4e1b80090fd2856c22a5f14b7ece98f688d972b2493472fecdfce99a05ef",
     "ders/fabric-veri-alma/index.html": "0260e2efdc38b42380171e97997ec655f7f098e26c643caa060c87a639598015",
-    "README.md": "2694c92c273cf2176539668b6b396f6a1748460a368b82ca4cf0e097e0188136",
-    "content-manifest.json": "6fbc5e794689418cca51f12a2c3a4f528c5f7bbf459901b9289eadc7f28e9b25",
+    "README.md": "d7292aadb85519002f8f0501952986b7e6c98612e4c1425fc623ec8d433768d4",
+    "content-manifest.json": "d4c0b235ceedb647d75df4cadccd51b18cb9655f97a2d85222f655c6916acd0d",
     "en-tour.js": "08b83c7ae0abb4bb61efec7babafa0518c70030a1a206057fa764ad22c1f3745",
     "vaka/depo/index.html": "2cbd55965d681b63b8a86745ba7ae0a28c05f9b774deda30d74a79f5680c343c",
     "vaka/depo/beklenen.json": "491c33107a7dc22aaa897c1b219a012510b2e224e889e257b2be7a6342a426f3",
