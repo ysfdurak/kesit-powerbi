@@ -9,7 +9,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '26'
       - name: Kaynak betiklerin sözdizimi (derleme kesit.js'i bunlardan üretir)
         run: for f in app/*.js app/build/*.js; do node --check "$f" || exit 1; done
       - run: node tests/recovery.cjs app/recovery.js
