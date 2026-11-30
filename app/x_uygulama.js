@@ -167,4 +167,7 @@ ext('paydas-iletisim', [
 ext('portfoy-kariyer', [
   { t: 'dax', name: 'Portföy Kategori Payı', q: 'Portföy raporunun anlatı ölçüsü: <b>Portföy Kategori Payı</b> = kategorinin [Net Satış]\'ı bütün kategorilerin içindeki payı (Kategoriler filtresini kaldır).', sol: 'DIVIDE([Net Satış], CALCULATE([Net Satış], REMOVEFILTERS(Kategoriler)))', hint: 'DIVIDE([Net Satış], CALCULATE([Net Satış], REMOVEFILTERS(Kategoriler)))' },
 ]);
+ext('filtreler', [
+  { t: 'mc', q: 'Kasım 2026 güncellemesinden sonra <b>yeni</b> bir rapor açıp dilimleyiciye <code>Tarih[Tarih]</code> sütununu koyuyorsun. Ekip ise tüm raporlarda açılır liste stilini istiyor. En doğru yol hangisi?', o: ['Her dilimleyiciyi tek tek açılır listeye çevirmek; tema dilimleyici modunu saklayamaz', 'Açılır liste modunu özel temaya yazmak; eski raporlardaki dilimleyicileri gerekirse varsayılana sıfırlamak', 'Tarih sütununu metne çevirmek; böylece dilimleyici tarih seçici moduna geçmez', 'Hiçbir şey yapmamak; tarih dilimleyicisi yeni ve eski bütün raporlarda zaten açılır liste olarak açılır, mod ayrıca seçilmez'], a: 1, why: 'Kasım 2026\'dan beri yeni raporlarda tarih dilimleyicisi tarih seçici modunda açılır; mevcut raporlar değişmez. Dilimleyicinin varsayılan modu özel temaya yazılabilir, eski bir dilimleyiciye temanın modunu uygulamak için o dilimleyici varsayılana sıfırlanır. Tarihi metne çevirmek sıralamayı ve zaman zekâsını bozar.' }
+]);
 })(window);

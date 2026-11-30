@@ -155,6 +155,14 @@
         "app/build/gh/static/ders/fabric-veri-alma/index.html"
       ],
       "note": "Kalan işler turu: statik ders sayfaları üreteci (build/statik.js), görsel/model kurma için kullanıcı gözüyle inceleme düzeltmeleri, ertelenmiş paket kesit-ek.js (açılış 4,60 MB / gzip 1,41 MB), 41 derse 57 uygulamalı görev (x_uygulama.js). Ayrıntı docs/PROJE_REHBERI.md › 14."
+    },
+    {
+      "date": "2026-11-30",
+      "files": [
+        "app/x_temel.js",
+        "app/x_uygulama.js"
+      ],
+      "note": "Güncellik Radarı 30.11: Kasım 2026 dilimleyici değişiklikleri (tarih seçici varsayılan, liste dilimleyici genel kullanımda, temada varsayılan mod); filtreler dersine 1 soru, x_uygulama sonunda (ilerleme anahtarı ders:sıra, kaymaz)."
     }
   ]
 }

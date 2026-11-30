@@ -18,8 +18,9 @@ ext('tarih', { min: 9, html: `
 <tr><td>DAX sorgu görünümü</td><td>EVALUATE sorgusu yazıp sonucu tablo olarak görürsün; sonuçta sıralama ve filtre yapabilirsin.</td><td>Genel kullanımda</td></tr>
 <tr><td>TMDL görünümü</td><td>Modeli kod olarak okur ve düzenlersin. Artık web'de de var.</td><td>Desktop'ta ve web'de</td></tr>
 <tr><td>Görsel hesaplamalar</td><td>Görselin kendi satırları üzerinde hesap (ör. sıra, kümülatif).</td><td>Mayıs 2026'dan beri genel kullanımda</td></tr>
-<tr><td>Yeni kart, liste ve düğme dilimleyici</td><td>Birden çok değer gösteren kart, görüntülü düğmeler.</td><td>Kullanımda</td></tr>
+<tr><td>Yeni kart, liste ve düğme dilimleyici</td><td>Birden çok değer gösteren kart, görüntülü düğmeler.</td><td>Liste dilimleyici Kasım 2026'da genel kullanıma çıktı</td></tr>
 <tr><td>Modern görsel varsayılanları, Tema bölmesi, tarih seçici dilimleyici</td><td>Yeni raporlar daha sade bir temayla açılır; tarih dilimleyicisinde takvimden seçim.</td><td>Ağustos 2026 güncellemesi</td></tr>
+<tr><td>Tarih seçici artık varsayılan</td><td>Yeni bir raporda dilimleyiciye tarih sütunu koyunca tarih seçici modunda açılır. Eski raporlardaki dilimleyiciler değişmez. Dilimleyicinin varsayılan modu (liste, açılır, döşeme, tarih seçici) özel temaya yazılabilir.</td><td>Kasım 2026 güncellemesi</td></tr>
 <tr><td>Web'de modelleme</td><td>Modeli tarayıcıda düzenlemek; Desktop'u açmadan küçük değişiklikler.</td><td>Kullanımda</td></tr>
 </table></div>
 <div class="warn"><b>Güncel kal</b>Mart 2026 ve öncesindeki Desktop sürümleri Ekim 2026'dan itibaren OneDrive ve SharePoint'e dosya kaydedemez. Kurulum dersinde anlatılan güncelleme yolunu kullan. Özelliklerin durumu sık değişir; bir karar vermeden önce Microsoft'un aylık güncelleme sayfasına bak.</div>
@@ -360,6 +361,13 @@ ext('filtreler', { min: 10, html: `
 <li><b>Kalıcı filtreler:</b> Service’te okuyucunun son seçimleri hatırlanır. Ertesi gün rapor aynı seçimle açılır. Sağ üstteki <b>Varsayılana sıfırla</b> düğmesi senin yayımladığın hâle döner.</li>
 <li><b>Uygula düğmesi:</b> Çok dilimleyicili sayfada her tıklama yeni bir hesap başlatır. İyileştir sekmesindeki sorgu azaltma ayarlarıyla dilimleyicilere ve filtrelere bir <b>Uygula</b> düğmesi eklenir; okuyucu seçimlerini bitirip bir kez hesaplatır.</li>
 <li><b>Yayımlarken seçim kalır:</b> Desktop'ta dilimleyicide 2023'ü seçili bırakıp yayımlarsan okuyucu raporu 2023 ile açar. Yayımlamadan önce dilimleyicileri istediğin başlangıç hâline getir.</li>
+</ul>
+<h2>Dilimleyici modları (Kasım 2026)</h2>
+<p>Dilimleyicinin görünümü <b>Biçim → Dilimleyici ayarları → Stil</b> altında seçilir: dikey liste, açılır liste, döşeme ve tarih sütunu için tarih seçici. Kasım 2026 güncellemesiyle üç şey değişti:</p>
+<ul>
+<li><b>Tarih seçici varsayılan:</b> Yeni raporda dilimleyiciye tarih sütunu koyduğunda tarih seçici modunda açılır: göreli seçim (ör. “son 3 ay”, yenilemeyle ileri kayar), takvim ve kaydırıcı. Mevcut raporlardaki dilimleyiciler olduğu gibi kalır.</li>
+<li><b>Liste dilimleyici genel kullanımda:</b> Seçim kutusu birden çok satıra yayılabilir ve açılır modda biçimlenebilir; uzun ürün adları artık kesilmez.</li>
+<li><b>Varsayılan mod temada:</b> Ekipte herkes aynı dilimleyici stilini kullansın istiyorsan modu özel temaya yaz. Eski bir dilimleyiciye temanın modunu uygulamak için o dilimleyiciyi <b>varsayılana sıfırla</b>.</li>
 </ul>
 <h2>Dilimleyici her şeyi süzmez</h2>
 <p>Filtre ilişkiler üzerinden akar. Bu modelde Hedefler tablosu Tarih ve Kategoriler'e bağlıdır ama kanal bilgisi yoktur. Satislar[Kanal] dilimleyicisinde “Web” seçtiğinde net satış küçülür, [Hedef] ise 1.299.300 ₺ olarak aynı kalır. Bu bir hata değil, hedefin kanal düzeyinde verilmemiş olmasıdır. Okuyucu “Web'in hedefi bu mu?” diye yanlış okumasın diye hedef görselinde kanal etkileşimini <b>Hiçbiri</b> yap ya da başlığa “Hedef kanal ayrımı içermez” yaz. Farklı ayrıntı düzeyleri Hedef ve gerçekleşen dersinde.</p>
