@@ -24,7 +24,7 @@
     "Örnek rapor ayarları, ön koşul sırası, açılış bütçesi ve içerik sayımı"
   ],
   "files": {
-    ".github/workflows/progress-quality.yml": "683a2580d561586edd4b04bff1a7dd2055d0878fcdeeca215cedfad9e6e6a6d0",
+    ".github/workflows/progress-quality.yml": "97fdf48bd6cf4a8a8a0f5fcbe0770f881db868d8199aaf0b38d75f6e7caa0961",
     "app/recovery.js": "bc4837bc0f35c9c14bac78cf9fe794640509662faecc44e67cbd018fc2069914",
     "tests/artifact.cjs": "1ab82740817f37d2934e90f25997c4a6e7d07d50138d538c70de82f27fa0ddfc",
     "tests/newdata.cjs": "3f1b393338743edbf2c8f64a7ded24a0c15673ce9cbcf85028e2e72732fb1aef",
