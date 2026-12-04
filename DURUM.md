@@ -6,7 +6,7 @@ Bu dosya `kaynak` dalında tutulur (`main` derlenmiş sitedir). `tools/durum-kon
 | Alan | Değer |
 |---|---|
 | **Sürüm** | sürüm numarası yok, yayın tarihi `release-manifest.json` içinde |
-| **Son doğrulama** | 2026-12-01 · GitHub proje denetim kaydı (GH-001…038) gözden geçirmesi, CI yeşil |
+| **Son doğrulama** | 2026-12-04 · yeni ders power-bi-mcp: lessonval ve yolval SORUN 0, kurtarma, newdata, vaka ve özet kontrolleri geçti |
 | **Test** | `progress-quality.yml` (ilerleme ve içerik doğrulayıcıları) |
 | **Demo** | https://ysfdurak.github.io/kesit-powerbi/ |
 | **Yayın** | `kaynak` dalı düzenlenir; derlenen site `main` dalına alınır, GitHub Pages yayınlar |
