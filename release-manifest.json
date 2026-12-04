@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "date": "2026-11-30",
-  "sourceCommit": "5bd88dd26f7edeb9e9288d16def235b4464688a5",
+  "date": "2026-12-04",
+  "sourceCommit": "f4b92c86d78b25bc895266ee40c8b13c81e08ffd",
   "checks": [
     "Radar 30.11: tarih ve filtreler derslerinde Kasım 2026 dilimleyici değişiklikleri; filtreler dersine 1 soru (sona, ilerleme anahtarları kaymaz); lessonval, extval, longest SORUN 0",
     "6 kurtarma kontrolü",
@@ -27,22 +27,22 @@
     "553 referans çözüm (newdata)"
   ],
   "files": {
-    "index.html": "b4ec216bbcb8e7ee6a00b36e5d83d24acf3b7870561997b81a41c5b3806c6aed",
-    "kesit.js": "46ca5531d05cd5adfb788450c43a8d2968dac2866cbce4a4f3ef54f3fdd16717",
+    "index.html": "9a29fb449d201812d3ca77adbcf31985ef9aaebba01220f1acbb51ee9bd43f68",
+    "kesit.js": "500f6c7d404641f1730873a67c0fa225fcd9a2702d7f3d02b99bb4703cfd01dc",
     "config.js": "5462cd70d50ac5ddb43b91b99ab64795b2d7b9bece75888f323602f734e83f8b",
-    "sw.js": "d759037196035c2cc7deb9044f4d3710dcabf698e8ab69e5eb6e96394714b78a",
+    "sw.js": "df81e5c5e800a5d3ad36c46bea175af45e4d9aaeb0126d7bed6f706b441ea1e8",
     "veri/wms-sevkiyat/sevkiyat.csv": "01e1d34773073f013b630a031abb992d5b8b2387e79a77c14caad4733020444a",
     "veri/wms-sevkiyat/BRIF-UAT.md": "6c20ca28f337328b0f2db26ef4b261bd895f9ab16d9926f17dfcc07876d14664",
     "ders/dp600/index.html": "5e7d4e1b80090fd2856c22a5f14b7ece98f688d972b2493472fecdfce99a05ef",
     "ders/fabric-veri-alma/index.html": "0260e2efdc38b42380171e97997ec655f7f098e26c643caa060c87a639598015",
-    "README.md": "d7292aadb85519002f8f0501952986b7e6c98612e4c1425fc623ec8d433768d4",
-    "content-manifest.json": "d4c0b235ceedb647d75df4cadccd51b18cb9655f97a2d85222f655c6916acd0d",
+    "README.md": "16502c4c5bee26e0e40e8f803d52e577cb4f6868361f5521ae78cc0ac36637f5",
+    "content-manifest.json": "288e202021ae10f63cc07ccdb3eb93b056f49ab2ac38126cbae79b4386f873e5",
     "en-tour.js": "08b83c7ae0abb4bb61efec7babafa0518c70030a1a206057fa764ad22c1f3745",
     "vaka/depo/index.html": "2cbd55965d681b63b8a86745ba7ae0a28c05f9b774deda30d74a79f5680c343c",
     "vaka/depo/beklenen.json": "491c33107a7dc22aaa897c1b219a012510b2e224e889e257b2be7a6342a426f3",
     "vaka/depo/dax.js": "6d48ab071e7238b5f55d478430a20a639efbabc6f28c6b2dd2c3492bc47422ef",
     "tests/vaka-depo.cjs": "70b57822b845fc2b8583f3c5dd7213b1f1b1eeaaad33590e34a6ed6d309838c1",
-    "sitemap.xml": "1bd1356ff11f546d3da4f45c7147db8c4f5bdad2755b71153dd1e2d4bc83ef15",
+    "sitemap.xml": "0b73d3f389ee13668ac0eb9c38f985c80cc40ce0d5b3db86475f109b3c681fd3",
     ".github/workflows/release-quality.yml": "1debb7405196214f0f0a9009f56ea17605255967e56907238291c77fcd6837dc",
     "ders/hesap-tablolar/index.html": "db77c21e01a545cf32c06a161b044d655881ec9dd190054338790e0835f0d6e1",
     "KALAN-GOREVLER.md": "1e7a93a83bc729a1407068b19b0ede2576380099abd9687aa7ddf1ba856a5b83",
@@ -98,6 +98,19 @@
         "veri/lezzet-kurye-desktop-referans.zip"
       ],
       "note": "Lezzet Kurye Desktop referans raporu gerçek Power BI Desktop'ta (2.159.1231.0) açıldı, yenilendi ve incelendi. Beş kontrol senaryosu tuttu. İlçe tablosundaki PBIR 'active' hatası düzeltildi; kayıt paketin DOGRULAMA.md dosyasında."
+    },
+    {
+      "date": "2026-12-04",
+      "files": [
+        "index.html",
+        "kesit.js",
+        "sw.js",
+        "README.md",
+        "content-manifest.json",
+        "sitemap.xml",
+        "ders/"
+      ],
+      "note": "Yeni ders power-bi-mcp (Power BI ve MCP). kaynak dalı: f4b92c8 (PR #33). Paket ghpack.sh ile üretildi; vaka zip'leri değişmedi."
     }
   ]
 }
