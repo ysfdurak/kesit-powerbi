@@ -31,13 +31,13 @@
     "tests/recovery.cjs": "8a0d3edc552859a896ed179194caec3cb96218113bc4baf05daa93cf42c683d0",
     "NASIL.md": "1aa39bc624c9618fe512d42cdf13c7508d47f66659318ca9f878c1630ff5d000",
     "app/app.js": "e4fb2a6598eea436fecce66a02dffdae40bfa01870e401f2be953ecb8ee26f07",
-    "app/build/build.sh": "3596b8406cbd4fc7e2f7824663a5eee5186fd14ba3480e919f70429d7a821e0c",
+    "app/build/build.sh": "56ef7329efc2a941b1121c069af285058b31be282d43b516e117c20abef065a8",
     "app/build/ghpack.sh": "317def178b07cf7bfdef06997a6ab1e49fdf1d07b810be408928c3ccd8deec15",
     "app/build/readme.js": "fcc263a5325521ec360a6a88ce473e92063cf67e2e2f3e626a52b642f551b4f2",
     "app/build/vdpack.js": "0096cf6a54a363e91f8178826b27292fca2434f6f1870883e208b17da3b17303",
     "app/dax.js": "f1ce71ba715509e860251dfd1ccc9e8ab590e0c54663c773375ab00bef6e93f6",
     "app/denetim.js": "67a24b65724a2744523b51aa31fd3f06a1b25c93ef7f94dec7bc36caebb143ea",
-    "app/index.html": "5b59c2f5987e0620cf9c8c0805e1277efe494711f8f143ee9fcfc807c1543bd6",
+    "app/index.html": "0740402eaf039c83802649054e20744cd2d759d588109dba091f206a62898eaa",
     "app/sync.js": "080cda67761e78b364652c589d640ceacaa83ffd02cecbf079ae0a26703c750a",
     "tests/agentval.js": "76c0c206aa58005920237a2e596fc3756c0f30795b047b5f5f51aa562a5cc94d",
     "tests/arenaval.js": "084fdc8e846097f583a82342a64c6b315985a9b487a5f055df262c148f6fe6e0",
@@ -70,7 +70,7 @@
     "app/certskills.js": "c83e7c1a2af081e5bb65cf7fc9c9f3b5e0cbed9eb6b565969d07c49f787b6ed5",
     "app/examui.js": "1211cb1cc701abe12242bbecebc9dd1d14fcab6bd659e1b2b7c47957be8f9e16",
     "app/x_ileri3.js": "256185c1d62ecbc59eafed856c93cb45e32fdc8c3bb88c8903330e9f62216963",
-    "app/yollar.js": "03a7df041405169a4f13a169021e3b6fd621c384e162f81c6ca7909290f3fd7a",
+    "app/yollar.js": "ad02c3d92c98e2030fcbe3acc3b7966141ce5585b33c21c166c4da9060d0e02a",
     "app/app.css": "d2c054eee3d1e2cf0840aea85e9973c1c14b0da1be011844b67554c5b209dd5d",
     "app/build/style_old.css": "6fb90b3ef6767fb971155787e51f486b3c77af5a67a3f97b1118b7741c505dd0",
     "app/practice.js": "2f3e05fe3edd90ab9a92af7bfd5ebc3777c19d6d0e9ab000e91ca0ff39be659f",
@@ -84,7 +84,8 @@
     "app/build/gh/static/vaka/depo/index.html": "2cbd55965d681b63b8a86745ba7ae0a28c05f9b774deda30d74a79f5680c343c",
     "app/build/gh/static/vaka/depo/beklenen.json": "491c33107a7dc22aaa897c1b219a012510b2e224e889e257b2be7a6342a426f3",
     "app/build/gh/static/tests/vaka-depo.cjs": "70b57822b845fc2b8583f3c5dd7213b1f1b1eeaaad33590e34a6ed6d309838c1",
-    "tests/vaka-depo-kaynak.cjs": "8d23e50973e4ae4ff5d10963881d484dab225e6679e94d7378ab0130ac30f02f"
+    "tests/vaka-depo-kaynak.cjs": "8d23e50973e4ae4ff5d10963881d484dab225e6679e94d7378ab0130ac30f02f",
+    "app/c30.js": "5bbe6c938242fa3ed1136e1efbee0b2ecc452cc5fae4ad83d70ed829f7c124cd"
   },
   "patches": [
     {
@@ -163,6 +164,16 @@
         "app/x_uygulama.js"
       ],
       "note": "Güncellik Radarı 30.11: Kasım 2026 dilimleyici değişiklikleri (tarih seçici varsayılan, liste dilimleyici genel kullanımda, temada varsayılan mod); filtreler dersine 1 soru, x_uygulama sonunda (ilerleme anahtarı ders:sıra, kaymaz)."
+    },
+    {
+      "date": "2026-12-04",
+      "files": [
+        "app/c30.js",
+        "app/yollar.js",
+        "app/build/build.sh",
+        "app/index.html"
+      ],
+      "note": "Güncellik (Google Trends TR: 'power bi mcp' son 12 ayda %300 arttı): yeni ders power-bi-mcp (Power BI Authoring MCP sunucusu yerel/barındırılan, Fabric IQ, izinler, XMLA, kiracı ayarı, güvenli çalışma, Power BI Desktop for Apps notu; Microsoft Learn Aralık 2026). Sıra: yz-dax-denetim'den sonra; Geliştirici, DAX ve DP-600 yollarına eklendi; copilot ve yz-dax-denetim derslerine bağlantı notu. lessonval SORUN 0, yolval SORUN 0."
     }
   ]
 }
