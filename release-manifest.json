@@ -27,7 +27,7 @@
     "553 referans çözüm (newdata)"
   ],
   "files": {
-    "index.html": "9a29fb449d201812d3ca77adbcf31985ef9aaebba01220f1acbb51ee9bd43f68",
+    "index.html": "47b891d355fbfbf1c71cfad28aae2fdfa1d97487c6fb7781648823700098b100",
     "kesit.js": "500f6c7d404641f1730873a67c0fa225fcd9a2702d7f3d02b99bb4703cfd01dc",
     "config.js": "5462cd70d50ac5ddb43b91b99ab64795b2d7b9bece75888f323602f734e83f8b",
     "sw.js": "df81e5c5e800a5d3ad36c46bea175af45e4d9aaeb0126d7bed6f706b441ea1e8",
@@ -111,6 +111,13 @@
         "ders/"
       ],
       "note": "Yeni ders power-bi-mcp (Power BI ve MCP). kaynak dalı: f4b92c8 (PR #33). Paket ghpack.sh ile üretildi; vaka zip'leri değişmedi."
+    },
+    {
+      "date": "2026-12-05",
+      "files": [
+        "index.html"
+      ],
+      "note": "Açılış iletisi dururken #main en az ekran boyu (CSS :has): alt bilgi içerik gelince aşağı itilip sayfayı kaydırmıyor. Lighthouse telefon: CLS 0,429 → 0, puan 57 → 78. Kaynak dalında app/app.css'e de eklendi."
     }
   ]
 }
