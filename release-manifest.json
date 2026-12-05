@@ -71,7 +71,7 @@
     "app/examui.js": "1211cb1cc701abe12242bbecebc9dd1d14fcab6bd659e1b2b7c47957be8f9e16",
     "app/x_ileri3.js": "256185c1d62ecbc59eafed856c93cb45e32fdc8c3bb88c8903330e9f62216963",
     "app/yollar.js": "ad02c3d92c98e2030fcbe3acc3b7966141ce5585b33c21c166c4da9060d0e02a",
-    "app/app.css": "d2c054eee3d1e2cf0840aea85e9973c1c14b0da1be011844b67554c5b209dd5d",
+    "app/app.css": "acbda660e1bde6a7a43fdc95c91759ef789da524760d8e663f68a1442ac4b26e",
     "app/build/style_old.css": "6fb90b3ef6767fb971155787e51f486b3c77af5a67a3f97b1118b7741c505dd0",
     "app/practice.js": "2f3e05fe3edd90ab9a92af7bfd5ebc3777c19d6d0e9ab000e91ca0ff39be659f",
     "app/pages.js": "fb74402bad7e4f12f85b783f765167982e4c848c665b5c3feb717ac49dcb3354",
@@ -174,6 +174,13 @@
         "app/index.html"
       ],
       "note": "Güncellik (Google Trends TR: 'power bi mcp' son 12 ayda %300 arttı): yeni ders power-bi-mcp (Power BI Authoring MCP sunucusu yerel/barındırılan, Fabric IQ, izinler, XMLA, kiracı ayarı, güvenli çalışma, Power BI Desktop for Apps notu; Microsoft Learn Aralık 2026). Sıra: yz-dax-denetim'den sonra; Geliştirici, DAX ve DP-600 yollarına eklendi; copilot ve yz-dax-denetim derslerine bağlantı notu. lessonval SORUN 0, yolval SORUN 0."
+    },
+    {
+      "date": "2026-12-05",
+      "files": [
+        "app/app.css"
+      ],
+      "note": "Açılış iletisi dururken #main en az ekran boyu (CSS :has): alt bilgi içerik gelince aşağı itilip sayfayı kaydırmıyor (canlı CLS 0,429). main dalında yayın yaması #36."
     }
   ]
 }
