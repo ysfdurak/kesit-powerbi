@@ -30,14 +30,14 @@
     "tests/newdata.cjs": "3f1b393338743edbf2c8f64a7ded24a0c15673ce9cbcf85028e2e72732fb1aef",
     "tests/recovery.cjs": "8a0d3edc552859a896ed179194caec3cb96218113bc4baf05daa93cf42c683d0",
     "NASIL.md": "1aa39bc624c9618fe512d42cdf13c7508d47f66659318ca9f878c1630ff5d000",
-    "app/app.js": "e4fb2a6598eea436fecce66a02dffdae40bfa01870e401f2be953ecb8ee26f07",
+    "app/app.js": "669dd79c1ee0f5562ffd866d5720dfae638a05b02384a44591da95747c913a07",
     "app/build/build.sh": "56ef7329efc2a941b1121c069af285058b31be282d43b516e117c20abef065a8",
     "app/build/ghpack.sh": "317def178b07cf7bfdef06997a6ab1e49fdf1d07b810be408928c3ccd8deec15",
     "app/build/readme.js": "fcc263a5325521ec360a6a88ce473e92063cf67e2e2f3e626a52b642f551b4f2",
     "app/build/vdpack.js": "0096cf6a54a363e91f8178826b27292fca2434f6f1870883e208b17da3b17303",
     "app/dax.js": "f1ce71ba715509e860251dfd1ccc9e8ab590e0c54663c773375ab00bef6e93f6",
     "app/denetim.js": "67a24b65724a2744523b51aa31fd3f06a1b25c93ef7f94dec7bc36caebb143ea",
-    "app/index.html": "0740402eaf039c83802649054e20744cd2d759d588109dba091f206a62898eaa",
+    "app/index.html": "0aeafd58cfcf26518344f5670bfe1eae6db5256276c6beed352a379840837cdb",
     "app/sync.js": "080cda67761e78b364652c589d640ceacaa83ffd02cecbf079ae0a26703c750a",
     "tests/agentval.js": "76c0c206aa58005920237a2e596fc3756c0f30795b047b5f5f51aa562a5cc94d",
     "tests/arenaval.js": "084fdc8e846097f583a82342a64c6b315985a9b487a5f055df262c148f6fe6e0",
@@ -181,6 +181,14 @@
         "app/app.css"
       ],
       "note": "Açılış iletisi dururken #main en az ekran boyu (CSS :has): alt bilgi içerik gelince aşağı itilip sayfayı kaydırmıyor (canlı CLS 0,429). main dalında yayın yaması #36."
+    },
+    {
+      "date": "2026-12-05",
+      "files": [
+        "app/app.js",
+        "app/index.html"
+      ],
+      "note": "Ana sayfanın karşılama ve hero bölümleri HTML'de hazır (data-statik); app.js yerlestir() aynı bölümleri yerinde bırakır (mobil LCP)"
     }
   ]
 }

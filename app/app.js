@@ -305,6 +305,29 @@ function mountEx(e, k, onSolved) {
   ED.onChange = v => { P.drafts[k] = v; save(); };
   if (P.ex[k] && P.drafts[k] != null) checkEx(false, true);
 }
+// index.html yeni ziyaretçiye ana sayfanın ilk bölümlerini (karşılama + hero) hazır getirir (data-statik, LCP).
+// İlk çizimde baştan itibaren aynı bölümler üretilirse hazır düğümler yerinde kalır, yalnız arkası eklenir: tarayıcı
+// yeniden çizilen kopyayı "yeni ana içerik" saymaz. Hiçbiri tutmazsa ya da başka sayfa açılıyorsa tümü yeniden çizilir.
+function yerlestir(el, html) {
+  const sw = el.querySelector(':scope > .wrap[data-statik]');
+  if (sw) {
+    sw.removeAttribute('data-statik');
+    const tp = document.createElement('template'); tp.innerHTML = html;
+    const w = tp.content.firstElementChild;
+    const eski = [...sw.children], yeni = w && w.classList.contains('wrap') ? [...w.children] : [];
+    let k = 0;
+    while (k < eski.length && k < yeni.length && eski[k].outerHTML === yeni[k].outerHTML) k++;
+    if (k > 0) {
+      for (const n of [...sw.childNodes]) if (!eski.slice(0, k).includes(n)) n.remove();
+      for (let i = 0; i < k; i++) yeni[i].remove();
+      sw.append(...w.childNodes); w.remove();
+      for (const n of [...el.childNodes]) if (n !== sw) n.remove();
+      el.append(...tp.content.childNodes);
+      return;
+    }
+  }
+  el.innerHTML = html;
+}
 function render() {
   CUR = null; const main = $('#main');
   try {
@@ -312,7 +335,7 @@ function render() {
     let d = VIEWS[S.view];
     if (!d && window.PBI_EK && !window.PBI_EK.hazir) { d = VIEWS.ekbekle; const want = S.view; window.PBI_EK.then(() => { if (S.view === want) render(); }, () => {}); }
     d = d || VIEWS.home;
-    main.innerHTML = d.render(S.id);
+    yerlestir(main, d.render(S.id));
     enhance(main);
     if (d.mount) d.mount(S.id);
     const h1 = main.querySelector('h1'); document.title = (h1 && S.view !== 'home' ? h1.textContent.trim().slice(0, 60) + ' · ' : '') + 'Kesit Power BI';
