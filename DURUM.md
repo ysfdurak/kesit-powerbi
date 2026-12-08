@@ -6,7 +6,7 @@ Bu dosya `kaynak` dalında tutulur (`main` derlenmiş sitedir). `tools/durum-kon
 | Alan | Değer |
 |---|---|
 | **Sürüm** | sürüm numarası yok, yayın tarihi `release-manifest.json` içinde |
-| **Son doğrulama** | 2026-12-04 · yeni ders power-bi-mcp: lessonval ve yolval SORUN 0, kurtarma, newdata, vaka ve özet kontrolleri geçti |
+| **Son doğrulama** | 2026-12-08 · Pages paketinde CSP satır içi betikleri 'unsafe-inline' yerine SHA-256 özetiyle izinli (app/build/ghhead.py üretir, satır içi işleyici varsa paket durur); paket 10 ekranda konsol hatasız · önceki: 2026-12-04 · yeni ders power-bi-mcp: lessonval ve yolval SORUN 0, kurtarma, newdata, vaka ve özet kontrolleri geçti |
 | **Test** | `progress-quality.yml` (ilerleme ve içerik doğrulayıcıları) |
 | **Demo** | https://ysfdurak.github.io/kesit-powerbi/ |
 | **Yayın** | `kaynak` dalı düzenlenir; derlenen site `main` dalına alınır, GitHub Pages yayınlar |

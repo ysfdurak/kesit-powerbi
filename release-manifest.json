@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "date": "2026-11-20",
+  "date": "2026-12-08",
   "baseCommit": "561b9187e4facf2e818f0018e50c4613468c958d",
   "scope": "Bu iyileştirme paketinde değişen dosyalar; tüm ürün için uzman onayı değildir.",
   "checks": [
@@ -37,7 +37,7 @@
     "app/build/vdpack.js": "0096cf6a54a363e91f8178826b27292fca2434f6f1870883e208b17da3b17303",
     "app/dax.js": "f1ce71ba715509e860251dfd1ccc9e8ab590e0c54663c773375ab00bef6e93f6",
     "app/denetim.js": "67a24b65724a2744523b51aa31fd3f06a1b25c93ef7f94dec7bc36caebb143ea",
-    "app/index.html": "0aeafd58cfcf26518344f5670bfe1eae6db5256276c6beed352a379840837cdb",
+    "app/index.html": "9ab20ab24ef9be7c9bcb3945ce0ffb945e3e2b1c7be7d8e033f17399519cd059",
     "app/sync.js": "080cda67761e78b364652c589d640ceacaa83ffd02cecbf079ae0a26703c750a",
     "tests/agentval.js": "76c0c206aa58005920237a2e596fc3756c0f30795b047b5f5f51aa562a5cc94d",
     "tests/arenaval.js": "084fdc8e846097f583a82342a64c6b315985a9b487a5f055df262c148f6fe6e0",
@@ -79,7 +79,7 @@
     "app/inventory.js": "ec9be582b9ed479102089c63a1926bd32dc9e470866c65dad077120a49fd8557",
     "app/portfolio.js": "9e582559e7029ed7890ae9e2622fd66ac8158559edc4da4012819effd2ff4063",
     "app/build/budget.cjs": "89ed8219fbe6792fccef61430b3e2827dc77f8bc6cf04795aada62ad167d02fa",
-    "app/build/ghhead.py": "e2524598fb374f9e8512cb24e9659e5482e5b19e10c328a87f3c69659e897ad9",
+    "app/build/ghhead.py": "064b4f8bbdef82615dd2a3d3171c8c5ee5b0c32ba95bbd28f667fe63fc6adb40",
     "app/build/gh/static/sw.js": "6e224e99d6a55a9edf322b1cee2610d73139789297ad091ed617f837bfb4b65b",
     "app/build/gh/static/vaka/depo/index.html": "2cbd55965d681b63b8a86745ba7ae0a28c05f9b774deda30d74a79f5680c343c",
     "app/build/gh/static/vaka/depo/beklenen.json": "491c33107a7dc22aaa897c1b219a012510b2e224e889e257b2be7a6342a426f3",
