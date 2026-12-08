@@ -25,4 +25,15 @@ s=s.replace('<meta charset="utf-8">', '<meta charset="utf-8">'+csp, 1)
 s=s.replace('<title>Kesit Power BI</title>','<title>Kesit Power BI</title>\n'+meta,1)
 s=s.replace('<script charset="utf-8" src="kesit.js"></script>','<script charset="utf-8" src="kesit.js"></script>\n<script>if(\'serviceWorker\' in navigator && /^https:|^http:\\/\\/localhost/.test(location.href) && !/claude|claudeusercontent/.test(location.host)) window.addEventListener(\'load\',()=>navigator.serviceWorker.register(\'sw.js\').catch(()=>{}),{once:true});</script>',1)
 assert 'vendor/fonts.css' in s and 'og:image' in s and 'serviceWorker' in s
+# CSP: satır içi betikler 'unsafe-inline' yerine SHA-256 özetiyle izinli; satır içi olay işleyicisi varsa paket durur.
+# Aralık 2026 portföy taraması.
+import base64, hashlib
+ozet = []
+for m in re.finditer(r'<script(?![^>]*\bsrc=)(?![^>]*type="application/(?:ld\+)?json")[^>]*>([\s\S]*?)</script>', s):
+    o = "'sha256-" + base64.b64encode(hashlib.sha256(m.group(1).encode('utf-8')).digest()).decode() + "'"
+    if o not in ozet: ozet.append(o)
+isl = re.search(r'<[^>]+\son[a-z]+="', s)
+if isl: raise SystemExit('satır içi olay işleyicisi CSP ile çalışmaz: ' + s[isl.start():isl.start() + 80])
+s = s.replace("script-src 'self' 'unsafe-inline';", "script-src 'self' " + ' '.join(ozet) + ';', 1)
+assert "'unsafe-inline'; style-src" not in s
 open(p,'w',encoding='utf-8').write(s)
