@@ -71,3 +71,7 @@ Try it: https://ysfdurak.github.io/kesit-powerbi/ · Sister apps: [SQL](https://
 Kurumunuzda kullanıyorsanız haber verirseniz sevinirim: kurulumda yardımcı olabilir, kurumunuza özel ihtiyaçları birlikte değerlendirebiliriz. İletişim: iletisim@ysfdurak.com
 
 **English:** the app code is released under [PolyForm Shield 1.0.0](LICENSE.md): individuals, schools and companies may use, change and self-host the app and its content for free; selling them or offering a competing product needs written permission. Lesson content and datasets are under the same licence. Contact: contact@ysfdurak.com
+
+## Kurumda kurulum
+
+Tarayıcıda çalışır; kurum ağındaki herhangi bir web sunucusuna (IIS, nginx) kopyalanması yeter. Kurum paketinde kullanım ölçümü yoktur. Adımlar: [KURULUM.md](KURULUM.md) · paketler: [Sürümler](https://github.com/ysfdurak/kesit-powerbi/releases).
