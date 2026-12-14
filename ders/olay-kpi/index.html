@@ -1,0 +1,75 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Olay günlüğünden KPI: hacim, süre ve oran aileleri | Kesit Power BI</title><meta name="description" content="Sistem kayıtlarını (sipariş, web adımı, destek talebi) vaka, etkinlik ve zaman damgası olarak oku; her KPI’yı üç aileden birine koy: hacim, süre, oran.…"><link rel="canonical" href="https://ysfdurak.github.io/kesit-powerbi/ders/olay-kpi/">
+<meta property="og:type" content="article"><meta property="og:locale" content="tr_TR"><meta property="og:site_name" content="Kesit Power BI"><meta property="og:title" content="Olay günlüğünden KPI: hacim, süre ve oran aileleri"><meta property="og:description" content="Sistem kayıtlarını (sipariş, web adımı, destek talebi) vaka, etkinlik ve zaman damgası olarak oku; her KPI’yı üç aileden birine koy: hacim, süre, oran.…"><meta property="og:url" content="https://ysfdurak.github.io/kesit-powerbi/ders/olay-kpi/"><meta property="og:image" content="https://ysfdurak.github.io/kesit-powerbi/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/vendor/fonts.css"><link rel="stylesheet" href="../statik.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Olay günlüğünden KPI: hacim, süre ve oran aileleri","description":"Sistem kayıtlarını (sipariş, web adımı, destek talebi) vaka, etkinlik ve zaman damgası olarak oku; her KPI’yı üç aileden birine koy: hacim, süre, oran.…","inLanguage":"tr","isAccessibleForFree":true,"learningResourceType":"Ders","educationalLevel":"Orta","url":"https://ysfdurak.github.io/kesit-powerbi/ders/olay-kpi/","isPartOf":{"@type":"Course","name":"Kesit Power BI","url":"https://ysfdurak.github.io/kesit-powerbi/","provider":{"@type":"Person","name":"Yusuf Durak"}}}</script></head>
+<body class="st"><a class="st-skip" href="#icerik">Ana içeriğe geç</a><header class="st-h"><a class="st-b" href="../../">Kesit Power BI</a><nav aria-label="Konum"><a href="../">Tüm dersler</a></nav></header>
+<main id="icerik" class="st-m"><span class="st-e">Orta · Analiz</span><h1>Olay günlüğünden KPI: hacim, süre ve oran aileleri</h1><p class="st-l">Sistem kayıtlarını (sipariş, web adımı, destek talebi) vaka, etkinlik ve zaman damgası olarak oku; her KPI’yı üç aileden birine koy: hacim, süre, oran. Süreyi bitiş dönemine yaz, oranın paydasını doğru seç, küçük paydada sayı gösterme.</p>
+<div class="st-c"><a class="st-p" href="../../#ders-olay-kpi">Uygulamada aç, 6 alıştırmayı çöz</a><span>Ücretsiz, hesap gerekmez, kurulum yok.</span></div>
+<p class="st-not">Bu sayfa dersin okuma sürümüdür. Metin bir kutuyu çalıştırmanı ya da adıma geçmeni söylüyorsa dersi uygulamada aç.</p>
+<article class="panel theory">
+<p>Operasyon raporlarının çoğu aynı kaynaktan beslenir: bir sistemin tuttuğu <b>olay kayıtları</b>. Sipariş verildi, kargoya verildi, teslim edildi; ziyaretçi ürüne baktı, sepete ekledi, ödedi; talep açıldı, yanıtlandı, çözüldü. Bu kayıtlardan onlarca KPI üretilir ve ekipler çoğu zaman aynı soruya farklı sayı getirir. Bu derste her KPI’yı üç aileden birine koymayı öğreneceksin. Aile belli olunca hangi tabloyu sayacağın, hangi tarihe bağlayacağın ve paydanın ne olacağı da belli olur.</p>
+
+<h2>Olay günlüğünün üç sütunu</h2>
+<p>Bir olay günlüğü (event log) en az üç bilgi taşır: <b>vaka</b> (case: hangi iş), <b>etkinlik</b> (activity: ne oldu) ve <b>zaman damgası</b> (ne zaman oldu). Modelde iki hazır örnek var:</p>
+<div class="tbl-wrap"><table>
+<tr><th>Tablo</th><th>Vaka</th><th>Etkinlik</th><th>Zaman</th></tr>
+<tr><td><code>WebOlaylari</code></td><td>ZiyaretciNo</td><td>Adim (Ziyaret → Ürün görüntüleme → Sepete ekleme → Ödeme → Satın alma)</td><td>Tarih, Saat</td></tr>
+<tr><td><code>Satislar</code></td><td>SiparisNo</td><td>Sipariş verildi (Tarih), teslim edildi (TeslimTarihi), son durum (Durum)</td><td>Tarih, TeslimTarihi</td></tr>
+</table></div>
+<p><code>Satislar</code> klasik bir olay günlüğü gibi görünmez: her etkinlik ayrı satır değil, ayrı sütundur. Bu “geniş” biçimdir. Sonuç aynı kalır: bir vakanın iki etkinliği ve aralarındaki süre okunabilir. Destek talepleri (<code>Talepler</code>: açılış Tarih, IlkYanitDk, CozumSaat) de aynı mantıkla okunur.</p>
+
+<h2>Üç aile</h2>
+<div class="tbl-wrap"><table>
+<tr><th>Aile</th><th>Soru</th><th>Örnek</th><th>Hangi tarihe bağlanır?</th></tr>
+<tr><td><b>Hacim</b></td><td>Bu dönemde kaç olay ya da vaka oldu?</td><td>Ziyaretçi sayısı, sipariş sayısı, açılan talep</td><td>Olayın kendi tarihine</td></tr>
+<tr><td><b>Süre</b></td><td>Bir vakada iki etkinlik arası ne kadar sürdü?</td><td>Kargo günü, ilk yanıt süresi, çözüm süresi</td><td>Vakanın <b>bittiği</b> döneme</td></tr>
+<tr><td><b>Oran</b></td><td>Vakaların ne kadarı bir koşulu sağladı?</td><td>Dönüşüm, iptal, zamanında teslim</td><td>Paydanın dönemine</td></tr>
+</table></div>
+<p>Hacim en kolay ailedir: sayılan şeyin dönemi bellidir. Web tarafında ziyaretçi sayısı ölçüsü (<code>[Ziyaretçi]</code>) 2024 için 900 verir.</p>
+<pre class="dax">Satın Alma Adımı =
+CALCULATE(DISTINCTCOUNT(WebOlaylari[ZiyaretciNo]), WebOlaylari[Adim] = "Satın alma")</pre>
+
+<h2>Süre: bitiş dönemine yaz</h2>
+<p>Bir siparişin kargo süresi Aralık’ta verilip Ocak’ta teslim edilen siparişte hangi aya yazılmalı? Sipariş ayına yazarsan son ay hep iyimser görünür: o ay verilen ve uzun süren siparişler henüz teslim edilmemiştir, ortalamaya giremez. Ay kapandıkça sayı “kötüleşir” ve rapor kendi kendine değişir. Bitiş ayına yazarsan ay kapandığında sayı sabit kalır.</p>
+<p>Modelde <code>Satislar[TeslimTarihi]</code> ile <code>Tarih</code> arasında pasif bir ilişki var. Süreyi teslim ayına yazmak için ölçü içinde bu ilişkiyi etkinleştirirsin:</p>
+<pre class="dax">Kargo Günü (Teslim Ayı) =
+CALCULATE(AVERAGE(Satislar[KargoGun]), USERELATIONSHIP(Satislar[TeslimTarihi], Tarih[Tarih]))</pre>
+<p>Aralık 2024’te sipariş ayına göre ortalama 3,48 gün, teslim ayına göre 3,72 gün çıkar. Fark küçük görünür ama yön her ay aynıdır: sipariş ayına yazılan süre son ayda iyimserdir.</p>
+<div class="tip"><b>Medyan da göster</b>Süre dağılımı çoğu zaman sağa çarpıktır: birkaç çok uzun vaka ortalamayı çeker. Ortalamanın yanına <code>MEDIAN</code> koymak “tipik vaka” ile “uç vakalar” ayrımını görünür yapar.</div>
+
+<h2>Oran: paydayı doğru seç</h2>
+<p>Oranın paydası, koşulun <b>uygulanabildiği</b> vakalardır. Dönüşüm oranında payda sitede ilk adımı atan ziyaretçidir; zamanında teslim oranında payda teslim edilmiş siparişlerdir (kargodaki sipariş henüz geç kalmış sayılamaz). Paydayı yanlış seçmek en sık hatadır:</p>
+<div class="tbl-wrap"><table>
+<tr><th>KPI</th><th>Yanlış payda</th><th>Doğru payda</th></tr>
+<tr><td>Ödemeye ulaşma</td><td>Tüm web olayları (satır sayısı)</td><td>Ziyaretçi (farklı ZiyaretciNo)</td></tr>
+<tr><td>Zamanında teslim</td><td>Tüm siparişler (iptaller dahil)</td><td>Kargo günü bilinen siparişler</td></tr>
+<tr><td>İptal oranı</td><td>Teslim edilen siparişler</td><td>Dönemde verilen bütün siparişler</td></tr>
+</table></div>
+<pre class="dax">Ödemeye Ulaşma =
+DIVIDE(
+    CALCULATE(DISTINCTCOUNT(WebOlaylari[ZiyaretciNo]), WebOlaylari[Adim] = "Ödeme"),
+    DISTINCTCOUNT(WebOlaylari[ZiyaretciNo])
+)</pre>
+
+<h2>Küçük paydada sayı gösterme</h2>
+<p>Oran, paydası küçükken çok oynar. 2022’de Giyim kategorisinde 16 sipariş var ve biri iptal: “%6 iptal” yazmak, 15 siparişlik bir başka ayda “%0” ile kıyaslanınca anlamsız bir alarm üretir. Yaygın kural: dönemde en az <b>30 vaka</b> yoksa oranı boş bırak ve satırda vaka sayısını göster. Eşik sabit değildir; ekibinle kararlaştırıp ölçünün açıklamasına yaz.</p>
+<pre class="dax">İptal Oranı (Güvenilir) =
+VAR Vaka = DISTINCTCOUNT(Satislar[SiparisNo])
+VAR Iptal = CALCULATE(DISTINCTCOUNT(Satislar[SiparisNo]), Satislar[Durum] = "İptal")
+RETURN IF(Vaka &gt;= 30, DIVIDE(Iptal, Vaka))</pre>
+<div class="warn"><b>Boş, sıfır değildir</b>Eşiğin altında BLANK döndürmek doğru davranıştır: görsel o satırı gizler ya da boş gösterir. 0 döndürmek “hiç iptal yok” demek olur ve yanlıştır.</div>
+
+<h2>Kontrol listesi</h2>
+<ol>
+<li>KPI hangi aile: hacim, süre, oran?</li>
+<li>Vaka ne (sipariş, ziyaretçi, talep)? Sayım satır değil vaka üzerinden mi (<code>DISTINCTCOUNT</code>)?</li>
+<li>Süreyse bitiş tarihine mi bağlı (pasif ilişki ve <code>USERELATIONSHIP</code>)?</li>
+<li>Oransa payda koşulun uygulanabildiği vakalar mı?</li>
+<li>Paydada en az kaç vaka yoksa sayı gösterilmiyor? Eşik ölçü açıklamasında yazılı mı?</li>
+<li>Aynı KPI’nın tanımı ekipte tek mi (ölçü açıklaması, KPI sözlüğü)?</li>
+</ol>
+<p>Rapor brifi dersinde KPI tanımını yazmayı görmüştün; bu üç soru (aile, tarih, payda) o tanımın matematik kısmıdır.</p>
+</article>
+<div class="st-c"><a class="st-p" href="../../#ders-olay-kpi/1">Alıştırmalara geç (6)</a></div>
+<nav class="st-n" aria-label="Ders sırası"><a href="../eda/">← Keşifçi veri analizi: eksik değer, dağılım, aykırı değer ve korelasyon</a><a href="../analiz-ozellikleri/">Analiz özellikleri ve yapay zekâ görselleri →</a></nav></main>
+<footer class="st-f">Kesit ücretsiz bir eğitim ve portföy projesidir. Veri setleri hayalidir. <a href="/">Kesit ana sayfası</a> · <a href="/vaka/">Nasıl yapıldı</a></footer></body></html>
