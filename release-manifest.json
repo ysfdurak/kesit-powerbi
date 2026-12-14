@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "date": "2026-12-14",
-  "sourceCommit": "481723cb2a3ce0328590614b89f816a6c6f9085e",
+  "sourceCommit": "33256ff07dbf4c8a68f945a77466d7db3a1fa8b1",
   "checks": [
     "Makale önerisi Ö-017: yeni ders olay-kpi (Olay günlüğünden KPI: hacim, süre, oran); 3 DAX + 3 senaryo sorusu; lessonval, exval (497), snip (427), longest, yolval SORUN 0; doğrulayıcı listelerine c29–c31 eklendi (c29–c30 alıştırmaları da artık denetleniyor)",
     "6 kurtarma kontrolü",
