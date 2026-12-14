@@ -70,6 +70,13 @@ if (PBI_CERT_SKILLS.dp600.some(s => !domains.some(d => d[0] === s.d))) fail('DP-
 const SK = PBI_SKILL_LESSON || {}; const ids = Object.keys(SK);
 ids.forEach(k => { const pth = k.startsWith('pl') ? gp('pl300') : gp('dp600'); SK[k].forEach(id => { if (!L[id]) fail('kapsam ' + k + ' ' + id); else if (k.startsWith('pl') && !pth.lessons.includes(id)) fail('PL-300 maddesi yolda olmayan derse bağlı: ' + k + ' ' + id); }); });
 const src = fs.readFileSync(P + 'certskills.js', 'utf8'); (src.match(/\['((?:pl|dp)-\w+)',/g) || []).map(x => x.slice(2, -2)).forEach(k => { if (!SK[k]) fail('kapsam haritasında ders yok: ' + k); });
+// Hata defteri (14 Aralık 2026): doğrulayıcıların ders dosyası listeleri c28'de kalmış, c29–c30 alıştırmaları hiç
+// denetlenmemişti. index.html'deki her ders dosyası (cNN) alıştırma ve kod bloğu doğrulayıcılarının listesinde olmalı.
+const dersDosyalari = files.map(f => f.replace(/\.js$/, '')).filter(f => /^c\d+$/.test(f));
+for (const v of ['exval.js', 'snip.js', 'longest.js']) {
+  const kod = fs.readFileSync(require('path').join(__dirname, v), 'utf8');
+  dersDosyalari.forEach(f => { if (!kod.includes("'" + f + "'")) fail(v + ' ders dosyasını denetlemiyor: ' + f); });
+}
 console.log('yol ' + PBI_PATHS.length + ' ders ' + PBI_LESSONS.length + ' ' + PBI_PATHS.map(p => p.id + ':' + p.lessons.length).join(' '));
 console.log('SORUN ' + bad);
 if (bad) process.exitCode = 1;
