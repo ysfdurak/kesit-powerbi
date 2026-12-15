@@ -78,9 +78,9 @@ Node doğrulayıcıları `tests/` (NASIL.md › Testler). Bu turun örneklem tes
 | audit | Yeni uyarı yok | Önceki dalla birebir aynı 144 satır | ✓ |
 | Tarayıcı 1350 ve 390 px: görsel ve model alıştırması çöz | "Doğru!", konsol hatası yok | Tuttu | ✓ |
 | 158 dersin görev kâğıdı üretimi | Hesaplanamayan görev yok | İlk denemede 2 (tek satırlı hücrede CONFIDENCE.T/NORM.INV hatası); alıştırma düzeltildi, sonra 0 | ✓ |
-| Çalışma paketi Desktop'ta açılır, kontrol değerleri tutar | 15 değer birebir | Yapılmadı | **[doğrulanacak]** (G40) |
+| Çalışma paketi Desktop'ta açılır, kontrol değerleri tutar | 15 değer birebir | 28 Kasım 2026, Windows Power BI Desktop: hepsi birebir | Tamam (G40) |
 
-> **Burada bir test daha yapalım:** Yeni 53 DAX işlevi Excel'in bilinen sonuçlarıyla denetlendi ama Power BI Desktop'la karşılaştırılmadı. G40 turunda en az PPMT, NPER, LINESTX, CONFIDENCE.T, OPENINGBALANCEMONTH ve INFO.VIEW.MEASURES denenmeli.
+> **Burada bir test daha yapalım:** Yeni 53 DAX işlevi Excel'in bilinen sonuçlarıyla denetlendi ve 28 Kasım 2026'da bir örneklem (PPMT, NPER, CONFIDENCE.T, INFO.VIEW.MEASURES) Power BI Desktop'ta da tuttu; kalan işlevler Desktop'ta henüz denenmedi.
 
 ## 8. Bilinen sınırlar ve sonraki adımlar
 
