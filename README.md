@@ -59,7 +59,7 @@ Hata ve önerileri bu deponun [Issues](https://github.com/ysfdurak/kesit-powerbi
 
 The interface and lessons are in Turkish. Add `?lang=en` to the address ([kesit.ysfdurak.com/powerbi/?lang=en](https://kesit.ysfdurak.com/powerbi/?lang=en)) for an English guide that explains each screen.
 
-Try it: https://kesit.ysfdurak.com/powerbi/ · Sister apps: [SQL](https://github.com/ysfdurak/kesit-sql), [Python](https://github.com/ysfdurak/kesit-python), [Statistics](https://github.com/ysfdurak/kesit-istatistik).
+Try it: https://kesit.ysfdurak.com/powerbi/ · Sister apps: [SQL](https://github.com/ysfdurak/kesit-sql), [Python](https://github.com/ysfdurak/kesit-python), [Statistics](https://github.com/ysfdurak/kesit-istatistik), [Excel](https://github.com/ysfdurak/kesit-excel).
 
 ## Sorumluluk notu
 Ücretsiz, ticari olmayan bir eğitim ve portföy projesidir; içerik “olduğu gibi” sunulur. Veri setlerindeki tüm şirketler, kişiler ve kayıtlar hayalidir. Microsoft ile bağlantılı değildir; Microsoft, Power BI, Fabric ve sınav adları Microsoft Corporation'ın markalarıdır. Sınav denemeleri özgün olarak yazılmıştır, gerçek sınav soruları değildir. Uygulamanın verdiği belgeler kendi beyana dayalıdır, Microsoft sertifikası değildir.
