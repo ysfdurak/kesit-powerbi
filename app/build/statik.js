@@ -7,8 +7,8 @@ const APP = path.join(__dirname, '..');
 const files = fs.readFileSync(path.join(__dirname, 'build.sh'), 'utf8').match(/for f in ([^;]+);/)[1].trim().split(/\s+/);
 for (const f of files) { try { require(path.join(APP, f + '.js')); } catch (e) { /* tarayıcıya özgü modüller */ } }
 const OUT = path.resolve(process.argv[2] || '.');
-const SITE = 'https://ysfdurak.github.io/kesit-powerbi/';
-const CSP = "default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; base-uri 'none'; form-action 'none'";
+const SITE = 'https://kesit.ysfdurak.com/powerbi/';
+const CSP = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; base-uri 'none'; form-action 'none'";
 const LV = { temel: 'Temel', orta: 'Orta', ileri: 'İleri' };
 const L = window.PBI_LESSONS, BY = Object.fromEntries(L.map(l => [l.id, l]));
 const tier = l => (window.PBI_TIER || (x => x))((window.PBI_LEVEL_OF || {})[l.id] || l.lv);
@@ -26,7 +26,7 @@ function sayfa(l, i) {
   const lv = LV[tier(l)] || tier(l), n = (l.ex || []).length, url = SITE + 'ders/' + l.id + '/', t = txt(l.title), d = kisa(txt(l.sum)), uzun = txt(l.sum);
   const ld = { '@context': 'https://schema.org', '@type': 'LearningResource', name: t, description: d, inLanguage: 'tr', isAccessibleForFree: true, learningResourceType: 'Ders', educationalLevel: lv, url, isPartOf: { '@type': 'Course', name: 'Kesit Power BI', url: SITE, provider: { '@type': 'Person', name: 'Yusuf Durak' } } };
   const pr = BY[ORDER[i - 1]], nx = BY[ORDER[i + 1]];
-  return '<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="' + CSP + '"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
+  return '<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="' + CSP + '"><script src="../../tasima.js"></script><meta name="viewport" content="width=device-width,initial-scale=1">\n'
     + '<title>' + esc(t) + ' | Kesit Power BI</title><meta name="description" content="' + esc(d) + '"><link rel="canonical" href="' + url + '">\n'
     + '<meta property="og:type" content="article"><meta property="og:locale" content="tr_TR"><meta property="og:site_name" content="Kesit Power BI"><meta property="og:title" content="' + esc(t) + '"><meta property="og:description" content="' + esc(d) + '"><meta property="og:url" content="' + url + '"><meta property="og:image" content="' + SITE + 'og.png"><meta name="twitter:card" content="summary_large_image">\n'
     + '<link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/vendor/fonts.css"><link rel="stylesheet" href="../statik.css"><script type="application/ld+json">' + JSON.stringify(ld).replace(/</g, '\\u003c') + '</script></head>\n'
@@ -48,7 +48,7 @@ function dizin() {
     h += '</ul>';
   }
   const n = ORDER.length;
-  return '<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="' + CSP + '"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Power BI dersleri | Kesit Power BI</title><meta name="description" content="' + n + ' ücretsiz Türkçe Power BI dersi. Kurulum ve hesap gerekmez; tarayıcıda yazarak öğren."><link rel="canonical" href="' + SITE + 'ders/"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/vendor/fonts.css"><link rel="stylesheet" href="statik.css"></head>\n'
+  return '<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="' + CSP + '"><script src="../tasima.js"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Power BI dersleri | Kesit Power BI</title><meta name="description" content="' + n + ' ücretsiz Türkçe Power BI dersi. Kurulum ve hesap gerekmez; tarayıcıda yazarak öğren."><link rel="canonical" href="' + SITE + 'ders/"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/vendor/fonts.css"><link rel="stylesheet" href="statik.css"></head>\n'
     + '<body class="st"><a class="st-skip" href="#icerik">Ana içeriğe geç</a><header class="st-h"><a class="st-b" href="../">Kesit Power BI</a></header><main id="icerik" class="st-m"><h1>Power BI dersleri</h1><p class="st-l">' + n + ' ücretsiz Türkçe ders. Metni burada oku, alıştırmaları uygulamada çöz.</p><div class="st-c"><a class="st-p" href="../">Uygulamayı aç</a></div><div class="st-d">' + h + '</div></main><footer class="st-f"><a href="/">Kesit ana sayfası</a></footer></body></html>';
 }
 ORDER.forEach((id, i) => { const d = path.join(OUT, 'ders', id); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, 'index.html'), sayfa(BY[id], i)); });

@@ -150,7 +150,7 @@ Her dersin konu sayfasında **Desktop'ta çalış** bölümü var. Oradan o ders
 - Kesit'in tarayıcı motoru Microsoft'un motoru değildir. Ölçülerin büyük çoğunluğu iki yerde aynı sonucu verir; farklı bir sonuç görürsen ders sayfasındaki **Sorun bildir** ile yaz.
 - Model, öğretim için küçültülmüş sentetik veridir (Anadolu Market, 2022–2024).
 
-Kaynak: [Kesit Power BI](https://ysfdurak.github.io/kesit-powerbi/) · Yusuf Durak. Veri ve içerik CC BY-NC 4.0, kod PolyForm Shield 1.0.0 kapsamındadır.
+Kaynak: [Kesit Power BI](https://kesit.ysfdurak.com/powerbi/) · Yusuf Durak. Veri ve içerik CC BY-NC 4.0, kod PolyForm Shield 1.0.0 kapsamındadır.
 `);
 for (const f of ['LICENSE.md', 'LICENSE-ICERIK.md']) { const p = path.join(APP, '..', f); if (fs.existsSync(p)) fs.copyFileSync(p, path.join(kok, f)); }
 

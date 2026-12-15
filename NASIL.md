@@ -53,7 +53,7 @@ Beş vaka setinin kaynağı Kesit SQL üreteçleridir (Kesit SQL `NASIL.md` → 
 
 ### Yayın
 
-- **GitHub Pages (`main` dalı):** `sh build/ghpack.sh`, sonra `scratchpad/gh/kesit-powerbi/` içeriğini `main` dalına kopyala ve gönder. Site: https://ysfdurak.github.io/kesit-powerbi/ (Pages ayarı: Settings → Pages → `main` / root).
+- **GitHub Pages (`main` dalı):** `sh build/ghpack.sh`, sonra `scratchpad/gh/kesit-powerbi/` içeriğini `main` dalına kopyala ve gönder. Site: https://kesit.ysfdurak.com/powerbi/ (Pages ayarı: Settings → Pages → `main` / root).
 - **claude.ai artifact (önizleme):** https://claude.ai/artifact/5rutyn2r3dSusYh7p1N1dL — `root: /home/claude/pbi`, `file_path: index.html`, `files`: index.html'deki her script (aynı ad) + `veri/*.b64.txt`. Yetenekler: `downloads`, `db` (kural: `feedback` read/write `interact`), `user`. Eşleme listesini üretmek için:
   ```sh
   cd /home/claude/pbi && python3 -c "import re,json;s=open('index.html').read();m={f:f for f in re.findall(r'src=\"([^\"]+)\"',s)};import glob;[m.update({f:f}) for f in glob.glob('veri/*.b64.txt')];print(json.dumps(m))"
