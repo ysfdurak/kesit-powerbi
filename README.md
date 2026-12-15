@@ -2,7 +2,7 @@
 
 **Sıfırdan işe hazır seviyeye Türkçe Power BI, DAX ve Fabric eğitimi. Kurulum yok, hesap yok.** Tarayıcında çalışan, DAX'ı benzeten bir motorla ölçü yazarsın; her alıştırma anında denetlenir.
 
-**Dene:** https://ysfdurak.github.io/kesit-powerbi/
+**Dene:** https://kesit.ysfdurak.com/powerbi/
 
 ![Alıştırma ekranı](ekran/alistirma.png)
 
@@ -29,7 +29,7 @@
 
 
 ## İngilizce tanıtım turu
-Arayüz Türkçe kalır. İngilizce okuyan ziyaretçi için adresin sonuna `?lang=en` eklenir ([https://ysfdurak.github.io/kesit-powerbi/?lang=en](https://ysfdurak.github.io/kesit-powerbi/?lang=en)): her ekranı anlatan bir rehber paneli ve menü/başlıklarda İngilizce karşılıklar açılır; `?lang=tr` kapatır. Ayrıntı: [INGILIZCE-TUR.md](INGILIZCE-TUR.md).
+Arayüz Türkçe kalır. İngilizce okuyan ziyaretçi için adresin sonuna `?lang=en` eklenir ([https://kesit.ysfdurak.com/powerbi/?lang=en](https://kesit.ysfdurak.com/powerbi/?lang=en)): her ekranı anlatan bir rehber paneli ve menü/başlıklarda İngilizce karşılıklar açılır; `?lang=tr` kapatır. Ayrıntı: [INGILIZCE-TUR.md](INGILIZCE-TUR.md).
 ## Kaynak kod ve yapım
 - Bu dal (`main`) yayınlanan derlenmiş sitedir. Düzenlenebilir kaynak, derleme betikleri ve doğrulayıcılar [`kaynak` dalında](https://github.com/ysfdurak/kesit-powerbi/tree/kaynak); başlangıç noktası `NASIL.md`.
 - **Yapay zekâ kullanımı:** Ürün kararlarını, hedef kitleyi ve kurguyu Yusuf Durak verdi; kod, DAX motoru ve içerik yapay zekâ (Claude) ile geliştirildi ve otomatik denetimlerden geçirildi. Bağımsız kullanıcı testi yapılmadı.
@@ -38,11 +38,11 @@ Arayüz Türkçe kalır. İngilizce okuyan ziyaretçi için adresin sonuna `?lan
 ## Uçtan uca vaka: depo toplama süresi
 Dört Kesit uygulaması tek bir iş sorusunda birleşir: Anadolu Market Gebze deposunda raf düzeni değişti; toplama süresi kısaldı mı, kısaldıysa yaymaya yeter mi? SQL → Python → Power BI → İstatistik. Her adım öncekinin beklenen çıktısıyla başlar ve sonrakini açar; ilerleme tarayıcıda `kesit.vaka.depo` anahtarında ortaktır.
 
-- Bu uygulamadaki adım: [/kesit-powerbi/vaka/depo/](https://ysfdurak.github.io/kesit-powerbi/vaka/depo/). 3. adım: DAX ölçüleriyle kazancı panoda göster. Sayfa `vaka/depo/dax.js` ile çalışır; bu dosya `kesit.js` içindeki DAX motorunun birebir kopyasıdır. `tests/vaka-depo.cjs` hem kopyanın aynılığını hem ölçü sonuçlarını CI'da denetler (`--yaz` kopyayı yeniden üretir).
+- Bu uygulamadaki adım: [/powerbi/vaka/depo/](https://kesit.ysfdurak.com/powerbi/vaka/depo/). 3. adım: DAX ölçüleriyle kazancı panoda göster. Sayfa `vaka/depo/dax.js` ile çalışır; bu dosya `kesit.js` içindeki DAX motorunun birebir kopyasıdır. `tests/vaka-depo.cjs` hem kopyanın aynılığını hem ölçü sonuçlarını CI'da denetler (`--yaz` kopyayı yeniden üretir).
 - Veri ve sayfa üreteci: [ysfdurak.github.io › vaka/depo-kaynak](https://github.com/ysfdurak/ysfdurak.github.io/tree/main/vaka/depo-kaynak). Sayfayı elle düzenleme; üreteçte değiştirip dört depoya yeniden yaz.
 
 ## Kardeş projeler
-Aynı mantıkla hazırlanmış diğer eğitimler: **[Kesit SQL](https://ysfdurak.github.io/kesit-sql/)**, **[Kesit Python](https://ysfdurak.github.io/kesit-python/)**, **[Kesit İstatistik](https://ysfdurak.github.io/kesit-istatistik/)** ve **[Kesit Excel](https://ysfdurak.github.io/kesit-excel/)**. Beş vaka veri seti üç uygulamada satır satır aynıdır. Anadolu Market, Kesit SQL ile aynı şirket ve siparişleri kullanır; Power BI modeli zenginleştirildi.
+Aynı mantıkla hazırlanmış diğer eğitimler: **[Kesit SQL](https://kesit.ysfdurak.com/sql/)**, **[Kesit Python](https://kesit.ysfdurak.com/python/)**, **[Kesit İstatistik](https://kesit.ysfdurak.com/istatistik/)** ve **[Kesit Excel](https://kesit.ysfdurak.com/excel/)**. Beş vaka veri seti üç uygulamada satır satır aynıdır. Anadolu Market, Kesit SQL ile aynı şirket ve siparişleri kullanır; Power BI modeli zenginleştirildi.
 
 ## Geri bildirim
 Hata ve önerileri bu deponun [Issues](https://github.com/ysfdurak/kesit-powerbi/issues) sayfasına yazabilirsin. Uygulamadaki “Sorun bildir” ve “Bu ders hakkında geri bildirim” düğmeleri ders adı dolu bir kayıt açar.
@@ -57,9 +57,9 @@ Hata ve önerileri bu deponun [Issues](https://github.com/ysfdurak/kesit-powerbi
 - 262 PL-300 and DP-600 question-bank items, 185 interview questions, DAX Playground, Power Query Lab, Measure Lab and DAX Arena.
 - Progress stays in the browser and can be backed up to a file.
 
-The interface and lessons are in Turkish. Add `?lang=en` to the address ([ysfdurak.github.io/kesit-powerbi/?lang=en](https://ysfdurak.github.io/kesit-powerbi/?lang=en)) for an English guide that explains each screen.
+The interface and lessons are in Turkish. Add `?lang=en` to the address ([kesit.ysfdurak.com/powerbi/?lang=en](https://kesit.ysfdurak.com/powerbi/?lang=en)) for an English guide that explains each screen.
 
-Try it: https://ysfdurak.github.io/kesit-powerbi/ · Sister apps: [SQL](https://github.com/ysfdurak/kesit-sql), [Python](https://github.com/ysfdurak/kesit-python), [Statistics](https://github.com/ysfdurak/kesit-istatistik).
+Try it: https://kesit.ysfdurak.com/powerbi/ · Sister apps: [SQL](https://github.com/ysfdurak/kesit-sql), [Python](https://github.com/ysfdurak/kesit-python), [Statistics](https://github.com/ysfdurak/kesit-istatistik).
 
 ## Sorumluluk notu
 Ücretsiz, ticari olmayan bir eğitim ve portföy projesidir; içerik “olduğu gibi” sunulur. Veri setlerindeki tüm şirketler, kişiler ve kayıtlar hayalidir. Microsoft ile bağlantılı değildir; Microsoft, Power BI, Fabric ve sınav adları Microsoft Corporation'ın markalarıdır. Sınav denemeleri özgün olarak yazılmıştır, gerçek sınav soruları değildir. Uygulamanın verdiği belgeler kendi beyana dayalıdır, Microsoft sertifikası değildir.
