@@ -7,7 +7,7 @@ const X = window.PBI_DAX, V = window.PBIViz, MODEL = window.PBI_MODEL, CHK = win
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const CFG0 = window.KESIT_CONFIG || {};
-const SITE = { home: CFG0.homeUrl || 'https://ysfdurak.github.io/', sql: CFG0.sqlUrl || 'https://ysfdurak.github.io/kesit-sql/', pbi: CFG0.pbiUrl || 'https://ysfdurak.github.io/kesit-powerbi/', python: CFG0.pythonUrl || 'https://ysfdurak.github.io/kesit-python/', stat: CFG0.statUrl || 'https://ysfdurak.github.io/kesit-istatistik/', excel: CFG0.excelUrl || 'https://ysfdurak.github.io/kesit-excel/' };
+const SITE = { home: CFG0.homeUrl || 'https://kesit.ysfdurak.com/', sql: CFG0.sqlUrl || 'https://kesit.ysfdurak.com/sql/', pbi: CFG0.pbiUrl || 'https://kesit.ysfdurak.com/powerbi/', python: CFG0.pythonUrl || 'https://kesit.ysfdurak.com/python/', stat: CFG0.statUrl || 'https://kesit.ysfdurak.com/istatistik/', excel: CFG0.excelUrl || 'https://kesit.ysfdurak.com/excel/' };
 const REPO_URL = (CFG0.author && CFG0.author.repo) || 'https://github.com/ysfdurak/kesit-powerbi';
 const SQL_URL = SITE.sql;
 
@@ -65,7 +65,7 @@ const P = sanitize(load());
 if (P.placement) { P.placement = TIER(P.placement); if (LVI(P.placement) < 0) P.placement = null; }
 let saveT = null;
 let STORE_OK = true, storeWarned = false;
-/* Ana sayfanın (ysfdurak.github.io) okuduğu özet: yalnız geçerli ders kimlikleri sayılır */
+/* Ana sayfanın (kesit.ysfdurak.com) okuduğu özet: yalnız geçerli ders kimlikleri sayılır */
 function writeOzet() { try { KESIT_STORAGE.setItem('kesit.ozet.pbi', JSON.stringify({ bitti: Object.keys(P.done || {}).filter(k => LMAP[k]).length, toplam: LESSONS.length, alistirma: Object.keys(P.ex || {}).filter(k => P.ex[k]).length })); } catch (e) {} }
 function save() { if (KESIT_STORAGE.isBlocked()) return; clearTimeout(saveT); saveT = setTimeout(() => { P._ts = Date.now(); writeOzet(); try { KESIT_STORAGE.setItem(KEY, JSON.stringify(P)); STORE_OK = true; } catch (e) { STORE_OK = false; if (!storeWarned) { storeWarned = true; toast('Tarayıcın ilerlemeyi kaydetmeye izin vermiyor (gizli pencere ya da dolu depolama). Profil sayfasından ilerlemeni dosya olarak indirebilirsin.'); } } try { window.dispatchEvent(new CustomEvent('pbi-saved')); } catch (e) {} }, 150); }
 function flushSave() { if (KESIT_STORAGE.isBlocked()) return; clearTimeout(saveT); P._ts = Date.now(); writeOzet(); try { KESIT_STORAGE.setItem(KEY, JSON.stringify(P)); } catch (e) {} }

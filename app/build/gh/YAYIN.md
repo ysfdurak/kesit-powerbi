@@ -20,7 +20,7 @@
 ## 2. Sayfayı aç
 1. Depoda **Settings → Pages**.
 2. **Source:** *Deploy from a branch* · **Branch:** `main`, klasör `/ (root)` → **Save**.
-3. 1–2 dakika sonra sayfanın üstünde adres çıkar: `https://ysfdurak.github.io/kesit-powerbi/`. Aç; karşılama ekranındaki üç kapı görünmeli.
+3. 1–2 dakika sonra sayfanın üstünde adres çıkar: `https://kesit.ysfdurak.com/powerbi/`. Aç; karşılama ekranındaki üç kapı görünmeli.
 
 ## 3. Kendi bilgilerini yaz
 Depoda `config.js` dosyasını aç → sağ üstteki kalem simgesi (**Edit**) → `author` alanlarını doldur → **Commit changes**. Bir iki dakika içinde siteye yansır. Doldurmayı unutma:

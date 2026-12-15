@@ -13,7 +13,7 @@ add('fabric-hazirlama', {
 <div class="note"><b>Tarayıcı sınırı</b>Bu uygulama T-SQL, PySpark ya da KQL çalıştırmaz. Bu üç derste ödevleri gerçek Fabric’te yaparsın, sonucu aşağıdaki beklenen değerlerle karşılaştırırsın. Alıştırmalar ise kavramı ve DAX karşılığını denetler.</div>
 
 <h2>Deneme kapasitesi</h2>
-<p>Fabric deneme kapasitesi (trial) 60 gün sürer ve F4 ya da F64 olarak açılır. Fabric ana sayfasındaki hesap menüsünden <b>Start trial</b> ile başlatılır ya da sahibi olduğun bir çalışma alanında Fabric öğesi oluşturmaya çalışınca önerilir. Uygunluk kuruluşun kiracı ayarlarına, lisansa ve bölgeye bağlıdır; garanti değildir. Açamazsan SQL bölümlerini <a href="https://ysfdurak.github.io/kesit-sql/">Kesit SQL</a>’de, Power Query bölümlerini Power BI Desktop’ta çalış; kısayol ve işlem hattı adımlarını yalnızca oku.</p>
+<p>Fabric deneme kapasitesi (trial) 60 gün sürer ve F4 ya da F64 olarak açılır. Fabric ana sayfasındaki hesap menüsünden <b>Start trial</b> ile başlatılır ya da sahibi olduğun bir çalışma alanında Fabric öğesi oluşturmaya çalışınca önerilir. Uygunluk kuruluşun kiracı ayarlarına, lisansa ve bölgeye bağlıdır; garanti değildir. Açamazsan SQL bölümlerini <a href="https://kesit.ysfdurak.com/sql/">Kesit SQL</a>’de, Power Query bölümlerini Power BI Desktop’ta çalış; kısayol ve işlem hattı adımlarını yalnızca oku.</p>
 
 <h2>Önce karar: kopyala mı, yerinde mi eriş?</h2>
 <div class="tbl-wrap"><table>
@@ -61,7 +61,7 @@ add('fabric-veri-alma', {
   title: 'Ambar ödevi: T-SQL ile yıldız şema, görünüm ve saklı yordam',
   sum: 'Lakehouse’tan ambara CTAS ile taşımak, türü açıkça vermek, iptalleri ayıklayan görünüm, yükleme yordamı ve MERGE tuzakları; sonuçları beklenen değerlerle karşılaştır.',
   body: `
-<p>Sınavdaki <b>Transform data</b> maddeleri (görünüm, fonksiyon, saklı yordam, yıldız şema, birleştirme, tür dönüşümü) ambar üzerinde T-SQL ile sorulur. Bu ödev önceki dersteki <code>AnadoluLH</code> lakehouse’unu kullanır. SQL’in kendisi eksikse aynı şirketin verisiyle <a href="https://ysfdurak.github.io/kesit-sql/">Kesit SQL</a>’de çalış: <code>JOIN</code>, <code>GROUP BY</code> ve pencere fonksiyonları orada alıştırmalı anlatılıyor.</p>
+<p>Sınavdaki <b>Transform data</b> maddeleri (görünüm, fonksiyon, saklı yordam, yıldız şema, birleştirme, tür dönüşümü) ambar üzerinde T-SQL ile sorulur. Bu ödev önceki dersteki <code>AnadoluLH</code> lakehouse’unu kullanır. SQL’in kendisi eksikse aynı şirketin verisiyle <a href="https://kesit.ysfdurak.com/sql/">Kesit SQL</a>’de çalış: <code>JOIN</code>, <code>GROUP BY</code> ve pencere fonksiyonları orada alıştırmalı anlatılıyor.</p>
 
 <h2>T-SQL ile yükleme seçenekleri</h2>
 <div class="tbl-wrap"><table>

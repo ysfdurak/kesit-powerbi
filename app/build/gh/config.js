@@ -1,7 +1,7 @@
 /* Kesit Power BI yapılandırması — yayından sonra yalnızca bu dosyayı düzenlemen yeterli (kaynak dalında app/build/gh/YAYIN.md). Boş bırakılan özellik görünmez. */
 window.KESIT_CONFIG = {
   /* Sitenin adresi (paylaşım önizlemesinde kullanılır). */
-  siteUrl: 'https://ysfdurak.github.io/kesit-powerbi/',
+  siteUrl: 'https://kesit.ysfdurak.com/powerbi/',
 
   /* Hakkında sayfasında görünür. */
   author: {
@@ -17,12 +17,12 @@ window.KESIT_CONFIG = {
   license: '',           // boşsa: kod ve içerik PolyForm Shield 1.0.0
 
   /* Kesit ailesi (menünün altındaki bağlantılar). */
-  homeUrl: 'https://ysfdurak.github.io/',
-  sqlUrl: 'https://ysfdurak.github.io/kesit-sql/',
-  pbiUrl: 'https://ysfdurak.github.io/kesit-powerbi/',
-  pythonUrl: 'https://ysfdurak.github.io/kesit-python/',
-  statUrl: 'https://ysfdurak.github.io/kesit-istatistik/',
-  excelUrl: 'https://ysfdurak.github.io/kesit-excel/',
+  homeUrl: 'https://kesit.ysfdurak.com/',
+  sqlUrl: 'https://kesit.ysfdurak.com/sql/',
+  pbiUrl: 'https://kesit.ysfdurak.com/powerbi/',
+  pythonUrl: 'https://kesit.ysfdurak.com/python/',
+  statUrl: 'https://kesit.ysfdurak.com/istatistik/',
+  excelUrl: 'https://kesit.ysfdurak.com/excel/',
 
   /* Boşsa geri bildirim GitHub Issues'a gider. Form kullanılacaksa adresi buraya yaz: {ders} yazan yere ders adı gelir (kaynak dalında YAYIN.md, adım 4). */
   feedbackFormUrl: '',
