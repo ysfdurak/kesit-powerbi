@@ -37,7 +37,7 @@ function sayfa(l, i) {
     + '<article class="panel theory">' + govde(l.body) + '</article>\n'
     + (n ? '<div class="st-c"><a class="st-p" href="../../#ders-' + l.id + '/1">Alıştırmalara geç (' + n + ')</a></div>\n' : '')
     + '<nav class="st-n" aria-label="Ders sırası">' + (pr ? '<a href="../' + pr.id + '/">← ' + esc(txt(pr.title)) + '</a>' : '<span></span>') + (nx ? '<a href="../' + nx.id + '/">' + esc(txt(nx.title)) + ' →</a>' : '<span></span>') + '</nav></main>\n'
-    + '<footer class="st-f">Kesit ücretsiz bir eğitim ve portföy projesidir. Veri setleri hayalidir. <a href="/">Kesit ana sayfası</a> · <a href="/vaka/">Nasıl yapıldı</a></footer></body></html>';
+    + '<footer class="st-f">Kesit ücretsiz bir eğitim ve portföy projesidir. Veri setleri hayalidir. <a href="/">Kesit ana sayfası</a></footer></body></html>';
 }
 function dizin() {
   let h = '';
