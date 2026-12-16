@@ -77,7 +77,7 @@
     "app/pages.js": "fb74402bad7e4f12f85b783f765167982e4c848c665b5c3feb717ac49dcb3354",
     "app/dashcore.js": "c0ca140a9bbd4f6f22cdb68b85aa2b111a3552fbddca9bf7289e5ddf396149e5",
     "app/inventory.js": "ec9be582b9ed479102089c63a1926bd32dc9e470866c65dad077120a49fd8557",
-    "app/portfolio.js": "9e582559e7029ed7890ae9e2622fd66ac8158559edc4da4012819effd2ff4063",
+    "app/portfolio.js": "bd3884e93ddda7f38787a87a93d4e74e4afb55d20a6fe8d77b5234c523a6cd12",
     "app/build/budget.cjs": "89ed8219fbe6792fccef61430b3e2827dc77f8bc6cf04795aada62ad167d02fa",
     "app/build/ghhead.py": "ae8390c35e2736c7adf644554e21fd301bcd4bbbdaa0be6d5afbf820ee00ac4c",
     "app/build/gh/static/sw.js": "92fa6bc3c8ad0a8c10912ce0a18fb630fad94cdb36db536a71bdd1bc7d9f1994",
