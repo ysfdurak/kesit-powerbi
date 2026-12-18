@@ -17,11 +17,13 @@ function sliceCol(t, grid) {
 /* Ortadan, bitişik olmayan iki değer: uçlardaki boş ya da ilk sıradaki değerler farkı gizlemesin */
 const pickTwo = d => { const n = d.length; let a = Math.floor(n / 2), b = Math.min(n - 1, a + 2); if (a === b) a = Math.max(0, a - 1); return [d[a], d[b]]; };
 const fmtVals = v => v.map(x => String(x)).join(', ');
-/* ALL ↔ ALLSELECTED, HASONEVALUE ↔ ISINSCOPE gibi farklar yalnız dilimleyici varken görünür: çözümde geçen sütuna göre gizli test üret */
+/* ALL ↔ ALLSELECTED, HASONEVALUE ↔ ISINSCOPE gibi farklar yalnız dilimleyici varken görünür: çözümde geçen sütuna göre gizli test üret.
+   Alıştırma toplamı göstermiyorsa (noTotal) gizli test de toplamı karşılaştırmaz: yoksa RANKX ile RANK'ın toplam satırındaki
+   (görselde olmayan) farkı doğru çözümü "gizli test başarısız" yapıyordu (ön test 18 Aralık 2026). */
 function autoHidden(e) {
   if (!e || e.t !== 'dax' || e.noAutoHidden) return [];
   const sol = String(e.sol || ''), grid = e.grid || DEFAULT_GRID, out = [], seen = new Set();
-  const add = (t, c, vals, why) => { const k = t + '|' + c + '|' + vals.join('|'); if (seen.has(k) || vals.length < 1) return; seen.add(k); out.push({ slicers: [{ t, c, values: vals }], label: 'dilimleyicide ' + t + '[' + c + '] = ' + fmtVals(vals) + ' seçiliyken', noTotal: false, why, auto: true }); };
+  const add = (t, c, vals, why) => { const k = t + '|' + c + '|' + vals.join('|'); if (seen.has(k) || vals.length < 1) return; seen.add(k); out.push({ slicers: [{ t, c, values: vals }], label: 'dilimleyicide ' + t + '[' + c + '] = ' + fmtVals(vals) + ' seçiliyken', noTotal: !!e.noTotal, why, auto: true }); };
   const rmv = /\b(ALLSELECTED|ALL|REMOVEFILTERS|ALLEXCEPT)\s*\(/g; let m;
   const WHY = 'Filtre kaldırma kapsamı: ALL dilimleyiciyi de siler, ALLSELECTED korur.';
   while ((m = rmv.exec(sol))) {

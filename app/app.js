@@ -63,7 +63,7 @@ function mergePilot(a, b) {
 }
 const P = sanitize(load());
 if (P.placement) { P.placement = TIER(P.placement); if (LVI(P.placement) < 0) P.placement = null; }
-let saveT = null;
+let saveT = null, RESET_ESKI = null;
 let STORE_OK = true, storeWarned = false;
 /* Ana sayfanın (kesit.ysfdurak.com) okuduğu özet: yalnız geçerli ders kimlikleri sayılır */
 function writeOzet() { try { KESIT_STORAGE.setItem('kesit.ozet.pbi', JSON.stringify({ bitti: Object.keys(P.done || {}).filter(k => LMAP[k]).length, toplam: LESSONS.length, alistirma: Object.keys(P.ex || {}).filter(k => P.ex[k]).length })); } catch (e) {} }
@@ -75,6 +75,17 @@ let actAt = Date.now(), actSn = 0;
 setInterval(() => { if (document.visibilityState !== 'visible' || Date.now() - actAt > 60000) return; actSn += 15; if (actSn >= 60) { actSn -= 60; P.pilot.aktifDk++; save(); } }, 15000);
 document.addEventListener('pbi-lesson-done', ev => { const id = ev.detail && ev.detail.id; if (id && !P.pilot.dersBitis[id]) { P.pilot.dersBitis[id] = new Date().toISOString(); save(); } });
 window.addEventListener('pagehide', flushSave); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushSave(); });
+/* Aynı tarayıcıda iki sekme: öbür sekmenin kaydı bu sekmenin belleğine birleştirilir (PBI_SYNC.merge: hiçbir şey silinmez).
+   Yoksa son yazan sekme (sekme gizlenirken flushSave de yazar) öbüründe çözülen alıştırmaları silerdi. Birleştirme kendi başına
+   yazmaz; öbür sekmede ilerleme sıfırlandıysa (sifirlandi daha yeni) sıfırlama benimsenir. Ön test 18 Aralık 2026. */
+window.addEventListener('storage', ev => {
+  if (ev.key !== KEY || !ev.newValue || KESIT_STORAGE.isBlocked() || !window.PBI_SYNC) return;
+  let o; try { o = JSON.parse(ev.newValue); } catch (x) { return; } if (kindOf(o) !== 'object') return;
+  const sifir = (+o.sifirlandi || 0) > (+P.sifirlandi || 0);
+  const n = sanitize(sifir ? o : window.PBI_SYNC.merge(P, o)); if (!sifir && (+o.sifirlandi || 0) > 0) n.sifirlandi = Math.max(+P.sifirlandi || 0, +o.sifirlandi);
+  Object.keys(P).forEach(k => { delete P[k]; }); Object.assign(P, n); writeOzet();
+  if (sifir) render(); else try { renderStats(); } catch (x) { /* yan çubuk yoksa geç */ }
+});
 /* Dışarıdan gelen ilerlemeyi (dosya ya da bulut) yerine koy */
 function replaceProgress(o) { const n = sanitize(o); Object.keys(P).forEach(k => { delete P[k]; }); Object.assign(P, n); writeOzet(); try { KESIT_STORAGE.setItem(KEY, JSON.stringify(P)); } catch (e) {} render(); }
 const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -937,7 +948,9 @@ document.addEventListener('click', ev => {
     scrollBelowTopbar(shell);
     return;
   }
-  if (act === 'reset-ed') { const e = curX().e; ED.set(e.start || (e.t === 'query' ? 'EVALUATE\n' : '')); $('#out').innerHTML = ''; return; }
+  /* Baştan başla geri alınabilir (hata defteri: kullanıcının yazdığını değiştiren düğme sorar ya da geri alınır) */
+  if (act === 'reset-ed') { const e = curX().e, bas = e.start || (e.t === 'query' ? 'EVALUATE\n' : ''), eski = ED.get(); ED.set(bas); RESET_ESKI = eski.trim() && eski !== bas ? eski : null; $('#out').innerHTML = RESET_ESKI ? '<div class="msg info" role="status"><b>Editör başa döndü</b> <button class="btn sm" data-act="reset-undo">Geri al</button></div>' : ''; return; }
+  if (act === 'reset-undo') { if (RESET_ESKI !== null) ED.set(RESET_ESKI); RESET_ESKI = null; $('#out').innerHTML = ''; return; }
   if (act === 'read-done') { const l = LMAP[S.id]; if (!P.done[l.id]) { P.done[l.id] = true; addXP(5); save(); try { document.dispatchEvent(new CustomEvent('pbi-lesson-done', { detail: { id: l.id, title: l.title } })); } catch (e) {} } render(); return; }
   if (act === 'st-run') return submitDax(studioRun, 'stOut');
   if (act === 'st-clear') { SED.set(''); $('#stOut').innerHTML = ''; return; }
@@ -947,7 +960,7 @@ document.addEventListener('click', ev => {
   if (act === 'test-again') { T = newTest(); render(); return; }
   if (act === 'test-clear') { P.placement = null; save(); toast('Atlama kaldırıldı: dersler yine sırayla önerilir.'); render(); return; }
   if (act === 'reset-ask') { $('#resetBox').innerHTML = '<span class="muted" style="font-size:.85rem">Tüm ilerleme, XP ve kayıtlı ölçüler silinecek.</span><button class="btn sm" data-act="reset-yes">Evet, sıfırla</button><button class="btn sm ghost" data-act="reset-no">Vazgeç</button>'; return; }
-  if (act === 'reset-yes') { Object.keys(P).forEach(k => delete P[k]); Object.assign(P, FRESH()); save(); toast('İlerleme sıfırlandı'); render(); return; }
+  if (act === 'reset-yes') { Object.keys(P).forEach(k => delete P[k]); Object.assign(P, FRESH(), { sifirlandi: Date.now() }); save(); toast('İlerleme sıfırlandı'); render(); return; }
   if (act === 'reset-no') { render(); return; }
 });
 document.addEventListener('keydown', ev => {
