@@ -150,7 +150,9 @@ function dataIssue(e, measures, src) {
     catch(er){return 'Yeni veri denetimi bu görev için tamamlanamadı. Başarı kaydedilmedi; sorunu geri bildirimle iletebilirsin.';}
     try {
       const mine=e.t==='query'?eng.runQuery(measures,src):grid(eng,eng.stripDef(src).expr);
-      const ok=e.t==='query'?compareQuery(mine,ref,e,src).ok:deepEq(mine,ref);
+      /* Tur 2 (19 Aralık 2026): ana denetim gibi beklenen satırlara göre karşılaştır. Önceden tam eşitlik isteniyordu; ilişkiden doğan
+         boş üye satırı (ör. DATESBETWEEN ile boş yıl satırı) fazladan geldiğinde doğru çözüm "sabitleme" suçlamasıyla reddediliyordu. */
+      const ok=e.t==='query'?compareQuery(mine,ref,e,src).ok:ref.every((G,gi)=>gi===0&&!e.noTotal?deepEq(mine[0],G):G.every(([k,v])=>{const m=(mine[gi]||[]).find(x=>String(x[0])===String(k)&&(x[0]===null)===(k===null));return !!m&&eq(m[1],v);}));
       if(!ok)return 'Görünen sonuç doğru, fakat satış tutarları veya satır sayısı değiştiğinde sonuç ayrışıyor. Görünen değerleri sabitlemek yerine veriden hesapla.';
     }catch(er){return 'İfaden yeni veri senaryosunda hesaplanamadı. Görünen veriye özel sabitleri ve varsayımları kontrol et.';}
   }
