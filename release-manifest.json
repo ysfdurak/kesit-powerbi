@@ -30,7 +30,7 @@
     "tests/newdata.cjs": "3f1b393338743edbf2c8f64a7ded24a0c15673ce9cbcf85028e2e72732fb1aef",
     "tests/recovery.cjs": "8a0d3edc552859a896ed179194caec3cb96218113bc4baf05daa93cf42c683d0",
     "NASIL.md": "8adb272d813833f6d7abcdaf3fdf252cf4e5993861a6ac09c6fb1056993d5d9c",
-    "app/app.js": "b61ffd64a8f6cba22e63440e58aaad4e3fca01779f7fbe30303438efae291981",
+    "app/app.js": "e9eb9d70bf3dca10ae686aa04466173948829e51c0c365ba7f15325759ce8aff",
     "app/build/build.sh": "23d283c09546373c498c0c2910514dedb52fcf002a51c28a5d3344731c58e171",
     "app/build/ghpack.sh": "317def178b07cf7bfdef06997a6ab1e49fdf1d07b810be408928c3ccd8deec15",
     "app/build/readme.js": "52341f14ffbed848253ba20dd6bf0f41914c7dba3041824716eef6a7dfa77ed2",
