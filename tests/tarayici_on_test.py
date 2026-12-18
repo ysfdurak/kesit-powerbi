@@ -1,0 +1,79 @@
+"""Tarayıcı ön test denetimleri (ön test 18 Aralık 2026). Çalıştırma: python3 tests/tarayici_on_test.py [klasör]
+(varsayılan: kaynak dalında app/, main'de depo kökü). Playwright Chromium ister.
+1) İki sekme: bir sekmenin kaydı öbüründe çözülen alıştırmayı silmemeli (eskiden son yazan kazanıyordu).
+2) Baştan başla: yazılan ölçü sorulmadan siliniyordu; artık "Geri al" ile geri gelir.
+3) Gizli test: toplam satırı gösterilmeyen alıştırmada gizli test toplamı da karşılaştırıyordu; RANKX(ALLSELECTED(...)) gibi
+   sonucu doğru çözüm "Gizli test başarısız" ve yanlış gerekçe ("ALL dilimleyiciyi de siler") alıyordu."""
+import functools, http.server, json, os, sys, threading
+from playwright.sync_api import sync_playwright
+
+DEPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+KOK = sys.argv[1] if len(sys.argv) > 1 else (DEPO + '/app' if os.path.isfile(DEPO + '/app/index.html') else DEPO)
+ANAHTAR = 'pbipatika.v1'
+
+
+class Sessiz(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+
+def kontrol(pg, kod):
+    pg.fill('#daxEditor', kod); pg.locator('button[data-act="check"]').click(); pg.wait_for_timeout(2500)
+    return pg.inner_text('#out')
+
+
+def main():
+    srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Sessiz, directory=KOK))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    adres = f'http://127.0.0.1:{srv.server_address[1]}/'
+    hatalar, sorun = [], []
+    with sync_playwright() as p:
+        tarayici = p.chromium.launch()
+        ctx = tarayici.new_context(service_workers='block')
+        b = ctx.new_page(); b.on('pageerror', lambda e: hatalar.append(str(e)))
+        b.goto(adres + '#ders-dax-sayma/5'); b.wait_for_selector('#daxEditor', timeout=120000)
+        a = ctx.new_page(); a.on('pageerror', lambda e: hatalar.append(str(e)))
+        a.goto(adres); a.wait_for_timeout(2000)
+        a.evaluate("""(k) => { const o = JSON.parse(localStorage.getItem(k) || '{}'); o.ex = Object.assign({}, o.ex, {'vaka-satis:0': 1});
+          o.xp = (o.xp || 0) + 10; localStorage.setItem(k, JSON.stringify(o)); }""", ANAHTAR)
+        b.wait_for_timeout(500)
+        cevap = kontrol(b, 'VAR n = CALCULATE(COUNTROWS(Satislar), Satislar[Durum] = "İade")\nRETURN IF(ISBLANK(n), 0, n)')
+        b.wait_for_timeout(1000)
+        son = json.loads(a.evaluate('(k) => localStorage.getItem(k)', ANAHTAR) or '{}')
+        ex = son.get('ex') or {}
+        if 'vaka-satis:0' not in ex:
+            sorun.append("B sekmesinin kaydı A sekmesinde çözülen alıştırmayı sildi (ex['vaka-satis:0'] yok)")
+        if 'dax-sayma:4' not in ex:
+            sorun.append('B sekmesinin kendi çözümü kaydedilmedi: ' + cevap[:80])
+        # Baştan başla geri alınabilir mi
+        yazilan = 'SUM(Satislar[Tutar]) -- emek'
+        b.fill('#daxEditor', yazilan); b.locator('button[data-act="reset-ed"]').click(); b.wait_for_timeout(300)
+        geri = b.locator('button[data-act="reset-undo"]')
+        if geri.count():
+            geri.first.click(); b.wait_for_timeout(300)
+        if b.input_value('#daxEditor') != yazilan:
+            sorun.append(f"Baştan başla yazılan ölçüyü geri alınamaz biçimde sildi (sonra: {b.input_value('#daxEditor')!r})")
+        # Gizli test: görselde olmayan satır karşılaştırılmamalı
+        b.goto(adres + '#ders-pencere/3'); b.wait_for_selector('#daxEditor'); b.wait_for_timeout(1500)
+        t = kontrol(b, 'RANK(DENSE, ALLSELECTED(Satislar[Kanal]), ORDERBY([Net Satış], DESC))')
+        if not t.startswith('Doğru'):
+            sorun.append(f'RANK çözümü reddedildi: {t[:120]!r}')
+        # Görev RANK + ORDERBY istiyor: RANKX'in sonucu doğru, cevap "teknik farklı" olmalı; toplam satırı gösterilmeyen
+        # alıştırmada gizli test toplamı karşılaştırıp "Gizli test başarısız" dememeli.
+        t = kontrol(b, 'RANKX(ALLSELECTED(Satislar[Kanal]), [Net Satış], , DESC, DENSE)')
+        if not t.startswith('Sonuç doğru, ama teknik farklı'):
+            sorun.append(f'RANKX çözümü yanlış gerekçeyle reddedildi: {t[:120]!r}')
+        t = kontrol(b, 'RANKX(ALL(Satislar[Kanal]), [Net Satış], , DESC, DENSE)')
+        if t.startswith('Doğru'):
+            sorun.append('ALL ile yazılan yanlış çözüm kabul edildi (gizli test zayıfladı)')
+        tarayici.close()
+    srv.shutdown()
+    if hatalar:
+        sorun.append('sayfa hatası: ' + hatalar[0][:200])
+    if sorun:
+        print('TARAYICI ÖN TEST: KIRMIZI\n- ' + '\n- '.join(sorun)); sys.exit(1)
+    print('TARAYICI ÖN TEST: TEMİZ (iki sekme, Baştan başla geri al, gizli test)')
+
+
+if __name__ == '__main__':
+    main()
