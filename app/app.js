@@ -6,6 +6,8 @@ window.trFold = window.trFold || (s => String(s == null ? '' : s).toLocaleLowerC
 const X = window.PBI_DAX, V = window.PBIViz, MODEL = window.PBI_MODEL, CHK = window.PBI_CHECK;
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+/* İngilizce modül adı büyük harfe Türkçe kuralla çevrilmesin (Fabric → FABRİC olmasın) */
+const EN_MOD = new Set(['Fabric']); const modAd = n => EN_MOD.has(n) ? '<span lang="en">' + esc(n) + '</span>' : esc(n);
 const CFG0 = window.KESIT_CONFIG || {};
 const SITE = { home: CFG0.homeUrl || 'https://kesit.ysfdurak.com/', sql: CFG0.sqlUrl || 'https://kesit.ysfdurak.com/sql/', pbi: CFG0.pbiUrl || 'https://kesit.ysfdurak.com/powerbi/', python: CFG0.pythonUrl || 'https://kesit.ysfdurak.com/python/', stat: CFG0.statUrl || 'https://kesit.ysfdurak.com/istatistik/', excel: CFG0.excelUrl || 'https://kesit.ysfdurak.com/excel/' };
 const REPO_URL = (CFG0.author && CFG0.author.repo) || 'https://github.com/ysfdurak/kesit-powerbi';
@@ -426,7 +428,7 @@ function viewHome() {
   let h = '<div class="wrap">';
   const GOAL = window.PBI_CAREER && P.goal && PMAP[P.goal.path];
   h += GOAL ? '<section class="hero">' + window.PBI_CAREER.homeGoal() + '<div style="display:none">' : '';
-  h += (GOAL ? '' : '<section class="hero">') + '<div class="panel hero-main"><div class="bars-deco" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span class="eyebrow">Power BI · DAX · Fabric · Türkçe</span><h1>Sıfırdan <em>işe hazır</em> Power BI uzmanlığına.</h1><p>Rolüne göre yol seç, tarayıcında DAX yaz, bitirme projesiyle portföyünü kur.<br>' + LESSONS.length + ' ders, ' + C.ex.toLocaleString('tr-TR') + ' alıştırma, ' + C.dash + ' örnek rapor. Kurulum ve hesap gerekmez.</p><div class="row">';
+  h += (GOAL ? '' : '<section class="hero">') + '<div class="panel hero-main"><div class="bars-deco" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span class="eyebrow"><span lang="en">Power BI · DAX · Fabric</span> · Türkçe</span><h1>Sıfırdan <em>işe hazır</em> Power BI uzmanlığına.</h1><p>Rolüne göre yol seç, tarayıcında DAX yaz, bitirme projesiyle portföyünü kur.<br>' + LESSONS.length + ' ders, ' + C.ex.toLocaleString('tr-TR') + ' alıştırma, ' + C.dash + ' örnek rapor. Kurulum ve hesap gerekmez.</p><div class="row">';
   h += nx ? '<button class="btn pri" data-lesson="' + nx.id + '"' + (hctx ? ' data-ctx="' + hctx + '"' : '') + '>' + (done || P.placement || hasProgress() ? 'Devam et' : 'Hemen başla') + ': ' + esc(nx.title) + '</button>' : '<button class="btn pri" data-go="projeler">Bitirme projelerine geç</button>';
   h += P.testDone ? '<button class="btn" data-go="paths">Öğrenme yolu seç</button>' : '<button class="btn" data-go="test">Seviyemi belirle</button>';
   h += '</div></div>' + (GOAL ? '</div>' : '');
@@ -488,7 +490,7 @@ function currList() {
     h += '<section class="lvl-block" style="margin-bottom:28px"><div class="lvl-head">' + '<h2>' + L.name + ' seviye</h2><span class="muted" style="font-size:.88rem">' + esc(L.desc) + '</span></div>';
     h += '<div class="panel cando"><div><span class="eyebrow">Bu seviyenin sonunda…</span><ul>' + L.can.map(c => '<li>' + esc(c) + '</li>').join('') + '</ul></div><div class="cando-side"><span class="eyebrow">DAX uzunluğu</span><b>' + esc(L.dax) + '</b><span class="bar"><i style="width:' + pct(ids) + '%"></i></span><small class="muted">' + ids.filter(i => P.done[i]).length + '/' + ids.length + ' ders tamamlandı</small></div></div>';
     const nextId = (firstOpen(LESSONS) || {}).id, fold = !q && window.innerWidth <= 760;
-    h += '<div class="panel lessons">' + mods.map(m => fold ? '<details class="moddet"' + (m.items.some(l => l.id === nextId) ? ' open' : '') + '><summary class="mod-head">' + esc(m.n) + ' <small class="muted">' + m.items.filter(l => P.done[l.id]).length + '/' + m.items.length + '</small></summary>' + m.items.map(l => lessonRow(l)).join('') + '</details>' : '<div class="mod-head">' + esc(m.n) + '</div>' + m.items.map(l => lessonRow(l)).join('')).join('') + '</div></section>';
+    h += '<div class="panel lessons">' + mods.map(m => fold ? '<details class="moddet"' + (m.items.some(l => l.id === nextId) ? ' open' : '') + '><summary class="mod-head">' + modAd(m.n) + ' <small class="muted">' + m.items.filter(l => P.done[l.id]).length + '/' + m.items.length + '</small></summary>' + m.items.map(l => lessonRow(l)).join('') + '</details>' : '<div class="mod-head">' + modAd(m.n) + '</div>' + m.items.map(l => lessonRow(l)).join('')).join('') + '</div></section>';
   });
   return h || '<div class="panel empty">Aramana uyan ders bulunamadı.</div>';
 }

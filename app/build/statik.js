@@ -31,7 +31,7 @@ function sayfa(l, i) {
     + '<meta property="og:type" content="article"><meta property="og:locale" content="tr_TR"><meta property="og:site_name" content="Kesit Power BI"><meta property="og:title" content="' + esc(t) + '"><meta property="og:description" content="' + esc(d) + '"><meta property="og:url" content="' + url + '"><meta property="og:image" content="' + SITE + 'og.png"><meta name="twitter:card" content="summary_large_image">\n'
     + '<link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/vendor/fonts.css"><link rel="stylesheet" href="../statik.css"><script type="application/ld+json">' + JSON.stringify(ld).replace(/</g, '\\u003c') + '</script></head>\n'
     + '<body class="st"><a class="st-skip" href="#icerik">Ana içeriğe geç</a><header class="st-h"><a class="st-b" href="../../">Kesit Power BI</a><nav aria-label="Konum"><a href="../">Tüm dersler</a></nav></header>\n'
-    + '<main id="icerik" class="st-m"><span class="st-e">' + esc(lv) + ' · ' + esc(l.mod) + '</span><h1>' + esc(t) + '</h1><p class="st-l">' + esc(uzun) + '</p>\n'
+    + '<main id="icerik" class="st-m"><span class="st-e">' + esc(lv) + ' · ' + (l.mod === 'Fabric' ? '<span lang="en">' + esc(l.mod) + '</span>' : esc(l.mod)) + '</span><h1>' + esc(t) + '</h1><p class="st-l">' + esc(uzun) + '</p>\n'
     + '<div class="st-c"><a class="st-p" href="../../#ders-' + l.id + '">' + (n ? 'Uygulamada aç, ' + n + ' alıştırmayı çöz' : 'Uygulamada aç') + '</a><span>Ücretsiz, hesap gerekmez, kurulum yok.</span></div>\n'
     + '<p class="st-not">Bu sayfa dersin okuma sürümüdür. Metin bir kutuyu çalıştırmanı ya da adıma geçmeni söylüyorsa dersi uygulamada aç.</p>\n'
     + '<article class="panel theory">' + govde(l.body) + '</article>\n'
