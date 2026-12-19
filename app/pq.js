@@ -92,7 +92,7 @@ function persist() { if (E.store) { E.store(E.steps.slice()); } }
 
 /* ---------- Alıştırma paneli ---------- */
 function exPanel() {
-  let h = '<div class="pqexbar"><button class="btn pri" data-pq="check">Kontrol et</button><button class="btn sm ghost" data-pq="sol">' + (E.solOpen ? 'Çözümü gizle' : 'Çözümü göster') + '</button><button class="btn sm ghost" data-pq="reset">Baştan başla</button></div>';
+  let h = '<div class="pqexbar"><button class="btn pri" data-pq="check">Kontrol et</button><button class="btn sm ghost" data-pq="sol">' + (E.solOpen ? 'Çözümü gizle' : 'Çözümü göster') + '</button><button class="btn sm ghost" data-pq="reset">Sıfırla</button></div>';
   if (E.res) h += E.res;
   if (E.solOpen) h += '<div class="note"><b>Örnek çözüm (' + E.ex.sol.length + ' adım)</b><ol style="margin:4px 0 8px">' + E.ex.sol.map(s => '<li>' + esc(stepLabel(s)) + '</li>').join('') + '</ol><button class="btn sm" data-pq="apply">Bu adımları düzenleyiciye uygula</button></div>';
   return h;
@@ -238,7 +238,7 @@ function mLessonView(e, k) {
   let h = '<div class="panel brief pqbrief"><div class="row" style="justify-content:space-between"><span class="eyebrow">M kodu alıştırması' + (solved ? ' · çözüldü' : '') + '</span><span class="chip pqc">M alt kümesi</span></div><div class="q">' + e.q + '</div>';
   h += '<div class="row" style="gap:8px"><button class="btn sm" data-act="hint">İpucu</button></div><div id="hintBox"></div>';
   h += '<details class="pqtarget"><summary>Hedef sonuç</summary>' + mValueHTML(tv) + '</details></div>';
-  h += '<div class="panel pqwrap mbox">' + mEdHTML('mTa', P.drafts[k] != null ? P.drafts[k] : (e.start || '')) + '<div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn" data-mq="xrun">Çalıştır</button><button class="btn pri" data-mq="check">Kontrol et</button><button class="btn sm ghost" data-mq="sol">Çözümü göster</button><button class="btn sm ghost" data-mq="reset">Baştan başla</button><span class="muted" style="font-size:.78rem">Ctrl + Enter kontrol eder</span></div><div id="mRes"></div><div id="mOut"></div><div id="mSol"></div>' + supportedHTML() + '</div>';
+  h += '<div class="panel pqwrap mbox">' + mEdHTML('mTa', P.drafts[k] != null ? P.drafts[k] : (e.start || '')) + '<div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn" data-mq="xrun">Çalıştır</button><button class="btn pri" data-mq="check">Kontrol et</button><button class="btn sm ghost" data-mq="sol">Çözümü göster</button><button class="btn sm ghost" data-mq="reset">Sıfırla</button><span class="muted" style="font-size:.78rem">Ctrl + Enter kontrol eder</span></div><div id="mRes"></div><div id="mOut"></div><div id="mSol"></div>' + supportedHTML() + '</div>';
   return h;
 }
 function mMount(e, k, onSolved) {

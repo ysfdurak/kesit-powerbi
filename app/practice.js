@@ -110,7 +110,7 @@ function heat() {
 }
 function viewProfile() {
   const st = stats(); const earned = BADGES.filter(b => b[3](st)).length;
-  let h = '<div class="wrap" style="max-width:1040px;gap:18px">' + C.head('Profil', 'Profil', null, 'profile');
+  let h = '<div class="wrap" style="max-width:1040px;gap:18px">' + C.head('İlerlemem', 'İlerlemem', null, 'profile');
   h += '<div class="kpis kpis4"><div class="kpi"><b>' + P.xp + '</b><span>toplam XP</span></div><div class="kpi"><b>' + C.streak() + '</b><span>günlük seri (en iyi ' + st.best + ')</span></div><div class="kpi"><b>' + st.done + '/' + C.LESSONS.length + '</b><span>tamamlanan ders</span></div><div class="kpi"><b>' + st.ex + '</b><span>çözülen alıştırma</span></div></div>';
   h += '<section class="panel pbox"><div class="sec-head"><h3>Etkinlik</h3><span class="muted" style="font-size:.8rem">Son 17 hafta · koyu kare = daha çok XP</span></div>' + heat() + '</section>';
   if (window.PBI_SYNC) h += window.PBI_SYNC.panel();

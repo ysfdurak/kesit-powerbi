@@ -73,7 +73,7 @@ function writeOzet() { try { KESIT_STORAGE.setItem('kesit.ozet.pbi', JSON.string
    geçilse de, çünkü taslak bellekte kalıyordu). TASLAK_SINIR'ı aşan metin kayda yazılmaz, ekranda durur. */
 const TASLAK_SINIR = 100000; let taslakUyarildi = false;
 function kayitMetni() { return JSON.stringify(P, (k, v) => { if (typeof v === 'string' && v.length > TASLAK_SINIR) { if (!taslakUyarildi) { taslakUyarildi = true; try { toast('Bu metin çok uzun (' + v.length.toLocaleString('tr-TR') + ' karakter), kaydedilmiyor. İlerlemen kaydedilmeye devam ediyor.'); } catch (er) { /* */ } } return undefined; } return v; }); }
-function save() { if (KESIT_STORAGE.isBlocked()) return; clearTimeout(saveT); saveT = setTimeout(() => { P._ts = Date.now(); writeOzet(); try { KESIT_STORAGE.setItem(KEY, kayitMetni()); STORE_OK = true; } catch (e) { STORE_OK = false; if (!storeWarned) { storeWarned = true; toast('Tarayıcın ilerlemeyi kaydetmeye izin vermiyor (gizli pencere ya da dolu depolama). Profil sayfasından ilerlemeni dosya olarak indirebilirsin.'); } } try { window.dispatchEvent(new CustomEvent('pbi-saved')); } catch (e) {} }, 150); }
+function save() { if (KESIT_STORAGE.isBlocked()) return; clearTimeout(saveT); saveT = setTimeout(() => { P._ts = Date.now(); writeOzet(); try { KESIT_STORAGE.setItem(KEY, kayitMetni()); STORE_OK = true; } catch (e) { STORE_OK = false; if (!storeWarned) { storeWarned = true; toast('İlerleme bu tarayıcıya kaydedilemedi: depolama dolu ya da kapalı (gizli pencere). Kaybetmemek için İlerlemem sayfasından yedeği indir.'); } } try { window.dispatchEvent(new CustomEvent('pbi-saved')); } catch (e) {} }, 150); }
 function flushSave() { if (KESIT_STORAGE.isBlocked()) return; clearTimeout(saveT); P._ts = Date.now(); writeOzet(); try { KESIT_STORAGE.setItem(KEY, kayitMetni()); } catch (e) {} }
 /* Aktif süre: sayfa görünür ve son 60 saniyede etkileşim varken dakika sayılır */
 let actAt = Date.now(), actSn = 0;
@@ -168,7 +168,7 @@ const NAV = [
   ['Kariyer', [['iv', 'Mülakat', 'brief'], ['projeler', 'Bitirme projeleri', 'flag'], ['sertifika', 'Belgelerim', 'cert']]],
   ['Referans', [['veriler', 'Veri setleri', 'model'], ['hatalar', 'Sık hatalar ve ipuçları', 'alert'], ['formulas', 'DAX fonksiyonları', 'fx'], ['menus', 'Power BI arayüzü', 'menu'], ['visuals', 'Görseller ve biçim', 'chart'], ['model', 'Anadolu Market modeli', 'dict'], ['dict', 'Sözlük', 'dict']]]
 ];
-const NAVFOOT = [['profile', 'Profil', 'user'], ['hakkinda', 'Hakkında', 'bulb']];
+const NAVFOOT = [['profile', 'İlerlemem', 'user'], ['hakkinda', 'Hakkında', 'bulb']];
 const NAVFLAT = NAV.flatMap(g => g[1]).concat(NAVFOOT);
 const TABNAV = [['home', 'Ana sayfa', 'home'], ['mypath', 'Yolum', 'path'], ['curr', 'Dersler', 'book'], ['pratik', 'Pratik', 'gym'], ['more', 'Menü', 'more']];
 /* Telefon menüsündeki tek cümlelik amaçlar */
@@ -197,7 +197,7 @@ const GUIDES = {
   hatalar: ['Sık hatalar', 'Raporda gördüğün belirtiden yola çık: arama kutusuna “toplam yanlış”, “boş çıkıyor”, “her satırda aynı” gibi yaz. Her kayıt nedeni, düzeltmeyi ve ilgili dersi gösterir; görevli kayıtlarda bozuk bir ölçüyü kendin düzeltirsin.', null],
   tricks: ['Püf noktaları', 'Profesyonel raporları sıradan raporlardan ayıran teknikler: araç ipucu sayfası, dinamik başlık, yer işaretleri, SVG mini grafik, alan parametresi, Top N + Diğer ve daha fazlası. Her kart: problem, Power BI’da adım adım yapılışı, gerekiyorsa DAX ve çoğunda canlı bir demo.', null],
   iv: ['Mülakat', 'Rol bazlı soru bankasında önce kendi cevabını söyle, sonra zayıf ve güçlü cevabı karşılaştır ve kendini değerlendir. Davranışsal sorular, ev ödevi vakası, rapor eleştirisi ve canlı DAX provası da burada.', [['Prova', '“Rastgele soru sor” önce “tekrar çalış” işaretlediğin ya da hiç bakmadığın soruları getirir.']]],
-  profile: ['Profil', 'İlerlemenin özeti: XP, seri, etkinlik takvimi, rozetler, seviye ve öğrenme yolu ilerlemesi, sınav ve arena sonuçları. Tema ayarı ve ilerleme yedeği de burada.', null],
+  profile: ['İlerlemem', 'İlerlemenin özeti: XP, seri, etkinlik takvimi, rozetler, seviye ve öğrenme yolu ilerlemesi, sınav ve arena sonuçları. Tema ayarı ve ilerleme yedeği de burada.', null],
   dict: ['Sözlük', 'Power BI ve DAX terimleri. Fonksiyonlar için DAX fonksiyonları sayfasına bak.', null]
 };
 /* Rehber kartı: araç sayfalarında ve telefonda kapalı gelir, kullanıcı açarsa açık kalır */
@@ -359,7 +359,7 @@ function render() {
     try { document.dispatchEvent(new CustomEvent('pbi-rendered', { detail: { view: S.view, id: S.id, step: S.step, title: h1 ? h1.textContent.trim() : '' } })); } catch (e2) {}
   } catch (e) {
     if (window.console) console.error(e);
-    main.innerHTML = '<div class="wrap"><div class="panel empty" role="alert" style="padding:24px"><h2>Bu sayfa açılırken bir sorun oldu</h2><p>Ana sayfaya dönebilir ya da kayıtlı ilerlemen bozulduysa önce yedeğini indirip sıfırlayabilirsin.</p><div class="row"><button class="btn pri" data-go="home">Ana sayfa</button><button class="btn" data-act="prog-export">İlerlemeyi indir (.json)</button><span id="resetBox" class="confirm"><button class="btn ghost" data-act="reset-ask">İlerlemeyi sıfırla</button></span></div></div></div>';
+    main.innerHTML = '<div class="wrap"><div class="panel empty" role="alert" style="padding:24px"><h2>Bu sayfa açılırken bir sorun oldu</h2><p>Ana sayfaya dönebilir ya da kayıtlı ilerlemen bozulduysa önce yedeğini indirip sıfırlayabilirsin.</p><div class="row"><button class="btn pri" data-go="home">Ana sayfa</button><button class="btn" data-act="prog-export">Yedeği indir</button><span id="resetBox" class="confirm"><button class="btn ghost" data-act="reset-ask">İlerlemeyi sıfırla</button></span></div></div></div>';
   }
 }
 function enhance(root) {
@@ -563,7 +563,7 @@ function daxView(e, k) {
   const exm = CUR && CUR.exam, arn = CUR && CUR.arena;
   if (!exm) h += '<div class="row" style="gap:8px">' + '<button class="btn sm" data-act="hint">' + (arn ? 'İpucu (−%30 puan)' : 'İpucu') + '</button>' + (arn ? '' : '<button class="btn sm ghost" data-act="sol">Çözümü göster</button><button class="btn sm ghost" data-act="ex-studio">Playground’da aç</button><button class="btn sm ghost" data-act="ai-copy" title="Görevi, kodunu ve hatanı bir isteme kopyalar. Hiçbir yere gönderilmez.">Yapay zekâ için kopyala</button>') + '</div>';
   h += '<div id="hintBox"></div><div id="solBox"></div></div>';
-  h += '<div class="work"><div class="ed-shell"><div class="ed-top"><span>' + (isQ ? 'EVALUATE sorgusu' : esc(e.name) + ' =') + '</span><span class="kbdhint">Ctrl/⌘ + Enter: kontrol et</span></div><div id="ed"></div></div><div class="ed-actions"><button class="btn pri" data-act="check">Kontrol et</button><button class="btn" data-act="run">Yalnızca çalıştır</button><button class="btn ghost sm" data-act="reset-ed">Baştan başla</button></div>' + daxOutput('out') + '</div></div>';
+  h += '<div class="work"><div class="ed-shell"><div class="ed-top"><span>' + (isQ ? 'EVALUATE sorgusu' : esc(e.name) + ' =') + '</span><span class="kbdhint">Ctrl/⌘ + Enter: kontrol et</span></div><div id="ed"></div></div><div class="ed-actions"><button class="btn pri" data-act="check">Kontrol et</button><button class="btn" data-act="run">Yalnızca çalıştır</button><button class="btn ghost sm" data-act="reset-ed">Sıfırla</button></div>' + daxOutput('out') + '</div></div>';
   return h;
 }
 function mountLesson() {
@@ -879,7 +879,7 @@ function testResult(res) {
   const Q2 = window.PBI_PLACEMENT, lv = res.lv, nextL = LEVELS[lv ? LVI(lv) + 1 : 0];
   const rec = placementPath();
   const start = nextLesson(rec), skipped = PMAP[rec] ? PMAP[rec].lessons.filter(id => LMAP[id] && isSkipped(LMAP[id])).length : 0;
-  return '<div class="wrap"><div class="panel hero-main"><span class="eyebrow">Seviye testi · sonuç</span><h1>' + res.total + '/' + Q2.length + ' doğru · <em>' + (lv ? lvName(lv) : 'Başlangıç') + '</em></h1>' + (P.pilot.tests.length > 1 ? '<p class="muted" style="margin:0 0 6px">İlk testin: ' + P.pilot.tests[0].puan + '/' + P.pilot.tests[0].toplam + '. Çözdüğün test: ' + P.pilot.tests.length + '. Bütün testler Profil’de, Pilot özeti kutusunda.</p>' : '') + '<p>' + (lv ? lvName(lv) + ' seviyesini geçtin. Bu seviyenin dersleri sıradaki ders listesinden atlanır' + (skipped ? ' (önerilen yol ' + esc(PMAP[rec].name) + ': ' + skipped + ' ders)' : '') + '; istersen yine açabilirsin. İlerleme yüzdesine ve belgeye tamamlanmış sayılmazlar. ' : 'Temel seviyeden başlamak en hızlı yol olacak. ') + (nextL ? 'Sıradaki seviye: <b>' + nextL.name + '</b>. ' + esc(nextL.desc) : 'Tüm seviyeleri geçtin; bitirme projesiyle kendini sına.') + '</p><div class="row">' + (start ? '<button class="btn pri" data-lesson="' + start.id + '" data-ctx="' + rec + '">Şuradan başla: ' + esc(start.title) + '</button>' : '<button class="btn pri" data-go="projeler">Bitirme projelerine geç</button>') + '<button class="btn" data-go="path" data-id="' + rec + '">' + esc(PMAP[rec] ? PMAP[rec].name : 'Öğrenme yolu') + ' yolunu gör</button><button class="btn ghost" data-act="test-again">Testi yeniden çöz</button>' + (lv ? '<button class="btn ghost" data-act="test-clear">Atlamayı kaldır</button>' : '') + '</div></div>' +
+  return '<div class="wrap"><div class="panel hero-main"><span class="eyebrow">Seviye testi · sonuç</span><h1>' + res.total + '/' + Q2.length + ' doğru · <em>' + (lv ? lvName(lv) : 'Başlangıç') + '</em></h1>' + (P.pilot.tests.length > 1 ? '<p class="muted" style="margin:0 0 6px">İlk testin: ' + P.pilot.tests[0].puan + '/' + P.pilot.tests[0].toplam + '. Çözdüğün test: ' + P.pilot.tests.length + '. Bütün testler İlerlemem sayfasında, Pilot özeti kutusunda.</p>' : '') + '<p>' + (lv ? lvName(lv) + ' seviyesini geçtin. Bu seviyenin dersleri sıradaki ders listesinden atlanır' + (skipped ? ' (önerilen yol ' + esc(PMAP[rec].name) + ': ' + skipped + ' ders)' : '') + '; istersen yine açabilirsin. İlerleme yüzdesine ve belgeye tamamlanmış sayılmazlar. ' : 'Temel seviyeden başlamak en hızlı yol olacak. ') + (nextL ? 'Sıradaki seviye: <b>' + nextL.name + '</b>. ' + esc(nextL.desc) : 'Tüm seviyeleri geçtin; bitirme projesiyle kendini sına.') + '</p><div class="row">' + (start ? '<button class="btn pri" data-lesson="' + start.id + '" data-ctx="' + rec + '">Şuradan başla: ' + esc(start.title) + '</button>' : '<button class="btn pri" data-go="projeler">Bitirme projelerine geç</button>') + '<button class="btn" data-go="path" data-id="' + rec + '">' + esc(PMAP[rec] ? PMAP[rec].name : 'Öğrenme yolu') + ' yolunu gör</button><button class="btn ghost" data-act="test-again">Testi yeniden çöz</button>' + (lv ? '<button class="btn ghost" data-act="test-clear">Atlamayı kaldır</button>' : '') + '</div></div>' +
     '<div class="panel lessons">' + LEVELS.map(L => { const n = Q2.filter(q => q.lv === L.id).length; const sc = (res.score || {})[L.id] || 0; return '<div class="litem" style="cursor:default"><span>' + lvBadge(L.id) + '</span><span><b>' + L.name + ' seviye</b><small>' + sc + '/' + n + ' doğru · ' + (sc >= Math.ceil(n * 0.75) ? 'geçildi' : 'çalışılmalı') + '</small></span><span class="bar" style="width:120px"><i style="width:' + (sc / n * 100) + '%"></i></span></div>'; }).join('') + '</div></div>';
 }
 function viewTest() {
@@ -954,7 +954,7 @@ document.addEventListener('click', ev => {
     scrollBelowTopbar(shell);
     return;
   }
-  /* Baştan başla geri alınabilir (hata defteri: kullanıcının yazdığını değiştiren düğme sorar ya da geri alınır) */
+  /* Sıfırla geri alınabilir (hata defteri: kullanıcının yazdığını değiştiren düğme sorar ya da geri alınır) */
   if (act === 'reset-ed') { const e = curX().e, bas = e.start || (e.t === 'query' ? 'EVALUATE\n' : ''), eski = ED.get(); ED.set(bas); RESET_ESKI = eski.trim() && eski !== bas ? eski : null; $('#out').innerHTML = RESET_ESKI ? '<div class="msg info" role="status"><b>Editör başa döndü</b> <button class="btn sm" data-act="reset-undo">Geri al</button></div>' : ''; return; }
   if (act === 'reset-undo') { if (RESET_ESKI !== null) ED.set(RESET_ESKI); RESET_ESKI = null; $('#out').innerHTML = ''; return; }
   if (act === 'read-done') { const l = LMAP[S.id]; if (!P.done[l.id]) { P.done[l.id] = true; addXP(5); save(); try { document.dispatchEvent(new CustomEvent('pbi-lesson-done', { detail: { id: l.id, title: l.title } })); } catch (e) {} } render(); return; }
