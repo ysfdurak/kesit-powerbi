@@ -30,14 +30,14 @@
     "tests/newdata.cjs": "3f1b393338743edbf2c8f64a7ded24a0c15673ce9cbcf85028e2e72732fb1aef",
     "tests/recovery.cjs": "8a0d3edc552859a896ed179194caec3cb96218113bc4baf05daa93cf42c683d0",
     "NASIL.md": "8adb272d813833f6d7abcdaf3fdf252cf4e5993861a6ac09c6fb1056993d5d9c",
-    "app/app.js": "e9eb9d70bf3dca10ae686aa04466173948829e51c0c365ba7f15325759ce8aff",
+    "app/app.js": "47a26b9dffc2b78bf60c5a91e9ab79e8ee22753d80208f3071e662088f656f59",
     "app/build/build.sh": "23d283c09546373c498c0c2910514dedb52fcf002a51c28a5d3344731c58e171",
     "app/build/ghpack.sh": "317def178b07cf7bfdef06997a6ab1e49fdf1d07b810be408928c3ccd8deec15",
     "app/build/readme.js": "52341f14ffbed848253ba20dd6bf0f41914c7dba3041824716eef6a7dfa77ed2",
     "app/build/vdpack.js": "0096cf6a54a363e91f8178826b27292fca2434f6f1870883e208b17da3b17303",
     "app/dax.js": "f1ce71ba715509e860251dfd1ccc9e8ab590e0c54663c773375ab00bef6e93f6",
     "app/denetim.js": "2242dad255806cd92964a3fb060fad8c863a33389f8ca958db81433499c3148a",
-    "app/index.html": "424f98d27c3cfa90b6e3f5e9c6a9e40ea8b5a348d1aa5e72be69b849af9354c4",
+    "app/index.html": "e699508992b3d035d6ec66f3fc20b1f1129d3e154be2c8d3f2af4d8bac61a650",
     "app/sync.js": "080cda67761e78b364652c589d640ceacaa83ffd02cecbf079ae0a26703c750a",
     "tests/agentval.js": "06cb7d340545b1c587c343f98c6f89c29ca8a1e07d39f1cacbb58d62dcd666c3",
     "tests/arenaval.js": "b382a60ed7330f1c0b3bd9cf9e9a9f1aaa386c7f74ade0e6247c2571630bb3be",
@@ -196,6 +196,16 @@
         "app/yollar.js"
       ],
       "note": "Güncellik (kullanıcı haberi; Haftalık radar kaçırdı, ysfdurak.com #426): yeni ders fabric-apps (Fabric Apps ve Rayfin SDK; Power Apps görseli / veri işlevi / Fabric Apps seçimi, Pro ve kapasite seçenekleri, @role, öğe izinleri, iş kuralının anlam modelinde kalması; Microsoft Learn Aralık 2026). Sıra: fabric-copilot'tan sonra; Geliştirici yoluna eklendi; fabric-giris ve power-platform derslerine bağlantı notu. lessonval, yolval, longest SORUN 0."
+    },
+    {
+      "date": "2026-12-19",
+      "files": [
+        "app/app.js",
+        "app/index.html",
+        "app/build/statik.js",
+        "app/build/body.html"
+      ],
+      "note": "Fabric modül adı Türkçe büyük harfe çevrilince FABRİC görünüyordu (ders listesi başlığı, ana sayfa üst etiketi, statik ders sayfaları). İngilizce ad lang=\"en\" ile sarıldı: app.js modAd, build/body.html, build/statik.js. Chromium 390 px'te FABRIC doğrulandı; tarayıcı ön testi temiz."
     }
   ]
 }
