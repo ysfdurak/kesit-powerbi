@@ -3,7 +3,11 @@
 1) İki sekme: bir sekmenin kaydı öbüründe çözülen alıştırmayı silmemeli (eskiden son yazan kazanıyordu).
 2) Baştan başla: yazılan ölçü sorulmadan siliniyordu; artık "Geri al" ile geri gelir.
 3) Gizli test: toplam satırı gösterilmeyen alıştırmada gizli test toplamı da karşılaştırıyordu; RANKX(ALLSELECTED(...)) gibi
-   sonucu doğru çözüm "Gizli test başarısız" ve yanlış gerekçe ("ALL dilimleyiciyi de siler") alıyordu."""
+   sonucu doğru çözüm "Gizli test başarısız" ve yanlış gerekçe ("ALL dilimleyiciyi de siler") alıyordu.
+4) Tur 2 (19 Aralık 2026): bir alıştırmaya MB'larca metin yapıştırılınca, başka alıştırmaya geçilse de sonraki bütün kayıtlar
+   düşüyordu (taslak bellekte kalıyordu). Artık o metin kayda yazılmaz, ilerleme yazılır.
+5) Tur 2: "yeni veri" denetimi satırları tam eşitlikle karşılaştırıyordu; DATESBETWEEN'li doğru çözüm, ilişkiden gelen boş yıl
+   satırı yüzünden "değerleri sabitleme" suçlamasıyla reddediliyordu. Artık ana denetim gibi beklenen satırlara bakılır."""
 import functools, http.server, json, os, sys, threading
 from playwright.sync_api import sync_playwright
 
@@ -66,13 +70,31 @@ def main():
         t = kontrol(b, 'RANKX(ALL(Satislar[Kanal]), [Net Satış], , DESC, DENSE)')
         if t.startswith('Doğru'):
             sorun.append('ALL ile yazılan yanlış çözüm kabul edildi (gizli test zayıfladı)')
+        # 4) Dev taslak
+        d = ctx.new_page(); d.on('pageerror', lambda e: hatalar.append(str(e)))
+        d.goto(adres + '#ders-ilk-olcu/1'); d.wait_for_selector('#daxEditor', timeout=120000)
+        d.evaluate("() => { const t = document.querySelector('#daxEditor'); t.value = '// ' + 'x'.repeat(6 * 1024 * 1024); t.dispatchEvent(new Event('input', {bubbles: true})); }")
+        d.wait_for_timeout(1500)
+        d.goto(adres + '#ders-ilk-olcu/2'); d.wait_for_selector('#daxEditor', timeout=120000); d.wait_for_timeout(800)
+        d.evaluate("() => { const t = document.querySelector('#daxEditor'); t.value = 'DEV_TASLAK_SONRASI'; t.dispatchEvent(new Event('input', {bubbles: true})); }")
+        d.wait_for_timeout(1500)
+        if 'DEV_TASLAK_SONRASI' not in (d.evaluate('(k) => localStorage.getItem(k)', ANAHTAR) or ''):
+            sorun.append('dev taslaktan sonra ilerleme kaydedilemiyor (başka alıştırmadaki yazı kayda geçmedi)')
+        # 5) Doğru DATESBETWEEN çözümü yeni veri denetiminden geçmeli
+        d.goto(adres + '#ders-musteri-analitigi/5'); d.reload(); d.wait_for_selector('#daxEditor', timeout=120000); d.wait_for_timeout(800)
+        sonuc5 = kontrol(d, 'VAR son = MAX(Tarih[Tarih])\nRETURN CALCULATE(DISTINCTCOUNT(Satislar[MusteriNo]), Satislar[Durum] <> "İptal", DATESBETWEEN(Tarih[Tarih], son - 89, son))')
+        if 'Doğru' not in sonuc5:
+            sorun.append('doğru DATESBETWEEN çözümü reddedildi: ' + sonuc5[:120].replace(chr(10), ' '))
+        sonuc5b = kontrol(d, '89')
+        if 'Doğru' in sonuc5b:
+            sorun.append('sabit 89 kabul edildi')
         tarayici.close()
     srv.shutdown()
     if hatalar:
         sorun.append('sayfa hatası: ' + hatalar[0][:200])
     if sorun:
         print('TARAYICI ÖN TEST: KIRMIZI\n- ' + '\n- '.join(sorun)); sys.exit(1)
-    print('TARAYICI ÖN TEST: TEMİZ (iki sekme, Baştan başla geri al, gizli test)')
+    print('TARAYICI ÖN TEST: TEMİZ (iki sekme, Baştan başla geri al, gizli test, dev taslak, yeni veri denetimi)')
 
 
 if __name__ == '__main__':
