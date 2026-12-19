@@ -1,4 +1,4 @@
-/* Kesit Power BI — c26: Microsoft Fabric derinleştirme: OneLake, Lakehouse, Data Factory, işlem hatları, anlam modeli, Copilot.
+/* Kesit Power BI — c26: Microsoft Fabric derinleştirme: OneLake, Lakehouse, Data Factory, işlem hatları, anlam modeli, Copilot, Fabric Apps.
    Fabric hızlı değişiyor: bilgiler Kasım 2026'da Microsoft Learn'den alındı; önizleme durumları derste belirtilir. Sayılar uygulama verisinden hesaplandı. */
 (function (W) {
 'use strict';
@@ -393,6 +393,78 @@ ROW(
     { t: 'mc', q: 'Yeni büyütülen F64 kapasitede Copilot henüz açılmadı. Hemen ne yaparsın?', o: ['Kiracıyı sıfırlarım', '24 saate kadar beklerim', 'P SKU’ya geçerim', 'Çalışma alanını silerim'], a: 1, why: 'Learn: yeni ya da büyütülmüş kapasitede Copilot’un görünmesi 24 saate kadar sürebilir. Kiracı ayarı ve bölge kontrol edilir.' },
     { t: 'mc', q: 'Yeni bir pano tasarımında soru kutusu için Soru-Cevap kullanılacak. Görüşün?', o: ['Kullan, sürekli destekleniyor', 'Kullanma; kaldırılıyor', 'Yalnız mobilde kullan', 'Önce Q&A kurulumunu tamamla'], a: 1, why: 'Learn güncel uyarısı Şubat 2027 diyor, önceki duyurular Aralık 2026. Tarihten bağımsız yeni tasarım buna dayanmamalı.' },
     { t: 'dax', name: 'Copilot Düzeltilmiş Pay', q: '<b>Copilot Düzeltilmiş Pay</b>: Copilot şu ölçüyü önerdi: <code>DIVIDE(CALCULATE(SUM(Satislar[Tutar]), Satislar[Kanal] = "Web"), SUM(Satislar[Tutar]))</code>. İptalleri sayıyor. Hazır <code>[Net Satış]</code> ile Web kanalının payını yaz.', sol: 'DIVIDE(CALCULATE([Net Satış], Satislar[Kanal] = "Web"), [Net Satış])', hint: 'DIVIDE(CALCULATE([Net Satış], Satislar[Kanal] = "Web"), [Net Satış])' }
+  ]
+});
+/* ---------- Fabric Apps ---------- */
+add('fabric-copilot', {
+  id: 'fabric-apps', lv: 'C1', mod: 'Fabric', min: 26,
+  title: 'Fabric Apps: raporun yanında veriye yazan iç uygulama',
+  sum: 'Fabric Apps ve Rayfin SDK ne yapar; Power Apps görseli, veri işlevi düğmesi ve Fabric Apps arasında seçim; Pro ve kapasite seçenekleri, sınırlar, @role ile satır kuralı, öğe izinleri; iş kuralını anlam modelinde tutmak ve yapay zekânın ürettiği uygulamayı doğrulamak.',
+  body: `
+<p>Anadolu Market’in bölge müdürleri raporda stoğu düşük mağazaları görüyor. Sonraki adım raporun dışında yürüyor: sipariş talebi e-postayla gidiyor, Excel’de toplanıyor, kimin neyi onayladığı kayboluyor. “Power Platform ile eyleme geçmek” dersinde rapordan eyleme dört yol gördün. <b>Fabric Apps</b> beşincisidir: raporun içine gömülen bir form değil, verinin yanında duran <b>ayrı bir web uygulaması</b>. Fabric artık yalnız veriyi gösterdiğin yer değil, iş yapılan uygulamaları da barındırdığın bir platform olmaya çalışıyor.</p>
+<div class="warn"><b>Bu ders hızla eskir</b>Bilgiler Aralık 2026’da Microsoft Learn’den (Fabric Apps genel bakış, lisans ve ilk uygulama sayfaları) okundu. Learn’ün bazı sürümleri özelliği “önizleme” olarak etiketliyor, bazıları etiket göstermiyor. Üretim kararı vermeden önce resmî sayfadaki güncel durumu, sınırları ve fiyatı aç.</div>
+<h2>Fabric Apps nedir?</h2>
+<p>Fabric Apps, <b>Rayfin</b> adlı açık kaynak bir SDK ve komut satırı aracı üzerine kurulu. Veri modelini TypeScript ile tanımlarsın; Fabric bundan API üretir, kimliği yönetir, uygulamayı barındırır ve Fabric verisine bağlar. Rayfin Microsoft Build 2026’da duyuruldu; GitHub Copilot gibi kod ajanlarıyla birlikte çalışacak biçimde tasarlandı. Replit ortaklığıyla uygulama Replit’te de üretilip Fabric’e yayımlanabiliyor.</p>
+<div class="tbl-wrap"><table><tr><th>Parça</th><th>Ne yapar?</th><th>Dikkat</th></tr>
+<tr><td>Veri modeli</td><td>TypeScript sınıfları <code>@entity()</code>, <code>@text()</code>, <code>@uuid()</code> gibi işaretlerle tanımlanır; şema ve GraphQL uç noktası üretilir</td><td>Kendi küçük veritabanın olur; ambar ya da lakehouse değildir</td></tr>
+<tr><td>Sunucu işlevleri</td><td>Sunucuda çalışan TypeScript mantığı; gizli bilgiyle ve dış API’lerle çalışabilir</td><td>Dış bağlantılar uygulamanın kimliğiyle gider</td></tr>
+<tr><td>Fabric bağlayıcıları</td><td>Lakehouse (SQL analiz uç noktasından okuma), ambar ve Fabric SQL veritabanı (desteklenen okuma ve yazma), anlam modeli (sorgu)</td><td>Bağlayıcı kaynağa erişim vermez; izin kaynakta olmalı</td></tr>
+<tr><td>Dosya depolama</td><td>OneLake destekli klasörler; yükle, indir, listele, sil</td><td>Pro seçeneğinde yok</td></tr>
+<tr><td>Kimlik ve barındırma</td><td>Yayımlanan uygulama Fabric SSO (Microsoft Entra ID) ile açılır; ön yüz ve arka uç birlikte sunulur</td><td>Yayından sonra başka oturum açma sağlayıcısı yok</td></tr></table></div>
+<h2>Hangi yol, ne zaman?</h2>
+<p>Yeni araç gelince her işi ona taşımak cazip gelir. Doğru soru şudur: <b>kullanıcı işi nerede yapıyor, kim bakım yapacak?</b></p>
+<div class="tbl-wrap"><table><tr><th>Yol</th><th>Nerede yaşar?</th><th>Kim kurar?</th><th>İyi olduğu iş</th></tr>
+<tr><td>Power BI raporu</td><td>Rapor</td><td>BI geliştiricisi</td><td>Görmek, karşılaştırmak, karar vermek</td></tr>
+<tr><td>Power Apps görseli</td><td>Raporun içinde</td><td>Düşük kodla iş kullanıcısı ya da geliştirici</td><td>Rapordaki satıra yorum, onay, küçük düzeltme</td></tr>
+<tr><td>Veri işlevi düğmesi (işlemsel-analitik görev akışı)</td><td>Raporun içinde, Fabric’teki Python işlevine bağlı</td><td>Python yazan geliştirici</td><td>Tek tıkla durum güncelleme, talep açma</td></tr>
+<tr><td>Fabric Apps</td><td>Ayrı web uygulaması, Fabric çalışma alanında bir öğe</td><td>TypeScript yazan geliştirici ya da kod ajanıyla çalışan analist</td><td>Çok ekranlı iç araç: talep, onay, kayıt, kalıcı durum tutan yapay zekâ uygulaması</td></tr></table></div>
+<p>Learn’e göre uygun alanlar hızlı prototip, iç araçlar ve panolar, bağlayıcılarla veri keşfi ve kalıcı durum isteyen yapay zekâ ya da ajan uygulamalarıdır. <b>Uygun olmayanlar:</b> çok adımlı karmaşık işlemler ya da saklı yordamlar, yayından sonra Fabric SSO dışında oturum açma. Kitle de bellidir: kuruluş içindeki iş kullanıcıları; herkese açık bir ürün için tasarlanmadı.</p>
+<h2>Lisans: iki ayrı yol</h2>
+<div class="tbl-wrap"><table><tr><th>Seçenek</th><th>Ne verir?</th><th>Sınır</th></tr>
+<tr><td>Power BI Pro</td><td>Power BI portalında, Pro çalışma alanında uygulama oluşturma; Microsoft yönetimli kapasite</td><td>Uygulama veritabanı PostgreSQL, en çok 1 GB; Rayfin işlevleri, dosya depolama, anonim erişim ve herkese açık site yok. Anlam modeli ile lakehouse, ambar ve SQL veritabanı bağlayıcıları var</td></tr>
+<tr><td>Fabric kapasitesi ya da deneme</td><td>Fabric portalında oluşturma, yayımlama, paylaşma ve yönetme; bütün özellikler</td><td>Ücretli kapasitede uygulama işlemleri o kapasitenin birimlerinden harcar; deneme bitince ücretli kapasiteye geçmek gerekir</td></tr></table></div>
+<ul><li><b>Kullanan kişi:</b> Aynı kiracıda, çalışma alanı Fabric etkin kapasitedeyse (F, deneme ya da Fabric açık P) uygulamayı açmak için Fabric (Ücretsiz) yeter. Kullanıcının kendi kapasitesine ya da Pro’suna gerek yok; öğe izni gerekir.</li><li><b>Pro ve PPU kapasite değildir.</b> Kapasite gerektiren paylaşımı tek başına açmaz. F64 ise paylaşım için alt sınır değildir.</li><li><b>Anlam modeli bağlayıcısı devredilmiş kimlik kullanır:</b> uygulamayı açan kişinin o modele erişimi ve Power BI hakkı olmalı. SQL bağlayıcıları uygulama kimliğiyle de çalışabilir; o zaman uygulama kimliğinin neye eriştiğini ayrıca denetle.</li></ul>
+<h2>Güvenlik: kimse senin yerine düşünmez</h2>
+<p>Fabric kimliği (Entra ID), HTTPS’i ve öğe izinlerini sağlar. Satır kuralı modelin içinde, <code>@role</code> ile yazılır. Learn’ün örneği her kullanıcının yalnız kendi kaydını görmesini sağlar:</p>
+<pre data-notry>@entity()
+@role('authenticated', '*', {
+  policy: (claims, item) =&gt; claims.sub.eq(item.user_id),
+})
+export class Talep {
+  @uuid() id!: string;
+  @text({ min: 1, max: 100 }) magaza!: string;
+  @text({ max: 255 }) user_id!: string;
+}</pre>
+<p>Bu kural tek başına yetmez. <b>Çalışan kendi açtığını, bölge müdürü kendi bölgesininkini, merkez hepsini görür</b> gibi bir düzen ayrıca tasarlanır; bunu yazmak senin işindir. Öğe izinleri de üç basamaklıdır: <b>Çalıştır</b> (varsayılan, bütün çalışma alanı üyeleri), <b>Düzenle</b> (dağıtım, şema değişikliği) ve <b>Yeniden paylaş</b> (çalışma alanı yöneticisi ister). Çalışma alanı rolü öğe iznini geçersiz kılmaz. Gizli anahtar, şifre ve hassas veri koda, ön yüze ve depoya girmez; kullanıcıya ne gösterildiği ve uygulamanın işlediği verinin hukuku senin sorumluluğundadır. Fabric yöneticisi bir uygulamayı geçici olarak engelleyebilir.</p>
+<h2>İş kuralı tek yerde kalır</h2>
+<p>En sık hata teknik değil, <b>tanımı ikiye bölmek</b>tir. Kod ajanı uygulamayı lakehouse tablosuna bağlar ve satışı <code>SUM(Tutar)</code> ile hesaplar. Rapordaki Net Satış ise iptalleri dışarıda bırakır. Aynı şirkette iki “satış” doğar:</p>
+<pre class="dax">EVALUATE
+ROW(
+    "Uygulamanın Hesabı", SUM(Satislar[Tutar]),
+    "Anlam Modeli", [Net Satış],
+    "Fark", SUM(Satislar[Tutar]) - [Net Satış]
+)</pre>
+<p>Fark 95.417,40 ₺. Bölge düzeyinde de görünür: Marmara’da uygulama 358.854,55 ₺, rapor 324.948,25 ₺ der. Kural şudur: <b>uygulama ölçüyü yeniden yazmaz, anlam modelini sorgular.</b> Anlam modeli bağlayıcısı tam bunun için vardır; iş kuralı bir kez, modelde tanımlanır. Ayrıca bölgesi boş müşterilerin satırı (63.852,75 ₺) uygulamada da “Bölge yok” diye görünmeli, sessizce kaybolmamalı.</p>
+<h2>Yapay zekâyla kurulan uygulamayı doğrulamak</h2>
+<p>Rayfin kod ajanlarıyla çalışmak için tasarlandı ve Learn de ajan için hazır bir istem veriyor. Bu, “Fabric ve Power BI’da Copilot” dersindeki refleksi daha önemli kılar: uygulama artık yalnız okumuyor, <b>yazıyor</b>.</p>
+<ol><li><b>Üretilen dosyaları ve komut çıktısını oku.</b> Learn de dağıtmadan önce bunu ister.</li><li><b>Sayıları modelle karşılaştır.</b> Uygulamanın gösterdiği her toplam, aynı filtreyle anlam modelinden gelen sayıya eşit olmalı.</li><li><b>Yetkiyi başka kullanıcıyla dene.</b> İkinci bir hesapla aç; başkasının kaydı görünüyor mu?</li><li><b>Hatalı işlemi dene.</b> Boş alan, eksi miktar, aynı talebin iki kez gönderilmesi.</li><li><b>Sahibini belirle.</b> Uygulama bir kişinin dizüstünde değil, Git’te ve bir çalışma alanında yaşar; bakımını kimin yapacağı yazılıdır.</li></ol>
+${ORTAM}${TRIAL}Pro ile de başlayabilirsin: Power BI portalında Pro çalışma alanında <b>Yeni öğe → App</b>. Gereken: çalışma alanında katkıda bulunan ya da yönetici rolü ve güncel Node.js. Komut satırından:<pre data-notry>npm create @microsoft/rayfin@latest my-app   # şablondan proje
+cd my-app
+npx rayfin up          # arka ucu Fabric'e dağıtır
+npx rayfin up status   # dağıtımı doğrular
+npm run dev            # ön yüz yerelde çalışır</pre>Arka uç Fabric’te çalışır, ön yüz geliştirme sırasında yerelde. Başka çalışma alanına dağıtmak için <code>npx rayfin up --workspace &lt;ad&gt;</code>. Güncel adımlar için resmî “Create your first Fabric app” sayfasına bak.</div>
+<div class="tip"><b>Deneyemezsen</b>Bu uygulamada Fabric Apps yok. Ama dersin en önemli kısmını burada çalışabilirsin: uygulamanın anlam modeline soracağı sorguyu yaz ve sonucu bilinen sayılarla karşılaştır. Aşağıdaki son alıştırma bunu ister.</div>
+`,
+  ex: [
+    { t: 'mc', q: 'Bölge müdürleri rapordaki bir mağaza satırına “incelendi” notu düşmek istiyor. Başka ekran yok. En sade yol?', o: ['Ayrı bir Fabric uygulaması', 'Rapora gömülü Power Apps görseli', 'Her bölgeye ayrı rapor', 'Notları Excel’de toplamak'], a: 1, why: 'İş raporun içinde ve tek satırlık. Gömülü form ya da veri işlevi düğmesi yeter. Fabric Apps çok ekranlı, ayrı bir iç araç gerektiğinde anlamlıdır.' },
+    { t: 'mc', q: 'Mağaza sipariş talebi, iki kademeli onay, talep geçmişi ve ek dosya isteniyor. Rapordan bağımsız kullanılacak. Hangisi daha uygun?', o: ['Power Automate görseli', 'Veri uyarısı', 'Kapasitede Fabric Apps', 'Pro ile Fabric Apps'], a: 2, why: 'Çok ekranlı, kalıcı durum tutan iç araç Fabric Apps’in alanıdır. Dosya depolama Pro seçeneğinde yok; kapasite ya da deneme gerekir.' },
+    { t: 'mc', q: 'Ekip Pro lisansla Fabric Apps’e başladı; uygulamaya sunucu işlevi eklemek istiyor ve çalışmıyor. Sebep?', o: ['Node.js eski', 'Pro’da Rayfin işlevleri desteklenmiyor', 'Kiracı ayarı kapalı olmalı', 'Önce rapor yayımlanmalı'], a: 1, why: 'Learn: Pro seçeneğinde Rayfin işlevleri, dosya depolama, anonim erişim ve herkese açık site yoktur; veritabanı en çok 1 GB.' },
+    { t: 'mc', q: 'Uygulama F64 kapasitedeki bir çalışma alanında. Depo şefleri yalnız Fabric (Ücretsiz) lisanslı. Uygulamayı açabilirler mi?', o: ['Hayır, herkese Pro gerekir', 'Evet, öğe izni verilirse', 'Hayır, PPU gerekir', 'Yalnız mobil uygulamadan'], a: 1, why: 'Learn: Fabric etkin kapasitedeki çalışma alanında aynı kiracı kullanıcısına Fabric (Ücretsiz) yeter; öğe izni gerekir. Anlam modeli bağlayıcısı varsa o modele erişim de gerekir.' },
+    { t: 'mc', q: 'Kod ajanı uygulamada satışı lakehouse’tan SUM(Tutar) ile hesapladı. Rapor Net Satış’la 95.417 ₺ farklı. Doğru düzeltme?', o: ['Rapordaki ölçüyü SUM(Tutar) yapmak', 'Uygulamada iptalleri ayrıca çıkarmak', 'Uygulamayı anlam modeline bağlamak', 'Farkı dipnotta açıklamak'], a: 2, why: 'İş kuralı bir yerde, modelde yaşar. Uygulamada kuralı yeniden yazmak bugün tutsa da yarın kural değişince yine ayrışır. Anlam modeli bağlayıcısı tek tanımı kullanır.' },
+    { t: 'mc', q: 'Uygulamada her mağaza müdürü bütün mağazaların taleplerini görüyor. İlk bakacağın yer?', o: ['Veri modelindeki @role kuralı', 'Çalışma alanı rolü', 'Tarayıcı önbelleği', 'Kapasite boyutu'], a: 0, why: 'Satır kuralı veri modelinde @role ile yazılır. Çalışma alanı rolü öğe iznini geçersiz kılmaz, ama kaydın kime görüneceğini de belirlemez.' },
+    { t: 'mc', q: 'Geliştirici bir dış servisin API anahtarını hızlıca ön yüz koduna yazmak istiyor. Yanıtın?', o: ['Sorun yok, SSO korur', 'Olmaz; anahtar sunucuda kalır', 'Depo gizliyse olur', 'Yalnız denemede olur'], a: 1, why: 'Learn: gizli bilgi ve anahtarlar koda, ön yüze ve depoya girmez; sorumluluk geliştiricidedir. Dış çağrılar sunucu işlevinden, uygulama kimliğiyle yapılır.' },
+    { t: 'mc', q: 'Tedarikçilerin de girip teslimat bildireceği, şirket dışına açık bir portal isteniyor. Fabric Apps için değerlendirmen?', o: ['En doğru araç', 'Uygun değil; iç kullanıcılar için', 'Pro ile uygun', 'Anonim erişimle uygun'], a: 1, why: 'Fabric Apps kuruluş içi iş kullanıcıları için tasarlandı; yayından sonra Fabric SSO dışında oturum açma yok. Dış portal için başka bir yol seçilir.' },
+    { t: 'query', q: 'Uygulamanın anlam modeli bağlayıcısıyla çalıştıracağı sorguyu yaz: bölgelere göre <b>Net Satış</b> (<code>[Net Satış]</code>) ve <b>Sipariş</b> (<code>[Sipariş Sayısı]</code>). Sonra Marmara’nın 324.948 ₺ olduğunu kontrol et.', start: 'EVALUATE\n', sol: 'EVALUATE\nSUMMARIZECOLUMNS(Musteriler[Bolge], "Net Satış", [Net Satış], "Sipariş", [Sipariş Sayısı])', hint: 'SUMMARIZECOLUMNS(Musteriler[Bolge], "Net Satış", [Net Satış], …)' }
   ]
 });
 })(window);

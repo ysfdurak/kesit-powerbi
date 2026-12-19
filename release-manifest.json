@@ -70,7 +70,7 @@
     "app/certskills.js": "c83e7c1a2af081e5bb65cf7fc9c9f3b5e0cbed9eb6b565969d07c49f787b6ed5",
     "app/examui.js": "1211cb1cc701abe12242bbecebc9dd1d14fcab6bd659e1b2b7c47957be8f9e16",
     "app/x_ileri3.js": "256185c1d62ecbc59eafed856c93cb45e32fdc8c3bb88c8903330e9f62216963",
-    "app/yollar.js": "9fcd5c80af4f590e3e04f03094b2651692476cadaf02c42f236d33d1d6c0b25a",
+    "app/yollar.js": "16577adb0e93150d82dab5444b7f1a518b7659e94abf9d81fa866cc4b49a667f",
     "app/app.css": "acbda660e1bde6a7a43fdc95c91759ef789da524760d8e663f68a1442ac4b26e",
     "app/build/style_old.css": "6fb90b3ef6767fb971155787e51f486b3c77af5a67a3f97b1118b7741c505dd0",
     "app/practice.js": "2f3e05fe3edd90ab9a92af7bfd5ebc3777c19d6d0e9ab000e91ca0ff39be659f",
@@ -189,6 +189,13 @@
         "app/index.html"
       ],
       "note": "Ana sayfanın karşılama ve hero bölümleri HTML'de hazır (data-statik); app.js yerlestir() aynı bölümleri yerinde bırakır (mobil LCP)"
+    },
+    {
+      "date": "2026-12-19",
+      "files": [
+        "app/yollar.js"
+      ],
+      "note": "Güncellik (kullanıcı haberi; Haftalık radar kaçırdı, ysfdurak.com #426): yeni ders fabric-apps (Fabric Apps ve Rayfin SDK; Power Apps görseli / veri işlevi / Fabric Apps seçimi, Pro ve kapasite seçenekleri, @role, öğe izinleri, iş kuralının anlam modelinde kalması; Microsoft Learn Aralık 2026). Sıra: fabric-copilot'tan sonra; Geliştirici yoluna eklendi; fabric-giris ve power-platform derslerine bağlantı notu. lessonval, yolval, longest SORUN 0."
     }
   ]
 }
