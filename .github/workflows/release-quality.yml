@@ -19,6 +19,7 @@ jobs:
       - run: node tools/csp-ozet.mjs index.html # satır içi betik değiştiyse CSP özeti de yenilenmiş mi (eskiyse uygulama açılmaz)
       - run: node tests/newdata.cjs
       - run: node tests/vaka-depo.cjs
+      - run: node tests/ortak-sozluk.cjs # beş Kesit'te aynı düğme ve ileti adları (karar 19 Aralık 2026)
       - name: Verify recovery layer from published bundle
         run: |
           node -e "const s=require('fs').readFileSync('kesit.js','utf8').split(/\/\* ===== ([^\\n]+) ===== \*\//); const i=s.indexOf('recovery.js'); if(i<0)throw Error('recovery missing'); require('fs').writeFileSync('/tmp/recovery.js',s[i+1].trimStart());"
@@ -35,4 +36,15 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: pip install playwright==1.* && python3 -m playwright install --with-deps chromium
-      - run: python3 tests/tarayici_on_test.py . # iki sekme, Baştan başla geri al, toplamsız alıştırmada gizli test (ön test 18 Aralık 2026)
+      - run: python3 tests/tarayici_on_test.py . # iki sekme, Sıfırla geri al, toplamsız alıştırmada gizli test (ön test 18 Aralık 2026)
+  ekran:
+    # Ortak ekran testi (ysfdurak.com/sablonlar/ekran-testleri), karar 19 Aralık 2026
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - run: pip install playwright==1.* && python3 -m playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /dev/null 2>&1 &
+          sleep 1
+          python3 tests/ekran/ekran_testleri.py --adres http://127.0.0.1:8765/ --ayar tests/ekran/ekran.json
