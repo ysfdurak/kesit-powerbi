@@ -27,22 +27,22 @@
     "553 referans çözüm (newdata)"
   ],
   "files": {
-    "index.html": "d0ca4731f649fb0dcbda71403ee0fe66e98bc3c1e0f306845567746de248f9dc",
-    "kesit.js": "96e78ef03ab367995429e847eedc74437d27a88dc0db28fc4bd9669b0697226d",
+    "index.html": "69e0fc9347bfe8fb0eab2308e2015f713c345c77bc3a8bd615f11184d10b11b1",
+    "kesit.js": "87c6bdad2ee6f6ff4456a3a9fea907e540549f29a8a4ea244a9b21041633d066",
     "config.js": "52eec5e4a5b9bd6ef42b41f004d985ada5a70b9e4761858da57f76e1228b0ddf",
-    "sw.js": "6a73bda3bc280e17284d739243db11f1eff43edd4828622d562c3ebe0d758390",
+    "sw.js": "83ddb5388ce332b76147dd2d2c7cabff55e60f68c7267cbb9dfb99427cbcf5be",
     "veri/wms-sevkiyat/sevkiyat.csv": "01e1d34773073f013b630a031abb992d5b8b2387e79a77c14caad4733020444a",
     "veri/wms-sevkiyat/BRIF-UAT.md": "6c20ca28f337328b0f2db26ef4b261bd895f9ab16d9926f17dfcc07876d14664",
     "ders/dp600/index.html": "60e31359adfb6cae5f5dc2e8eb8b7bf82f39b045863b3a1127c68b235b111aa3",
     "ders/fabric-veri-alma/index.html": "e2245445bd8fea8e8a94d66be70894d4e67512e99dc08e77f2ed42c23c229bcd",
-    "README.md": "6d5a7451a2ba629597c1be46567c443b49cbc01a28b5304ee015876781d287c6",
-    "content-manifest.json": "a300b0609e56c57842195d72e00bbdc9dd82098a5a7843d6dc9801181b5bf14a",
+    "README.md": "eaa596c22440d2521becd8b0c4274aa16021c0e59d5ddbfe730be2e5cc915e6b",
+    "content-manifest.json": "e2c16719ed094833973a5b867cdaec316fee6151d744f75911df2b5bb728671d",
     "en-tour.js": "08b83c7ae0abb4bb61efec7babafa0518c70030a1a206057fa764ad22c1f3745",
     "vaka/depo/index.html": "5f136c108d010dc48f929dac4e2b82fec8a4ccd4fb96d3b9b991ecdd70ac9724",
     "vaka/depo/beklenen.json": "491c33107a7dc22aaa897c1b219a012510b2e224e889e257b2be7a6342a426f3",
     "vaka/depo/dax.js": "6d48ab071e7238b5f55d478430a20a639efbabc6f28c6b2dd2c3492bc47422ef",
     "tests/vaka-depo.cjs": "70b57822b845fc2b8583f3c5dd7213b1f1b1eeaaad33590e34a6ed6d309838c1",
-    "sitemap.xml": "8c2eacc4e42ec0bf8e7c4393cbd7e999b351724e4ac59f6c4b29acf7ce0ee3a5",
+    "sitemap.xml": "6e75db5abd61393104cc45d1dbcf222d92d9e39646a01a84c888409bb1d706e6",
     ".github/workflows/release-quality.yml": "3c5488ea9377905a193a96a246246d94b2870a0feb9ad1460fc1aa4c3911983a",
     "ders/hesap-tablolar/index.html": "054fd326e428013b8e5d71b407c2d52fc84985266809c39d96d80e13adb422e6",
     "KALAN-GOREVLER.md": "1e7a93a83bc729a1407068b19b0ede2576380099abd9687aa7ddf1ba856a5b83",
@@ -127,6 +127,19 @@
         "sw.js"
       ],
       "note": "Ana sayfanın karşılama ve hero bölümleri HTML'de hazır (data-statik); kesit.js aynı bölümleri yerinde bırakır (mobil LCP). Kaynak: kaynak dalı performans/hazir-hosgeldin"
+    },
+    {
+      "date": "2026-12-19",
+      "files": [
+        "index.html",
+        "kesit.js",
+        "sw.js",
+        "README.md",
+        "content-manifest.json",
+        "sitemap.xml",
+        "ders/fabric-apps/index.html"
+      ],
+      "note": "Yeni ders fabric-apps (Fabric Apps ve Rayfin SDK; Microsoft Learn Aralık 2026), kaynak PR #60'tan derlendi. 161 ders, 1.459 alıştırma. Kaynakta lessonval, yolval, longest, hiddenval SORUN 0, tarayıcı ön testi temiz; paket 1280 ve 390 px'te açıldı, sorgu alıştırması tarayıcıda çözüldü."
     }
   ]
 }
