@@ -27,14 +27,14 @@
     "553 referans çözüm (newdata)"
   ],
   "files": {
-    "index.html": "69e0fc9347bfe8fb0eab2308e2015f713c345c77bc3a8bd615f11184d10b11b1",
-    "kesit.js": "87c6bdad2ee6f6ff4456a3a9fea907e540549f29a8a4ea244a9b21041633d066",
+    "index.html": "f3f315fe84147f81766a7cfe8a8d93ef1b2208c4c38f5af2c0e71f9f82841f44",
+    "kesit.js": "7a10b71ec398e327f6ff98779247db34709ed97b380d82b11e86bad76675d37a",
     "config.js": "52eec5e4a5b9bd6ef42b41f004d985ada5a70b9e4761858da57f76e1228b0ddf",
-    "sw.js": "83ddb5388ce332b76147dd2d2c7cabff55e60f68c7267cbb9dfb99427cbcf5be",
+    "sw.js": "a4af26954d0425413b75aeac66734b19d0cd6ba02665155e03922feb4278a879",
     "veri/wms-sevkiyat/sevkiyat.csv": "01e1d34773073f013b630a031abb992d5b8b2387e79a77c14caad4733020444a",
     "veri/wms-sevkiyat/BRIF-UAT.md": "6c20ca28f337328b0f2db26ef4b261bd895f9ab16d9926f17dfcc07876d14664",
     "ders/dp600/index.html": "60e31359adfb6cae5f5dc2e8eb8b7bf82f39b045863b3a1127c68b235b111aa3",
-    "ders/fabric-veri-alma/index.html": "e2245445bd8fea8e8a94d66be70894d4e67512e99dc08e77f2ed42c23c229bcd",
+    "ders/fabric-veri-alma/index.html": "0cee21397d57ba4e3f9999215e2834d253a50512626769b3599dcff637e66d5e",
     "README.md": "eaa596c22440d2521becd8b0c4274aa16021c0e59d5ddbfe730be2e5cc915e6b",
     "content-manifest.json": "e2c16719ed094833973a5b867cdaec316fee6151d744f75911df2b5bb728671d",
     "en-tour.js": "08b83c7ae0abb4bb61efec7babafa0518c70030a1a206057fa764ad22c1f3745",
@@ -140,6 +140,16 @@
         "ders/fabric-apps/index.html"
       ],
       "note": "Yeni ders fabric-apps (Fabric Apps ve Rayfin SDK; Microsoft Learn Aralık 2026), kaynak PR #60'tan derlendi. 161 ders, 1.459 alıştırma. Kaynakta lessonval, yolval, longest, hiddenval SORUN 0, tarayıcı ön testi temiz; paket 1280 ve 390 px'te açıldı, sorgu alıştırması tarayıcıda çözüldü."
+    },
+    {
+      "date": "2026-12-19",
+      "files": [
+        "index.html",
+        "kesit.js",
+        "sw.js",
+        "ders/fabric-veri-alma/index.html"
+      ],
+      "note": "Fabric etiketi FABRİC yerine FABRIC (lang=\"en\"); kaynak PR #62'den derlendi. Chromium 390 px'te doğrulandı."
     }
   ]
 }
