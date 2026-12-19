@@ -1,0 +1,168 @@
+{
+ "_aciklama": "Kesit Power BI ortak ekran testi (ysfdurak.com/sablonlar/ekran-testleri). kaynak dalında app/, main'de depo kökü sunulur: python3 -m http.server 8765 -d app & python3 tests/ekran/ekran_testleri.py --adres http://127.0.0.1:8765/ --ayar tests/ekran/ekran.json",
+ "diller": {
+  "tr": ""
+ },
+ "gorunum": [
+  390,
+  844
+ ],
+ "bekle_ms": 2500,
+ "sure_asimi_ms": 120000,
+ "ortak_oturum": true,
+ "hazirla": [
+  {
+   "js": "async () => { for (let i = 0; i < 100 && !(window.PBI_LESSONS && document.querySelector('main') && document.querySelector('main').innerText.trim().length > 20); i++) await new Promise(r => setTimeout(r, 300)); if (!window.PBI_LESSONS) throw new Error('Kesit Power BI açılmadı: içerik yüklenmedi (CSP ya da betik hatası)') }"
+  }
+ ],
+ "yok": {
+  "dil": "Kesit Türkçe bir eğitimdir; ?lang=en yalnız İngilizce tanıtım paneli ekler.",
+  "gecersiz": "Sayı ya da tarih girilen form alanı yok; DAX ve M editörüne yazılan her metin motorun hata iletisiyle döner.",
+  "rastgele": "İlerleme kuralları (iki sekme, bozuk yedek, dev taslak, Sıfırla, gizli test) tests/tarayici_on_test.py'de.",
+  "dosya": "İndirilen dosyalar JSON yedek ve veri paketi (zip); sayı biçimi denetlenecek Excel/CSV çıktısı uygulamada üretilmiyor."
+ },
+ "esit": [
+  {
+   "ad": "Ders sayısı: ana sayfa = içerik",
+   "kaynaklar": [
+    {
+     "ad": "ana sayfa",
+     "sayfa": "",
+     "desen": "([\\d.]+) ders"
+    },
+    {
+     "ad": "içerik",
+     "sayfa": "",
+     "js": "() => PBI_LESSONS.length"
+    }
+   ]
+  },
+  {
+   "ad": "Alıştırma sayısı: ana sayfa = Pratik",
+   "kaynaklar": [
+    {
+     "ad": "ana sayfa",
+     "sayfa": "",
+     "desen": "([\\d.]+) alıştırma"
+    },
+    {
+     "ad": "Pratik",
+     "sayfa": "#pratik",
+     "desen": "([\\d.]+) alıştırma"
+    }
+   ]
+  }
+ ],
+ "taslak": [
+  {
+   "ad": "DAX editörü",
+   "sayfa": "#ders-dax-sayma/5",
+   "alan": "#daxEditor",
+   "deger": "COUNTROWS(Satislar) -- taslak",
+   "olaylar": [
+    "yenile"
+   ]
+  }
+ ],
+ "bos": [
+  {
+   "ad": "Dokunulmamış alıştırma",
+   "sayfa": "#ders-dax-sayma/5",
+   "adimlar": [
+    {
+     "js": "() => { const e = document.querySelector('#daxEditor'); e.value = ''; e.dispatchEvent(new Event('input', {bubbles: true})) }"
+    }
+   ],
+   "gonder": "button[data-act=check]",
+   "degismez": "() => JSON.stringify((JSON.parse(localStorage.getItem('pbipatika.v1') || '{}').ex) || {})",
+   "bekle": 2500
+  }
+ ],
+ "iki_sekme": [
+  {
+   "ad": "İki sekmede çözülen alıştırmalar",
+   "sayfa": "#ders-dax-sayma/5",
+   "a": [
+    {
+     "js": "() => { const e = document.querySelector('#daxEditor'); e.value = 'VAR n = CALCULATE(COUNTROWS(Satislar), Satislar[Durum] = \"İade\")\\nRETURN IF(ISBLANK(n), 0, n)'; e.dispatchEvent(new Event('input', {bubbles: true})) }"
+    },
+    {
+     "tikla": "button[data-act=check]"
+    },
+    {
+     "bekle": 2500
+    }
+   ],
+   "b": [
+    {
+     "js": "() => { const e = document.querySelector('#daxEditor'); e.value = 'COUNTROWS(Satislar) -- B sekmesi taslağı'; e.dispatchEvent(new Event('input', {bubbles: true})) }"
+    },
+    {
+     "bekle": 1500
+    }
+   ],
+   "kontrol": "() => { const o = JSON.parse(localStorage.getItem('pbipatika.v1') || '{}'); const ex = o.ex || {}, d = JSON.stringify(o.drafts || {}); return 'dax-sayma:4' in ex && d.includes('B sekmesi taslağı') || 'kayıtta ex: ' + Object.keys(ex).join(', ') + ' · taslak: ' + d.slice(0, 80) }"
+  }
+ ],
+ "duzen": [
+  {
+   "ad": "Ana sayfa",
+   "sayfa": ""
+  },
+  {
+   "ad": "Öğrenme yolları",
+   "sayfa": "#paths"
+  },
+  {
+   "ad": "Dersler",
+   "sayfa": "#curr"
+  },
+  {
+   "ad": "Ders",
+   "sayfa": "#ders-dax-sayma/5",
+   "haric": ".ed-shell",
+   "_haric_neden": "Editörün renklendirme katmanı yazılanı bilerek kırpar; yazı alanı kendi içinde kayar. Sonuç ve uyarı alanları denetlenir."
+  },
+  {
+   "ad": "Pratik",
+   "sayfa": "#pratik"
+  },
+  {
+   "ad": "Arena",
+   "sayfa": "#arena"
+  },
+  {
+   "ad": "Sınavlar",
+   "sayfa": "#sinav"
+  },
+  {
+   "ad": "Power Query Lab",
+   "sayfa": "#pq",
+   "artik_izin": [
+    "null"
+   ],
+   "_artik_izin_neden": "M dilinde null bir değerdir; laboratuvar sorgu ve önizlemesinde bilerek görünür."
+  },
+  {
+   "ad": "Veri setleri",
+   "sayfa": "#veriler"
+  },
+  {
+   "ad": "Sık hatalar",
+   "sayfa": "#hatalar",
+   "artik_izin": [
+    "NaN",
+    "null"
+   ],
+   "_artik_izin_neden": "DAX'ta sıfıra bölmenin NaN sonucu ve M'de null değeri bu sayfanın konusudur."
+  },
+  {
+   "ad": "İlerlemem",
+   "sayfa": "#profile"
+  },
+  {
+   "ad": "Hakkında",
+   "sayfa": "#hakkinda"
+  }
+ ]
+}

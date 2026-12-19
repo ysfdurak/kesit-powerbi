@@ -1,7 +1,7 @@
 """Tarayıcı ön test denetimleri (ön test 18 Aralık 2026). Çalıştırma: python3 tests/tarayici_on_test.py [klasör]
 (varsayılan: kaynak dalında app/, main'de depo kökü). Playwright Chromium ister.
 1) İki sekme: bir sekmenin kaydı öbüründe çözülen alıştırmayı silmemeli (eskiden son yazan kazanıyordu).
-2) Baştan başla: yazılan ölçü sorulmadan siliniyordu; artık "Geri al" ile geri gelir.
+2) Sıfırla: yazılan ölçü sorulmadan siliniyordu; artık "Geri al" ile geri gelir.
 3) Gizli test: toplam satırı gösterilmeyen alıştırmada gizli test toplamı da karşılaştırıyordu; RANKX(ALLSELECTED(...)) gibi
    sonucu doğru çözüm "Gizli test başarısız" ve yanlış gerekçe ("ALL dilimleyiciyi de siler") alıyordu.
 4) Tur 2 (19 Aralık 2026): bir alıştırmaya MB'larca metin yapıştırılınca, başka alıştırmaya geçilse de sonraki bütün kayıtlar
@@ -49,14 +49,14 @@ def main():
             sorun.append("B sekmesinin kaydı A sekmesinde çözülen alıştırmayı sildi (ex['vaka-satis:0'] yok)")
         if 'dax-sayma:4' not in ex:
             sorun.append('B sekmesinin kendi çözümü kaydedilmedi: ' + cevap[:80])
-        # Baştan başla geri alınabilir mi
+        # Sıfırla geri alınabilir mi
         yazilan = 'SUM(Satislar[Tutar]) -- emek'
         b.fill('#daxEditor', yazilan); b.locator('button[data-act="reset-ed"]').click(); b.wait_for_timeout(300)
         geri = b.locator('button[data-act="reset-undo"]')
         if geri.count():
             geri.first.click(); b.wait_for_timeout(300)
         if b.input_value('#daxEditor') != yazilan:
-            sorun.append(f"Baştan başla yazılan ölçüyü geri alınamaz biçimde sildi (sonra: {b.input_value('#daxEditor')!r})")
+            sorun.append(f"Sıfırla yazılan ölçüyü geri alınamaz biçimde sildi (sonra: {b.input_value('#daxEditor')!r})")
         # Gizli test: görselde olmayan satır karşılaştırılmamalı
         b.goto(adres + '#ders-pencere/3'); b.wait_for_selector('#daxEditor'); b.wait_for_timeout(1500)
         t = kontrol(b, 'RANK(DENSE, ALLSELECTED(Satislar[Kanal]), ORDERBY([Net Satış], DESC))')
@@ -94,7 +94,7 @@ def main():
         sorun.append('sayfa hatası: ' + hatalar[0][:200])
     if sorun:
         print('TARAYICI ÖN TEST: KIRMIZI\n- ' + '\n- '.join(sorun)); sys.exit(1)
-    print('TARAYICI ÖN TEST: TEMİZ (iki sekme, Baştan başla geri al, gizli test, dev taslak, yeni veri denetimi)')
+    print('TARAYICI ÖN TEST: TEMİZ (iki sekme, Sıfırla geri al, gizli test, dev taslak, yeni veri denetimi)')
 
 
 if __name__ == '__main__':
