@@ -6,7 +6,7 @@ Bu dosya `kaynak` dalında tutulur (`main` derlenmiş sitedir). `tools/durum-kon
 | Alan | Değer |
 |---|---|
 | **Sürüm** | sürüm numarası yok, yayın tarihi `release-manifest.json` içinde |
-| **Son doğrulama** | 2026-12-15 · yeni adrese geçiş: yönlendirme, ilerleme aktarımı ve çevrimdışı açılış Chrome'da denendi · önceki: 2026-12-08 · Pages paketinde CSP satır içi betikleri 'unsafe-inline' yerine SHA-256 özetiyle izinli (app/build/ghhead.py üretir, satır içi işleyici varsa paket durur); paket 10 ekranda konsol hatasız · önceki: 2026-12-04 · yeni ders power-bi-mcp: lessonval ve yolval SORUN 0, kurtarma, newdata, vaka ve özet kontrolleri geçti |
+| **Son doğrulama** | 2026-12-19 · yeni ders fabric-apps (Fabric Apps ve Rayfin, Learn Aralık 2026): lessonval, yolval, longest, termval, snip, exval, cross, hiddenval, argval SORUN 0; paket 1280 ve 390 px’te açıldı, sorgu alıştırması tarayıcıda çözüldü · önceki: 2026-12-15 · yeni adrese geçiş: yönlendirme, ilerleme aktarımı ve çevrimdışı açılış Chrome'da denendi · önceki: 2026-12-08 · Pages paketinde CSP satır içi betikleri 'unsafe-inline' yerine SHA-256 özetiyle izinli (app/build/ghhead.py üretir, satır içi işleyici varsa paket durur); paket 10 ekranda konsol hatasız · önceki: 2026-12-04 · yeni ders power-bi-mcp: lessonval ve yolval SORUN 0, kurtarma, newdata, vaka ve özet kontrolleri geçti |
 | **Test** | `progress-quality.yml` (ilerleme ve içerik doğrulayıcıları) |
 | **Demo** | https://kesit.ysfdurak.com/powerbi/ |
 | **Yayın** | `kaynak` dalı düzenlenir; derlenen site `main` dalına alınır, Cloudflare Workers yayınlar. GitHub Pages açık kalır: eski adresten yönlendirme ve ilerleme aktarımı (`tasima.js`) oradan çalışır |
