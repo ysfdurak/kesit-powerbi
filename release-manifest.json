@@ -206,6 +206,16 @@
         "app/build/body.html"
       ],
       "note": "Fabric modül adı Türkçe büyük harfe çevrilince FABRİC görünüyordu (ders listesi başlığı, ana sayfa üst etiketi, statik ders sayfaları). İngilizce ad lang=\"en\" ile sarıldı: app.js modAd, build/body.html, build/statik.js. Chromium 390 px'te FABRIC doğrulandı; tarayıcı ön testi temiz."
+    },
+    {
+      "date": "2026-12-21",
+      "files": [
+        "app/c12.js",
+        "app/c19.js",
+        "app/c26.js",
+        "DURUM.md"
+      ],
+      "note": "Güncellik radarı 21 Aralık 2026: fabric-giris'te 'Fabric IQ önizleme' cümlesi düzeltildi (Build 2026'da GA; ontoloji Learn'de hâlâ önizleme). kql-gercek-zaman (Activator bölümü) dersine iş olayları paragrafı (Eventstream ve Activator, Ignite 2026'da GA). fabric-apps durum kutusu: Learn arşivi Preview, Ignite özetleri GA, güncel Learn sayfası etiketsiz; kontrol tarihi 21 Aralık 2026. Alıştırma sayısı değişmedi. lessonval, termval, longest, snip, exval, hiddenval, yolval SORUN 0."
     }
   ]
 }
