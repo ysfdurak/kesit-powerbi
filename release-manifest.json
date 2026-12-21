@@ -28,9 +28,9 @@
   ],
   "files": {
     "index.html": "a9e3834959fa9d92006e1b2826982b6942d57a6a2e6cf6a370051362f1123cb5",
-    "kesit.js": "a51a2c1e3a18cba75ca06336095cca83178651266a2803286a759ac2260042a7",
+    "kesit.js": "775b145fc5815ce13cf72aa47b56a781914b9037126852a68e46b934a3a87c92",
     "config.js": "52eec5e4a5b9bd6ef42b41f004d985ada5a70b9e4761858da57f76e1228b0ddf",
-    "sw.js": "e96bb247f043aaadab205ba6f0f32224bcbe1928ebe6c0edfe44ff14846e2948",
+    "sw.js": "fc856259d9440ac07db839f52bb6e14e5a009ee6a3e86384601d8e2e38434f77",
     "veri/wms-sevkiyat/sevkiyat.csv": "01e1d34773073f013b630a031abb992d5b8b2387e79a77c14caad4733020444a",
     "veri/wms-sevkiyat/BRIF-UAT.md": "6c20ca28f337328b0f2db26ef4b261bd895f9ab16d9926f17dfcc07876d14664",
     "ders/dp600/index.html": "60e31359adfb6cae5f5dc2e8eb8b7bf82f39b045863b3a1127c68b235b111aa3",
@@ -150,6 +150,17 @@
         "ders/fabric-veri-alma/index.html"
       ],
       "note": "Fabric etiketi FABRİC yerine FABRIC (lang=\"en\"); kaynak PR #62'den derlendi. Chromium 390 px'te doğrulandı."
+    },
+    {
+      "date": "2026-12-21",
+      "files": [
+        "kesit.js",
+        "sw.js",
+        "ders/fabric-giris/index.html",
+        "ders/kql-gercek-zaman/index.html",
+        "ders/fabric-apps/index.html"
+      ],
+      "note": "Güncellik radarı 21 Aralık 2026, kaynak PR'ından derlendi: fabric-giris (Fabric IQ Build 2026'da GA, ontoloji önizleme), kql-gercek-zaman (iş olayları: Eventstream ve Activator, Ignite 2026'da GA), fabric-apps durum kutusu (Learn arşivi Preview, Ignite özetleri GA; kontrol tarihi 21 Aralık 2026). Ders ve alıştırma sayısı değişmedi (161 ders, 1.459 alıştırma)."
     }
   ]
 }
