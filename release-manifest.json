@@ -27,14 +27,14 @@
     "553 referans çözüm (newdata)"
   ],
   "files": {
-    "index.html": "a9e3834959fa9d92006e1b2826982b6942d57a6a2e6cf6a370051362f1123cb5",
-    "kesit.js": "775b145fc5815ce13cf72aa47b56a781914b9037126852a68e46b934a3a87c92",
+    "index.html": "b3a0689b7a8a27f152bf81fc47d1e55fdd8551e0a708364ad5e27dd924483a20",
+    "kesit.js": "73ea79368d265de54f513fe07ea7069a28dd2e34c840abc299d6ba1049ce3e31",
     "config.js": "52eec5e4a5b9bd6ef42b41f004d985ada5a70b9e4761858da57f76e1228b0ddf",
-    "sw.js": "fc856259d9440ac07db839f52bb6e14e5a009ee6a3e86384601d8e2e38434f77",
+    "sw.js": "9b2fdada58d2ebc25fb8c7b318ae7257bb8f77193f37d003957cba07f2c83503",
     "veri/wms-sevkiyat/sevkiyat.csv": "01e1d34773073f013b630a031abb992d5b8b2387e79a77c14caad4733020444a",
     "veri/wms-sevkiyat/BRIF-UAT.md": "6c20ca28f337328b0f2db26ef4b261bd895f9ab16d9926f17dfcc07876d14664",
-    "ders/dp600/index.html": "60e31359adfb6cae5f5dc2e8eb8b7bf82f39b045863b3a1127c68b235b111aa3",
-    "ders/fabric-veri-alma/index.html": "0cee21397d57ba4e3f9999215e2834d253a50512626769b3599dcff637e66d5e",
+    "ders/dp600/index.html": "155368d4f4e44b44d4ca9ed972798710ca32b73704c2890ca248a5f52a77a064",
+    "ders/fabric-veri-alma/index.html": "df449d15000150b2c84d993d0df1b73313542fd31676b2d840726842f0cbd5aa",
     "README.md": "eaa596c22440d2521becd8b0c4274aa16021c0e59d5ddbfe730be2e5cc915e6b",
     "content-manifest.json": "e2c16719ed094833973a5b867cdaec316fee6151d744f75911df2b5bb728671d",
     "en-tour.js": "08b83c7ae0abb4bb61efec7babafa0518c70030a1a206057fa764ad22c1f3745",
@@ -44,7 +44,7 @@
     "tests/vaka-depo.cjs": "70b57822b845fc2b8583f3c5dd7213b1f1b1eeaaad33590e34a6ed6d309838c1",
     "sitemap.xml": "6e75db5abd61393104cc45d1dbcf222d92d9e39646a01a84c888409bb1d706e6",
     ".github/workflows/release-quality.yml": "d265eee166b2e713cc48d9a8c98874ad28fed469e7bb6cb1f2a82a567db2c91c",
-    "ders/hesap-tablolar/index.html": "054fd326e428013b8e5d71b407c2d52fc84985266809c39d96d80e13adb422e6",
+    "ders/hesap-tablolar/index.html": "e2d88a183372e99e7a98e40f648232b7d52eaaa8cfdd2cec6fb0e5a1b55f7adc",
     "KALAN-GOREVLER.md": "1e7a93a83bc729a1407068b19b0ede2576380099abd9687aa7ddf1ba856a5b83",
     "referans-rapor/README.md": "465b6672cb6dae4cab51488c96f4bb869600d1bac20af715236761b306f46486",
     "veri/lezzet-kurye-desktop-referans.zip": "3fd0839afb0b90588b3dc0562d081be9313bf6111b538ae696e9f058d59f0423",
@@ -161,6 +161,17 @@
         "ders/fabric-apps/index.html"
       ],
       "note": "Güncellik radarı 21 Aralık 2026, kaynak PR'ından derlendi: fabric-giris (Fabric IQ Build 2026'da GA, ontoloji önizleme), kql-gercek-zaman (iş olayları: Eventstream ve Activator, Ignite 2026'da GA), fabric-apps durum kutusu (Learn arşivi Preview, Ignite özetleri GA; kontrol tarihi 21 Aralık 2026). Ders ve alıştırma sayısı değişmedi (161 ders, 1.459 alıştırma)."
+    },
+    {
+      "date": "2026-12-21",
+      "files": [
+        "index.html",
+        "kesit.js",
+        "sw.js",
+        "olcum-ders.js",
+        "ders/*"
+      ],
+      "note": "Anonim kullanım ölçümü (ysfdurak.com ortak ölçüm servisi, proje kesit-powerbi), kaynak PR'ıyla aynı değişiklik: yalnız kesit.ysfdurak.com'da olcum-ders.js ortak ölçümü yükler; uygulamada ekran adı adresin # kısmından (ders:<kimlik>, diğer ekranlar adıyla), ders okuma sayfalarında sayfa:<kimlik>, etkin süre ve gelinen site gider; yazılan DAX, cevap ve ilerleme gitmez. CSP'lere olcum.ysfdurak.com eklendi; Hakkında › Gizlilik ve ders sayfası alt bilgisi güncellendi."
     }
   ]
 }
