@@ -118,6 +118,7 @@
       const two = src.slice(i, i + 2);
       if (['<=', '>=', '<>', '==', '&&', '||', ':='].includes(two)) { push('op', two, s); i += 2; continue; }
       if ('+-*/^&=<>(),{};'.includes(c)) { push('op', c, s); i++; continue; }
+      if (c === '.' && /^\.\s*\[/.test(src.slice(i))) err('“.[Date]”, “.[Yıl]” gibi yazım Power BI Desktop’ın otomatik tarih hiyerarşisidir (hızlı ölçüler böyle üretir); bu motorda yok. Noktadan sonrasını sil, tarih sütununu doğrudan yaz: Tarih[Tarih].');
       err('Beklenmeyen karakter: “' + c + '”');
     }
     push('eof', null, n);
