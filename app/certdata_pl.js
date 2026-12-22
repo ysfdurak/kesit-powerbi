@@ -63,7 +63,7 @@ W.PBI_CERTQ = (W.PBI_CERTQ || []).concat([
   o:['Yalnızca Temizle (Clean) uygula ve null satırları filtreyle kaldır',
      'Yinelenenleri kaldır (Remove duplicates), null’ları olduğu gibi bırak',
      'Kırp (Trim), Her Sözcüğü Büyük Harfle Başlat (Capitalize Each Word), sonra null’ları “Bilinmiyor” ile değiştir',
-     'Sütun türünü Metin yap; Power Query büyük/küçük harf farkını kendisi giderir'], a:2,
+     'Sütun türünü Metin yap, Power Query büyük/küçük harf farkını kendisi giderir'], a:2,
   why:'Kırp sondaki boşluğu, büyük harf dönüşümü yazım farkını giderir; Değerleri değiştir ile null “Bilinmiyor” olur. Temizle yalnızca yazdırılamayan karakterleri siler; null satırları silmek müşteri kaybettirir; Power Query metin karşılaştırmasında büyük/küçük harfe duyarlıdır.' },
 
 /* ---------------- Modelle ---------------- */
@@ -136,10 +136,10 @@ W.PBI_CERTQ = (W.PBI_CERTQ || []).concat([
 /* ---------------- Görselleştir ve analiz et ---------------- */
 { ex:'pl300', id:'pl-n23', k:'Görselleştir ve analiz et', s:'pl-cr3', type:'mc',
   q:'Bir rapor sayfasına Copilot ile anlatı görseli (Narrative with Copilot) ekledin. Kullanıcı Bölge dilimleyicisinde “Ege”yi seçiyor ama özet metni hâlâ tüm bölgelerden söz ediyor. En doğru açıklama hangisi?',
-  o:['Dilimleyici etkileşimi kapalıdır; Etkileşimleri düzenle’den “Filtre” seçilmelidir',
+  o:['Dilimleyici etkileşimi kapalıdır, Etkileşimleri düzenle’den “Filtre” seçilmelidir',
      'Copilot özetleri yalnızca anlam modeli zamanlanmış yenilemesinden sonra güncellenir',
      'Kapsam “tüm rapor” seçildiği için görsel dilimleyicileri hiçbir zaman dikkate almaz',
-     'Özet kendiliğinden güncellenmez; görseldeki yenile düğmesi kullanılır'], a:3,
+     'Özet kendiliğinden güncellenmez, görseldeki yenile düğmesi kullanılır'], a:3,
   why:'Copilot anlatı görseli filtre ya da dilimleyici değiştiğinde özeti kendiliğinden yeniden üretmez; kullanıcı görselin yenile düğmesine basınca güncel seçimlere göre yeni özet alınır.' },
 { ex:'pl300', id:'pl-n24', k:'Görselleştir ve analiz et', s:'pl-cr7', type:'multi',
   q:'Raporu Düzenleme görünümünde açtın ve Copilot bölmesiyle yeni bir rapor sayfası oluşturmak istiyorsun. Hangi iki ifade doğrudur? İki tane seç.',
@@ -274,7 +274,7 @@ W.PBI_CASES = (W.PBI_CASES || []).concat([
   qs:[
     { id:'case-pl-1-q1', k:'Yönet ve güvenli hâle getir', s:'pl-ws6', type:'mc',
       q:'Gece 02:00 zamanlanmış yenilemesinin çalışması için ne gereklidir?',
-      o:['SharePoint dosyasını OneDrive’a taşımak', 'Anlam modelini DirectQuery’ye çevirmek', 'SQL Server için şirket içi veri ağ geçidi', 'Satış tablosu için artımlı yenilemeyi kapatmak'], a:2,
+      o:['SharePoint için kurumsal ağ geçidi', 'SQL Server’da herkese açık bir IP adresi', 'SQL Server için şirket içi veri ağ geçidi', 'Modelin kapasitede bir alana taşınması'], a:2,
       why:'Satış verisi şirket içi bir SQL Server’da olduğu için Service’in bu kaynağa ulaşması şirket içi veri ağ geçidi ister. SharePoint Online bir bulut kaynağıdır, ağ geçidi gerekmez. DirectQuery’ye geçmek de şirket içi kaynak için ağ geçidi ihtiyacını ortadan kaldırmaz.' },
     { id:'case-pl-1-q2', k:'Veriyi hazırla', s:'pl-tl4', type:'mc',
       q:'Hedef dosyası için hangi Power Query dönüşümü gereksinimi karşılar?',

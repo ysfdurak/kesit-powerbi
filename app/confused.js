@@ -85,7 +85,7 @@ W.PBI_CONFUSED = [
     ['COUNTROWS(ALL(Kategori))', 'COUNTROWS(ALL(Urunler[Kategori]))']
   ] },
   quiz: [
-    { q: 'Görselde kategori listesinde “(Boş)” satırı çıktı. En olası sebep?', o: ['Kategori sütununda yazım hatası var', 'Tarih tablosu işaretlenmemiş', 'İlişki çift yönlü kurulmuş', 'Eşleşmeyen olgu anahtarları var'], a: 3, why: 'Eşleşmeyen olgu satırları için motor boyut tarafına sanal bir boş satır ekler. Çözüm, eksik boyut kayıtlarını eklemek ya da anahtarı Power Query’de düzeltmektir.' },
+    { q: 'Görselde kategori listesinde “(Boş)” satırı çıktı. En olası sebep?', o: ['Kategori sütununda yazım farkları var', 'Satışlar’da tarihi boş satırlar var', 'Kategori tablosunda yinelenen satırlar var', 'Olguda, boyutta karşılığı olmayan anahtar var'], a: 3, why: 'Eşleşmeyen olgu satırları için motor boyut tarafına sanal bir boş satır ekler. Çözüm, eksik boyut kayıtlarını eklemek ya da anahtarı Power Query’de düzeltmektir.' },
     { q: 'Eşleşmeyen satırlar varken hangisi bu sanal boş satırı içermez?', o: ['`VALUES(Urunler[Kategori])`', '`DISTINCT(Urunler[Kategori])`', '`ALL(Urunler[Kategori])`', '`ALLSELECTED(Urunler[Kategori])`'], a: 1, why: 'DISTINCT yalnızca sütunda gerçekten bulunan değerleri döndürür; VALUES ve ALL ilişkiden gelen sanal boş satırı da ekler.' },
     { q: 'Kategori satırlarının olduğu bir matriste `COUNTROWS(VALUES(Urunler[Kategori]))` her satırda kaç verir?', o: ['1', 'Kategori sayısı', 'O kategorideki ürün sayısı', 'Boş'], a: 0, why: 'VALUES o anki filtre bağlamındaki farklı değerleri döndürür; her satırda yalnızca bir kategori görünür. ALL kullansaydın her satırda tüm kategorilerin sayısı çıkardı.' }
   ]
@@ -354,9 +354,9 @@ W.PBI_CONFUSED = [
   rule: 'Ortak temizlik adımlarını tek yerde tutup ondan birden çok tablo türeteceksen Başvuru; aynı adımlarla başlayıp tamamen farklı bir yöne gidecek bağımsız bir sorgu istiyorsan Çoğalt.',
   body: 'Tipik kalıp: ham satış sorgusunu temizle, yüklemeyi kapat (Yüklemeyi etkinleştir işaretini kaldır), sonra ondan Başvuru ile olgu ve boyut sorguları türet.',
   quiz: [
-    { q: 'Temel sorguya yeni bir temizlik adımı ekledin; türetilen sorguların hepsinin bunu alması gerekiyor. Türetilenler nasıl oluşturulmalıydı?', o: ['Çoğalt ile', 'Kopyala/yapıştır ile', 'Ekle ile', 'Başvuru ile'], a: 3, why: 'Başvuru, orijinalin sonucuna bağlıdır; orijinaldeki her adım türetilen sorgulara da yansır. Çoğaltılan sorgular adımların o anki kopyasıdır.' },
+    { q: 'Temel sorguya yeni bir temizlik adımı ekledin; türetilen sorguların hepsinin bunu alması gerekiyor. Türetilenler nasıl oluşturulmalıydı?', o: ['Çoğalt ile', 'Kopyala/yapıştır ile', 'Yeni grup ile', 'Başvuru ile'], a: 3, why: 'Başvuru, orijinalin sonucuna bağlıdır; orijinaldeki her adım türetilen sorgulara da yansır. Çoğaltılan sorgular adımların o anki kopyasıdır.' },
     { q: 'Temel sorgunun yüklemesini kapattın (Yüklemeyi etkinleştir işareti kaldırıldı). Ondan Başvuru ile türetilen sorgu ne olur?', o: ['Boş tablo döndürür', 'Hata verir', 'Çalışır', 'Çoğaltılmış sorguya dönüşür'], a: 2, why: 'Yüklemeyi kapatmak yalnızca o sorgunun modele tablo olarak gelmesini engeller; sorgu yine çalışır ve başvuran sorgulara sonucunu verir. Ara sorguları modelden saklamanın standart yolu budur.' },
-    { q: 'Çoğalt’ın Başvuru’ya göre avantajı?', o: ['Daha az bellek kullanır', 'Yenileme her zaman daha hızlıdır', 'Sorgular birbirinden bağımsızdır', 'Sorgu katlamayı korur'], a: 2, why: 'Çoğaltılan sorgu kendi adımlarına sahiptir; orijinali değiştirmek onu bozmaz. Bedeli, ortak adımların iki yerde bakım gerektirmesidir.' }
+    { q: 'Çoğalt’ın Başvuru’ya göre avantajı?', o: ['Kaynağa yalnız bir kez gidilir', 'Temizlik adımları tek yerde kalır', 'Sorgular birbirinden bağımsızdır', 'İkinci sorgu modele yüklenmez'], a: 2, why: 'Çoğaltılan sorgu kendi adımlarına sahiptir; orijinali değiştirmek onu bozmaz. Bedeli, ortak adımların iki yerde bakım gerektirmesidir.' }
   ]
 },
 {
@@ -420,7 +420,7 @@ W.PBI_CONFUSED = [
   body: 'Ölçüye dayalı filtre (ör. “Net Satış > 10.000”) yalnızca görsel düzeyinde eklenebilir. Dilimleyicinin hangi görselleri etkilediğini Biçim sekmesindeki “Etkileşimleri düzenle” ile değiştirirsin.',
   quiz: [
     { q: 'Ölçü tabanlı bir filtreyi (Net Satış > 10.000) hangi düzeyde ekleyebilirsin?', o: ['Görsel', 'Sayfa', 'Tüm sayfalar', 'Detaylandırma'], a: 0, why: 'Ölçüler görselin kırılımına göre hesaplandığı için ölçü filtreleri yalnızca görsel düzeyinde desteklenir.' },
-    { q: 'Yıl dilimleyicisinin üç sayfada aynı seçimi taşıması için?', o: ['Rapor düzeyi filtre eklemek', 'Dilimleyicileri eşitle (Sync slicers)', 'Yer işareti', '`Etkileşimleri düzenle` ile görselleri bağlamak'], a: 1, why: 'Dilimleyicileri eşitle bölmesi, bir dilimleyiciyi başka sayfalarda görünür ya da yalnızca eşitlenmiş yapar. Rapor düzeyi filtre de çalışır ama kullanıcıya tuvalde görünmez.' },
+    { q: 'Yıl dilimleyicisinin üç sayfada aynı seçimi taşıması için?', o: ['Rapor düzeyi filtre', 'Dilimleyicileri eşitle (Sync slicers)', 'Sayfa gezgini', '`Etkileşimleri düzenle`'], a: 1, why: 'Dilimleyicileri eşitle bölmesi, bir dilimleyiciyi başka sayfalarda görünür ya da yalnızca eşitlenmiş yapar. Rapor düzeyi filtre de çalışır ama kullanıcıya tuvalde görünmez.' },
     { q: 'Kullanıcının filtre bölmesinde bir filtreyi değiştirememesi ama görebilmesi için?', o: ['Filtreyi gizle', 'Filtreyi kilitle', 'Filtreyi sil', 'Görsel düzeyine taşı'], a: 1, why: 'Kilitlenen filtre okuma modunda görünür ama değiştirilemez. Gizlenen filtre ise hiç görünmez, yine de uygulanır.' }
   ]
 },
@@ -438,7 +438,7 @@ W.PBI_CONFUSED = [
   quiz: [
     { q: 'Hangisi Power BI Desktop’ta oluşturulamaz?', o: ['Rapor', 'Anlam modeli', 'Detaylandırma sayfası', 'Pano'], a: 3, why: 'Panolar yalnızca Power BI Service’te, rapor görsellerini sabitleyerek oluşturulur. Rapor ve model Desktop’ta da yapılır.' },
     { q: 'Panodaki bir kutucuğa tıklayınca ne olur (varsayılan)?', o: ['Kutucuk büyür ve düzenlenir', 'Uyarı kurulur', 'Veri dışa aktarılır', 'Kaynak rapora gidilir'], a: 3, why: 'Sabitlenmiş kutucuk varsayılan olarak kaynak rapor sayfasına bağlantıdır. Bu, panonun bir “giriş kapısı” olarak kullanılmasını sağlar.' },
-    { q: 'Yüzlerce tüketiciye çalışma alanına erişim vermeden içerik dağıtmanın önerilen yolu?', o: ['Herkesi Görüntüleyici yapmak', 'Uygulama yayımlamak', 'Raporu PDF olarak e-postalamak', 'Web’de yayımla'], a: 1, why: 'Uygulama, tüketicilere çalışma alanını göstermeden seçilmiş içeriği ve gezintiyi sunar; geliştirme ile yayımlanan sürüm ayrı tutulur. Web’de yayımla içeriği herkese açık yapar.' }
+    { q: 'Yüzlerce tüketiciye çalışma alanına erişim vermeden içerik dağıtmanın önerilen yolu?', o: ['Çalışma alanında Görüntüleyici rolü', 'Uygulama yayımlamak', 'Raporu tek tek paylaşmak', 'Raporu panoya sabitleyip panoyu paylaşmak'], a: 1, why: 'Uygulama, tüketicilere çalışma alanını göstermeden seçilmiş içeriği ve gezintiyi sunar; geliştirme ile yayımlanan sürüm ayrı tutulur. Web’de yayımla içeriği herkese açık yapar.' }
   ]
 },
 {

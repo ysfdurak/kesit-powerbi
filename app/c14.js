@@ -139,7 +139,7 @@ COUNTROWS(
       sol: 'MAXX(ADDCOLUMNS(VALUES(Satislar[Kanal]), "S", [Net Satış]), [S])',
       hint: 'MAXX bir tablo üzerinde döner: MAXX(ADDCOLUMNS(VALUES(Satislar[Kanal]), "S", [Net Satış]), [S]). Kısa yolu MAXX(VALUES(Satislar[Kanal]), [Net Satış]) da aynı sonucu verir.' },
     { t: 'mc', q: 'Bir hesaplanmış tablo, kategori başına net satışı tutuyor. Kullanıcı sayfadaki Yıl dilimleyicisinde 2024’ü seçiyor. Tablodaki satış sütunu ne olur?',
-      o: ['Değişmez; yenilemede hesaplanmıştır', '2024 değerleriyle yeniden hesaplanır', 'Boşalır, çünkü tabloda yıl sütunu yok', 'Bir sonraki tıklamada güncellenir'], a: 0,
+      o: ['Değişmez, yenilemede hesaplanmıştır', '2024 değerleriyle yeniden hesaplanır', 'Boşalır, çünkü tabloda yıl sütunu yok', 'Bir sonraki tıklamada güncellenir'], a: 0,
       why: 'Hesaplanmış tablolar formül değiştiğinde ya da kaynak tablolar yenilendiğinde hesaplanır. Dilimleyici seçimleri yalnızca ölçüleri yeniden hesaplatır.' },
     { t: 'mc', q: 'Kullanıcının dilimleyiciyle 1–7 gün arasında bir kargo eşiği seçmesini istiyorsun. Hangi kurulum doğru?',
       o: ['Satislar’a eşik için hesaplanmış bir sütun eklemek', 'Her eşik için ayrı bir ölçü yazıp yedi kart koymak', 'Eşikleri Satislar[KargoGun] sütunundan seçtirmek', 'GENERATESERIES tablosu + SELECTEDVALUE ölçüsü'], a: 3,
@@ -259,7 +259,7 @@ add('rapor-brifi', {
       o: ['Ürün düzeyinde ayrıntı tablosu', 'Aylık seri ve hedef çizgisi', 'Tüm dilimleyiciler ve filtreler', 'Hedefe göre durumlu KPI kartları'], a: 3,
       why: 'Ters piramitte en önemli bilgi en üstte durur: “iyi mi, kötü mü?” sorusunu cevaplayan KPI’lar. Eğilim ortada, ayrıntı altta ya da detay sayfasında.' },
     { t: 'mc', q: 'Yayımladığın raporun hangi sayfalarının açıldığını görmek istiyorsun. Power BI Service’te nereye bakarsın?',
-      o: ['Raporun … menüsü → Kullanım ölçümlerini aç', 'Desktop’ta Görünüm → Performans Analizi', 'Raporun Dışa aktar → PDF olarak indir', 'Çalışma alanı → Ayarlar → Lisans türü'], a: 0,
+      o: ['Raporun … menüsü → Kullanım ölçümlerini aç', 'Raporun … menüsü → Kökeni görüntüle', 'Çalışma alanı → Ayarlar → Kullanım', 'Anlam modeli → Yenileme geçmişi'], a: 0,
       why: 'Kullanım ölçümleri raporu son 90 günün görüntüleme, görüntüleyen ve sayfa bazında kullanım bilgisini verir. Performans Analizi yalnızca görsellerin yüklenme süresini ölçer.' }
   ]
 });
@@ -351,7 +351,7 @@ CALCULATE([Net Satış], Musteriler[Cinsiyet] = "Erkek")</pre>
       o: ['Kategori ve yıla göre iç içe ağaç haritası', 'Şelale: Kategori = Yıl, Ayrıntı = Kategori', 'Yıl ve kategoriye göre huni grafiği', 'Yıla göre %100 yığılmış sütun grafik'], a: 1,
       why: 'Şelale, başlangıç değerinden bitiş değerine giden köprüyü katkılara böler. Ayrıntı kutusundaki kategori, iki yıl arasındaki farkı parçalara ayırır.' },
     { t: 'mc', q: 'Tornado grafiğinde sol kanat negatif ölçüyle çiziliyor ve etiketlerde “-229.892” görünüyor. Eksi işaretini nasıl kaldırırsın?',
-      o: ['Ölçüyü ABS ile pozitife çevirirsin', 'X eksenini ters sıraya alırsın', 'Biçim dizesini #,0;#,0 yaparsın', 'Veri etiketlerini tamamen kapatırsın'], a: 2,
+      o: ['Biçim dizesini #,0;-#,0 yaparsın', 'Ölçüyü ABS ile yeniden yazarsın', 'Biçim dizesini #,0;#,0 yaparsın', 'Veri etiketinin görüntü birimini değiştirirsin'], a: 2,
       why: 'Biçim dizesinin noktalı virgülden sonraki kısmı negatif sayıların yazımını belirler. Değer negatif kalır, çubuk sola uzar ama etiket eksisiz görünür. ABS çubuğu sağa geri taşır.' },
     { t: 'mc', q: 'Power BI’da yerleşik bir bullet grafik yok. Kümelenmiş çubuk grafikte her çubuğa kendi hedefini küçük bir işaretle eklemenin yerleşik yolu hangisi?',
       o: ['Analiz bölmesinde tek bir sabit çizgi eklemek', 'Hata çubuklarını [Hedef] ölçüsüne bağlamak', 'Çubukları %100 yığılmış hâle getirmek', 'Ağaç haritasına hedef alanını eklemek'], a: 1,
@@ -480,7 +480,7 @@ CALCULATE([İade Oranı %], EXCEPT(ALL(Musteriler[Segment]), Secili))</pre>
       o: ['Kurumsal müşteriler iadeye neden oluyor', 'Kurumsal müşteriyi azaltmak iadeyi düşürür', 'Kurumsal segment 1,74 kat daha çok iade eder', 'Kurumsalda iade %9,8, diğerlerinde %5,6'], a: 3,
       why: 'Görsel bir ilişki bildirir, neden bildirmez. Sayıyı ve karşılaştırma tabanını açıkça yazmak doğru; “neden olur” ya da “azaltırsak düşer” gibi cümleler nedensellik iddiasıdır.' },
     { t: 'mc', q: 'Anlatı görselini Copilot modunda kullanıyorsun. Okuyucu dilimleyicide başka bir kanal seçiyor. Özet metni ne olur?',
-      o: ['Anında yeni seçime göre yeniden yazılır', 'Değişmez; yenile düğmesiyle güncellenir', 'Boşalır ve görsel hata simgesi gösterir', 'Yalnızca rapor yazarı için güncellenir'], a: 1,
+      o: ['Anında yeni seçime göre yeniden yazılır', 'Değişmez, yenile düğmesiyle güncellenir', 'Boşalır ve görsel hata simgesi gösterir', 'Yalnızca rapor yazarı için güncellenir'], a: 1,
       why: 'Copilot modundaki anlatı filtrelerle otomatik güncellenmez; okuyucu yenile düğmesiyle seçili filtrelere göre yeni bir özet ister. Özel moddaki dinamik değerler ise filtreyle güncellenir.' }
   ]
 });

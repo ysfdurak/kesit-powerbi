@@ -24,7 +24,7 @@
     "Örnek rapor ayarları, ön koşul sırası, açılış bütçesi ve içerik sayımı"
   ],
   "files": {
-    ".github/workflows/progress-quality.yml": "09d3488704a5cc6975537f49afdcdac90046569ae3ad96925c9821e238aad94a",
+    ".github/workflows/progress-quality.yml": "e8decf5b6ad501bf6941d97de33babd431474861bfdc662945045452bcf7affb",
     "app/recovery.js": "bc4837bc0f35c9c14bac78cf9fe794640509662faecc44e67cbd018fc2069914",
     "tests/artifact.cjs": "1ab82740817f37d2934e90f25997c4a6e7d07d50138d538c70de82f27fa0ddfc",
     "tests/newdata.cjs": "3f1b393338743edbf2c8f64a7ded24a0c15673ce9cbcf85028e2e72732fb1aef",
@@ -69,8 +69,8 @@
     "app/c7.js": "7c79b1ce6247e33544118549ee29e234241da385e4b02c4e34f947229557b9a8",
     "app/certskills.js": "c83e7c1a2af081e5bb65cf7fc9c9f3b5e0cbed9eb6b565969d07c49f787b6ed5",
     "app/examui.js": "1211cb1cc701abe12242bbecebc9dd1d14fcab6bd659e1b2b7c47957be8f9e16",
-    "app/x_ileri3.js": "256185c1d62ecbc59eafed856c93cb45e32fdc8c3bb88c8903330e9f62216963",
-    "app/yollar.js": "16577adb0e93150d82dab5444b7f1a518b7659e94abf9d81fa866cc4b49a667f",
+    "app/x_ileri3.js": "77aaeea9e1a1472286311ab430681f0ec916f26886b64f6b7e0a90699dd01b9e",
+    "app/yollar.js": "27e744f212d6fa8da449e4249c060604c6fd3534c13ba761a245a3a84365417f",
     "app/app.css": "acbda660e1bde6a7a43fdc95c91759ef789da524760d8e663f68a1442ac4b26e",
     "app/build/style_old.css": "6fb90b3ef6767fb971155787e51f486b3c77af5a67a3f97b1118b7741c505dd0",
     "app/practice.js": "cdf771e322c4fc76b2f1df902857375f1bc498e726f326c5a92f13c45e5852dd",

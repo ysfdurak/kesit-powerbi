@@ -62,7 +62,7 @@ in
 </ul>
 `,
   ex: [
-    { t: 'mc', q: 'Ham satış sorgusundan Müşteriler boyutunu türetmek istiyorsun; ham sorgudaki temizlik adımları değişince boyut da güncellensin.', o: ['Çoğalt', 'Başvuru', 'Ekleme', 'Yeni kaynak'], a: 1, why: 'Başvuru, kaynak sorgunun sonucunu kullanır; oradaki değişiklikler yansır.' },
+    { t: 'mc', q: 'Ham satış sorgusundan Müşteriler boyutunu türetmek istiyorsun; ham sorgudaki temizlik adımları değişince boyut da güncellensin.', o: ['Çoğalt', 'Başvuru', 'Ekle', 'Birleştir'], a: 1, why: 'Başvuru, kaynak sorgunun sonucunu kullanır; oradaki değişiklikler yansır.' },
     { t: 'mc', q: 'Ara bir sorgunun modelde tablo olarak görünmesini istemiyorsun ama diğer sorgular onu kullanıyor.', o: ['Sorguyu silmek', 'Yüklemeyi etkinleştir seçeneğini kapatmak', 'Rapor yenilemeye dahil etmemek', 'Gizlilik düzeyini Özel yapmak'], a: 1, why: 'Yüklemesi kapalı sorgu, Power Query\'de kalır ve diğer sorgulara kaynak olur.' },
     { t: 'mc', q: 'Bir sipariş JSON\'unda her siparişin içinde “satirlar” listesi var. Her satırın ayrı bir satır olması için?', o: ['Yeni satırlara genişlet', 'Değerleri ayıklamak', 'Özetten çıkar', 'Devrik'], a: 0, why: 'İç içe liste “Yeni satırlara genişlet” ile satırlara açılır.' },
     { t: 'mc', q: 'Bir özel (Private) kaynakla bir genel (Public) kaynağı birleştirirken “Formula.Firewall” hatası alıyorsun. Neden?', o: ['İnternet yok', 'Gizlilik düzeyleri, özel verinin genel kaynağa sızmasını önlemek için birleştirmeyi kısıtlıyor', 'M kodu büyük/küçük harf hatalı', 'DAX hatası'], a: 1, why: 'Gizlilik düzeyleri Power Query\'nin veri sızıntısını önleme mekanizmasıdır.' }

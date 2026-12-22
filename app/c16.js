@@ -611,10 +611,10 @@ RETURN
       sol:'EVALUATE\nVAR Teklifler = ' + TEKLIF + '\nVAR Alim = CALCULATE([Net Maliyet], Tarih[Yil] = 2024, ' + HAT + ')\nRETURN\n    SELECTCOLUMNS(Teklifler, "Secenek", [Secenek], "Toplam Maliyet", [YillikSabit] + [BirimOran] * Alim)',
       hint:'2024 hat alış maliyetini bir VAR’a al: CALCULATE([Net Maliyet], Tarih[Yil] = 2024, Urunler[Urun] IN {…}). Sonra SELECTCOLUMNS(Teklifler, "Secenek", [Secenek], "Toplam Maliyet", [YillikSabit] + [BirimOran] * Alim).' },
     { t:'mc', q:'Geçen yıl formül geliştirmeye 12.000 ₺ ödendi. Ekip “bu parayı çıkarmak için kendi üretime geçmeliyiz” diyor. Doğru yaklaşım hangisi?',
-      o:['Para harcandı; karara girmez','12.000 ₺’yi sabit gidere ekleyip yeniden hesapla','Harcamayı beş yıla bölüp yıllık 2.400 ₺ ekle','Kendi üretimi seç, aksi halde para boşa gider'], a:0,
+      o:['Para harcandı, karara girmez','12.000 ₺’yi sabit gidere ekleyip yeniden hesapla','Harcamayı beş yıla bölüp yıllık 2.400 ₺ ekle','Kendi üretimi seç, aksi halde para boşa gider'], a:0,
       why:'Batık maliyet hangi seçenek seçilirse seçilsin geri gelmez; seçenekler arasında fark yaratmaz. Karara yalnızca seçeneğe göre değişen (artımlı) maliyetler girer.' },
     { t:'mc', q:'Yönetime kararı sunarken hangi cümle en sağlıklıdır?',
-      o:['Kendi üretim her durumda en ucuz seçenek','Hesap kesin; varsayım yazmaya gerek yok','Bugün yeni tedarikçi; 348 adedi geçince kendi üretim','En yüksek tasarrufu gösteren iyimser senaryoyu sun'], a:2,
+      o:['Kendi üretim her durumda en ucuz seçenek','Hesap kesin, varsayım yazmaya gerek yok','Bugün yeni tedarikçi, 348 adedi geçince kendi üretim','En yüksek tasarrufu gösteren iyimser senaryoyu sun'], a:2,
       why:'Sonuç adede bağlı: 299 adette yeni tedarikçi, 348’in üstünde kendi üretim ucuz. Kararı eşik ve varsayımlarla birlikte söylemek, durum değişince neyin yeniden hesaplanacağını da gösterir.' }
   ]
 });
@@ -783,7 +783,7 @@ RETURN
       sol: KDEF2 + 'EVALUATE\nADDCOLUMNS(\n    DISTINCT(SELECTCOLUMNS(Krediler, "Segment", [Segment])),\n    "Bakiye", VAR s = [Segment] RETURN SUMX(FILTER(Ozet, [Segment] = s), [Bakiye]),\n    "Gecikme 30+ %", VAR s = [Segment]\n        RETURN DIVIDE(SUMX(FILTER(Ozet, [Segment] = s && [GecikmeGun] >= 30), [Bakiye]), SUMX(FILTER(Ozet, [Segment] = s), [Bakiye])) + 0\n)',
       hint:'Segment listesi: DISTINCT(SELECTCOLUMNS(Krediler, "Segment", [Segment])). Her satırda segmenti VAR s’ye al; bakiyeyi SUMX(FILTER(Ozet, [Segment] = s), [Bakiye]) ile, gecikmeli bakiyeyi ek koşulla topla ve böl; + 0 boşu sıfıra çevirir.' },
     { t:'mc', q:'Bireysel segmentin sözleşme faizi en yüksek (%49,0), riskten arındırılmış getirisi en düşük (%30,7). Bu farkı en iyi ne açıklar?',
-      o:['Takipteki kredi getiri üretmiyor','Bireysel kredilerin vadesi daha kısa','PMT bireysel kredide yanlış çalışıyor','Kurumsal kredilerin faizi daha yüksek'], a:0,
+      o:['Takipteki kredi faiz getirmiyor','Bireysel kredilerin vadesi daha kısa','Bireysel müşteri sayısı daha fazla','Bireyselde anapara daha yavaş ödeniyor'], a:0,
       why:'Riskten arındırılmış getiride takipteki (90+ gün) kredilerin faizi sıfır sayılır. K04 Bireysel bakiyenin %36,7’si olduğu için segmentin getirisi sert düşer. Yüksek faiz risk primidir; risk gerçekleşince kaybolur.' },
     { t:'mc', q:'Gecikme oranını neden kredi sayısıyla değil bakiyeyle hesaplıyoruz?',
       o:['Kredi sayısı DAX’ta hesaplanamaz','Bakiye her zaman daha düşük sonuç verir','Kayıp riski bakiyenin büyüklüğüne bağlı','Düzenleyici kurum kredi sayısını yasaklar'], a:2,

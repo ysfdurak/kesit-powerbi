@@ -20,7 +20,7 @@ ext('istatistik-ileri', [
   { t: 'dax', name: 'Maliyet-Fiyat R²', q: '<b>Maliyet-Fiyat R²</b>: aynı regresyonun belirleme katsayısı (CoefficientOfDetermination).', sol: 'MAXX(LINESTX(Urunler, Urunler[BirimMaliyet], Urunler[Fiyat]), [CoefficientOfDetermination])', grid: KAT, hint: 'LINESTX sonucunun [CoefficientOfDetermination] sütunu.' },
   { t: 'dax', name: 'Satır Tutarı Güven Payı', q: '<b>Satır Tutarı Güven Payı</b>: satır tutarı ortalamasının %95 güven aralığının yarı genişliği (CONFIDENCE.T; sapma STDEVX.S ile, örneklem satır sayısı). En az 2 satır yoksa boş dönsün.', sol: 'IF(COUNTROWS(Satislar) >= 2, CONFIDENCE.T(0.05, STDEVX.S(Satislar, Satislar[Tutar]), COUNTROWS(Satislar)))', hint: 'IF(COUNTROWS(Satislar) >= 2, CONFIDENCE.T(Alfa, StdSapma, Örneklem))' },
   { t: 'dax', name: 'Yüksek Tutar Eşiği', q: '<b>Yüksek Tutar Eşiği</b>: satır tutarları normal dağılsaydı, satırların %95\'inin altında kaldığı tutar (NORM.INV; ortalama ve STDEV.S Satislar[Tutar] sütunundan). En az 2 satır yoksa boş dönsün.', sol: 'IF(COUNTROWS(Satislar) >= 2, NORM.INV(0.95, AVERAGE(Satislar[Tutar]), STDEV.S(Satislar[Tutar])))', hint: 'IF(COUNTROWS(...) >= 2, NORM.INV(Olasılık, Ortalama, StdSapma))' },
-  { t: 'mc', q: 'Kategorilerde maliyet-fiyat R² değeri 0,99 çıktı. Ne söyler?', o: ['Fiyat, maliyeti neredeyse tamamen açıklıyor; marj kategoride sabite yakın', 'Kategoride satışlar artıyor', 'Fiyatlar rakiplerden düşük', 'Model hatalı, R² 1\'i geçemez'], a: 0, why: 'R² bağımlı değişkendeki değişimin ne kadarının açıklandığını gösterir; 0,99 neredeyse doğrusal ilişkidir.' },
+  { t: 'mc', q: 'Kategorilerde maliyet-fiyat R² değeri 0,99 çıktı. Ne söyler?', o: ['Fiyat, maliyeti neredeyse tamamen açıklıyor, marj kategoride sabite yakın', 'Kategoride satışlar artıyor', 'Fiyatlar rakiplerden düşük', 'Model hatalı, R² 1\'i geçemez'], a: 0, why: 'R² bağımlı değişkendeki değişimin ne kadarının açıklandığını gösterir; 0,99 neredeyse doğrusal ilişkidir.' },
 ]);
 
 /* ---------------------------------------------------------------- dönem başı bakiye */
@@ -37,7 +37,7 @@ ext('dax-sorgu', [
 ]);
 ext('blank-hata', [
   { t: 'dax', name: 'İlk 3 Kategori (Metin)', q: '<b>İlk 3 Kategori (Metin)</b>: hata ayıklarken ara tabloyu görmek için: [Net Satış] değerine göre ilk 3 kategoriyi TOCSV ile metne çevir (en çok 3 satır).', sol: 'TOCSV(TOPN(3, VALUES(Urunler[Kategori]), [Net Satış]), 3)', grid: [{ t: 'Tarih', c: 'Yil' }], hint: 'TOCSV(Tablo, EnÇokSatır)' },
-  { t: 'mc', q: '<code>EVALUATEANDLOG([Net Satış], "kontrol")</code> bir ölçüye yazıldı. Rapordaki sonuç ne olur?', o: ['Net satışın aynısı; ara değer yalnız günlüğe yazılır', 'Boş döner, değer günlükte görünür', '"kontrol" metni döner', 'Hata verir, yalnız DAX sorgusunda çalışır'], a: 0, why: 'EVALUATEANDLOG değeri değiştirmez; Desktop\'ta DAX Debug Output günlüğüne yazar. Hata ayıklama bitince kaldırılmalıdır.' },
+  { t: 'mc', q: '<code>EVALUATEANDLOG([Net Satış], "kontrol")</code> bir ölçüye yazıldı. Rapordaki sonuç ne olur?', o: ['Net satışın aynısı, ara değer yalnız günlüğe yazılır', 'Boş döner, değer günlükte görünür', '"kontrol" metni döner', 'Hata verir, yalnız DAX sorgusunda çalışır'], a: 0, why: 'EVALUATEANDLOG değeri değiştirmez; Desktop\'ta DAX Debug Output günlüğüne yazar. Hata ayıklama bitince kaldırılmalıdır.' },
 ]);
 
 /* ---------------------------------------------------------------- artımlı yenileme: RangeStart / RangeEnd */
