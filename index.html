@@ -1650,12 +1650,12 @@ main p code, main li code, main td code{overflow-wrap:anywhere}
 /* Dar ekranda öğrenme yolu rozetleri ders adının altına iner. */
 .litem[data-lesson]>.row{flex-wrap:nowrap}
 @media (max-width:560px){
-  :is(.msblock,#onkosul) .litem{grid-template-columns:28px minmax(0,1fr)}
-  :is(.msblock,#onkosul) .litem[data-lesson]>.row{grid-column:2; flex-wrap:wrap}
+  :is(.msblock,#onkosul,.moddet) .litem{grid-template-columns:28px minmax(0,1fr)}
+  :is(.msblock,#onkosul,.moddet) .litem[data-lesson]>.row{grid-column:2; flex-wrap:wrap}
 }
 
 /* Pratik listesi telefonda: rozetler başlığın altına iner, başlık sütunu daralmaz */
-@media (max-width:560px){ #prList .litem{grid-template-columns:28px minmax(0,1fr)} #prList .litem>.row{grid-column:2; flex-wrap:wrap} }
+@media (max-width:560px){ #prList .litem{grid-template-columns:28px minmax(0,1fr)} #prList .litem>.row{grid-column:2; flex-wrap:wrap!important} .cov-dom{padding:12px 10px} .cov-t td{padding:6px 3px; overflow-wrap:anywhere} .cov-t .nc{white-space:normal; width:auto} }
 
 .ed-top{color:#A8A392}
 /* Power Query Lab: Görünüm sekmesi ve M editörü */
