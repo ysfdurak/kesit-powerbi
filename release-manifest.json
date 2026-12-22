@@ -28,9 +28,9 @@
   ],
   "files": {
     "index.html": "c4c75cd94110d0c5b2d5554f9a5f8f1a4bbd284d3f1117b2b4349794e12abe89",
-    "kesit.js": "1dc92170ef065322d883dc45ff8cfd719df89d0171a26e3693ca0be83934c3e6",
+    "kesit.js": "baedddf1079bec1e290326e83f6af411dcc312dda0e7bf298741bdb3ac9072da",
     "config.js": "52eec5e4a5b9bd6ef42b41f004d985ada5a70b9e4761858da57f76e1228b0ddf",
-    "sw.js": "ce13ea7a896fe90528a92db8e5426a058cbfb82d18315753c29148bb03b2eb5d",
+    "sw.js": "47175c23df3ef9c93b71fb68fcd3ca296cbd46dfcfbb987e76353d5cfb7aa2db",
     "veri/wms-sevkiyat/sevkiyat.csv": "01e1d34773073f013b630a031abb992d5b8b2387e79a77c14caad4733020444a",
     "veri/wms-sevkiyat/BRIF-UAT.md": "6c20ca28f337328b0f2db26ef4b261bd895f9ab16d9926f17dfcc07876d14664",
     "ders/dp600/index.html": "155368d4f4e44b44d4ca9ed972798710ca32b73704c2890ca248a5f52a77a064",
@@ -49,7 +49,7 @@
     "referans-rapor/README.md": "465b6672cb6dae4cab51488c96f4bb869600d1bac20af715236761b306f46486",
     "veri/lezzet-kurye-desktop-referans.zip": "3fd0839afb0b90588b3dc0562d081be9313bf6111b538ae696e9f058d59f0423",
     "veri/anadolu-market-calisma.zip": "0e0d1e603b9127e0af93e470a38e01ba058595c532c442ac7effac96212643b4",
-    "kesit-ek.js": "ee6b7cf289631a4ff8f8fd36496d281d98e044ea56988adb59f57ab0056dcdee"
+    "kesit-ek.js": "36a88d6bf3fedbee70344663f1c9c5aaf27d5d2a43f3546385cc0a9973d39475"
   },
   "patches": [
     {
