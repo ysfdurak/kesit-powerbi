@@ -382,7 +382,7 @@ RETURN
       o: ['Kurumsal BI', 'Gölge BI', 'Yönetilen self-servis', 'İş birimi liderliğinde self-servis'], a: 2,
       why: 'Veriyi merkezî ekip, raporu iş birimi sahipleniyor: yönetilen self-servis. Kurumsalda raporu da merkez yazar; iş birimi liderliğinde self-serviste veri de birimdedir.' },
     { t: 'mc', q: 'İki müdür aynı ay için farklı “net satış” rakamı getiriyor; her biri kendi raporundaki modeli kullanıyor. Kalıcı çözüm hangisi?',
-      o: ['Raporlara “rakamlar farklı olabilir” notu eklemek', 'Her müdüre ayrı bir çalışma alanı açmak', 'Bütün raporları PDF olarak dağıtmak', 'Tek modeli sertifikalayıp raporları ona bağlamak'], a: 3,
+      o: ['Raporlara “rakamlar farklı olabilir” notu eklemek', 'Müdürlere ayrı çalışma alanları açmak', 'Raporları haftalık PDF olarak dağıtmak', 'Tek modeli sertifikalayıp raporları ona bağlamak'], a: 3,
       why: 'Tek doğruluk kaynağı, sertifikalı ve paylaşılan bir anlam modelidir. Yol haritası, anlam modeli / rapor oranını bu tekrarın göstergesi olarak izlemeyi önerir.' },
     { t: 'mc', q: 'Bir rapor yazarı çalışma alanında yalnızca <b>Görüntüleyici</b> rolünde. Kullanım ölçümleri raporunu açamıyor. Neden?',
       o: ['En az Katkıda bulunan rolü gerekir', 'Rapor yalnız çalışma alanı yöneticisine açılır', 'Kullanım ölçümleri için kapasite gerekir', 'Raporun sahibi ölçümleri kendisiyle paylaşmalıdır'], a: 0,

@@ -115,7 +115,7 @@ add('dashboard-tasarim', {
       sol: 'CALCULATE([Net Satış], Satislar[Kanal] IN {"Web", "Mobil"})',
       hint: 'CALCULATE([Net Satış], Satislar[Kanal] IN {"Web", "Mobil"}). IN yerine iki koşulu || ile de bağlayabilirsin.' },
     { t: 'mc', q: 'Aynı gün üç talep geldi: (1) gece yenilemesi başarısız oldu, rapor eski veri gösteriyor; (2) yeni bir veri kaynağı gerektiren büyük bir sayfa; (3) grafik renklerini değiştirme isteği. Hangi sıra en doğrudur?',
-      o: ['3, 1, 2: en kolay iş her zaman en önce', '1, sonra 2’yi planla, 3’ü ertele', '2, 1, 3: en büyük ve zor iş en önce', 'Üçünü aynı anda paralel başlatmak'], a: 1,
+      o: ['3, 1, 2: önce kolay olan bitsin', '1, sonra 2’yi planla, 3’ü ertele', '2, 1, 3: en büyük ve zor iş en önce', 'Üçünü aynı anda paralel başlatmak'], a: 1,
       why: 'Yenileme hatası yüksek etkili ve genellikle düşük eforlu, herkesin baktığı sayıyı bozuyor. Büyük sayfa planlanır ve parçalanır; renk isteği düşük etkili olduğu için sonraya kalır.' },
     { t: 'mc', q: 'Demo sırasında satış müdürü “Bir de temsilci prim raporu olsa iyi olur” dedi. Bu projenin brifinde prim yok. En uygun yanıt hangisi?',
       o: ['Bu sürüme ekleyeceğini söylemek', 'İsteği duymamış gibi demoya devam etmek', 'Ayrı bir talep olarak girişe almayı önermek', 'Prim verisinin gizli olduğunu söyleyip reddetmek'], a: 2,
@@ -127,7 +127,7 @@ add('dashboard-tasarim', {
       o: ['Veri sorusu: tanımı açıkla ve not et', 'Hata: ölçüyü değiştirip yayımla', 'Yeni talep: ayrı bir rapor projesi aç', 'Tercih: bir sonraki sürüme bırak'], a: 0,
       why: 'Kullanıcı bir tanımı soruyor; bu bir hata değil. Tanımı açıklarsın; aynı soru tekrar ediyorsa tanımı araç ipucuna ya da “Hakkında” sayfasına eklersin.' },
     { t: 'mc', q: 'Talep sahibi “Ne zaman biter?” diye soruyor; işin bir kısmı henüz erişimin olmayan bir veri kaynağına bağlı. En iyi cevap hangisi?',
-      o: ['“Yarın akşam kesin biter, söz veriyorum.”', '“Bilemem, veri gelince bakarım.”', '“2–3 gün, yeni kaynak gerekirse 1–2 hafta.”', '“Önce raporu yapayım, süreyi sonra söylerim.”'], a: 2,
+      o: ['“Yarın akşam biter, aksarsa haber veririm.”', '“Bilemem, veri gelince bakarım.”', '“2–3 gün, yeni kaynak gerekirse 1–2 hafta.”', '“Önce raporu yapayım, süreyi sonra söylerim.”'], a: 2,
       why: 'İşi parçalayıp aralık vermek ve belirsizliğin kaynağını adlandırmak güven verir. Kesin ama tutmayan bir tarih de, hiç tarih vermemek de ilişkiyi zedeler.' }
   ]
 });

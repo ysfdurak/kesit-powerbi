@@ -172,7 +172,7 @@ RETURN TOPN(10, Riskli, [Ciro], DESC)</pre>
       o:['TODAY() bu motorda ve Power BI Service’te desteklenmeyen bir fonksiyondur','Sabit bir veri sonu tarihi TODAY() fonksiyonuna göre daha hızlı hesaplanır','TODAY() takvimle ilerler, veri bitse de sessiz gün büyür','TODAY() yalnızca hesaplanmış sütunlarda çalışır, ölçüde sonuç vermez'], a:2,
       why:'Model 31.12.2024’te biten bir anlık görüntü. TODAY() kullanılırsa sessiz gün sayısı veriden değil takvimden büyür; birkaç ay sonra neredeyse herkes “kayıp” olur. Veri sonu, analizi verinin kendisine bağlar.' },
     { t:'mc', q:'Kampanya bütçesi yalnızca bir grup için yetiyor. Bulgulara göre <b>en mantıklı ilk hedef</b> hangisi?',
-      o:['Risk listesindeki 20 müşteri','Kayıp oranı %40 olan Konya','Tüm 55+ yaş grubu','Hiç sipariş vermemiş 14 kayıtlı müşteri'], a:0,
+      o:['Risk listesindeki 20 müşteri','Kayıp oranı %40 olan Konya','55 yaş üstü müşteriler','Bir yıldır sipariş vermeyen 14 müşteri'], a:0,
       why:'Risk listesi (90–179 gün) henüz kaybedilmemiş ve geçmişte 122.492 ₺ harcamış müşterilerden oluşuyor; geri kazanmak kaybedilmişe göre daha ucuz. Konya’nın oranı 5 müşteriye dayanıyor; 55+ en düşük kayıp oranına sahip; hiç almamış müşteriler kayıp değil, edinme sorunudur.' }
   ]
 });
@@ -455,7 +455,7 @@ SUMX(
       sol:'SUMX(VALUES(Urunler[UrunNo]), COUNTROWS(FILTER(VALUES(Tarih[YilAy]), [Stok Adedi] = 0)))',
       hint:'Dışta SUMX(VALUES(Urunler[UrunNo]), …), içte COUNTROWS(FILTER(VALUES(Tarih[YilAy]), [Stok Adedi] = 0)).' },
     { t:'mc', q:'Ürün tablosunda Koşu Bandı satırının <b>Stok Devir Hızı</b> hücresi boş (BLANK) görünüyor. Bunun anlamı nedir?',
-      o:['Hiç satılmadığı için pay (maliyet) boş','Ürünün depoda hiç stoku kalmadığı için oran hesaplanamıyor','Ölçüdeki DIVIDE bu ürün için hata verip boş döndürüyor','Ürün 2024’te kataloğa yeni girdiği için geçmişi yok'], a:0,
+      o:['Hiç satılmadığı için pay (maliyet) boş','Ürünün stoku bittiği için oran hesaplanamıyor','Ölçüdeki DIVIDE bu ürün için hata verip boş döndürüyor','Ürün 2024’te kataloğa yeni girdiği için geçmişi yok'], a:0,
       why:'DIVIDE(BLANK, 41.564) BLANK döndürür. Koşu Bandı’nın 4 adet, 41.564 ₺ stoku var ama hiç satışı yok. Boş hücreyi koşullu biçimle ya da ayrı bir “satışsız stok” ölçüsüyle görünür kıl.' },
     { t:'mc', q:'Çaydanlık Seti en hızlı dönen ürün (devir 7,41) ve 36 ayın 4’ünde ay sonunda stoksuz. Satın alma için doğru öneri hangisi?',
       o:['Ürünü katalogdan çıkarıp yerine benzerini koy','Fiyatı düşürerek talebi daha da artır','Daha seyrek ama toplu sipariş vermeye geç','Emniyet stoku ve sipariş noktasını yükselt'], a:3,
