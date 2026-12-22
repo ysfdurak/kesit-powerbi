@@ -248,7 +248,7 @@ Yetkiler[Eposta] = USERPRINCIPALNAME()</pre>
   ex: [
     { t: 'mc', q: '200 bölge müdürünün her biri yalnızca kendi bölgesini görmeli ve kadro sık değişiyor. En sürdürülebilir çözüm?', o: ['200 ayrı statik rol', 'Yetkiler tablosu + USERPRINCIPALNAME() ile tek dinamik rol', 'Her müdüre ayrı rapor', 'Sayfa gizleme'], a: 1, why: 'Dinamik RLS\'de değişiklik yalnızca yetki tablosuna satır eklemektir; rol tanımı aynı kalır.' },
     { t: 'mc', q: 'Çalışma alanında “Üye” rolündeki bir kullanıcı için RLS uygulanır mı?', o: ['Evet, her zaman', 'Hayır; RLS yalnızca Görüntüleyici rolündekilere uygulanır', 'Yalnızca mobilde', 'Yalnızca DirectQuery\'de'], a: 1, why: 'Düzenleme yetkisi olan roller (Yönetici, Üye, Katkıda bulunan) RLS\'yi atlar.' },
-    { t: 'mc', q: 'Maaş sütununun belirli kullanıcılar için hiç görünmemesi gerekiyor (alan listesinde bile). Hangi özellik?', o: ['RLS', 'OLS', 'Gizli sayfa', 'Yer işareti'], a: 1, why: 'Nesne düzeyinde güvenlik tablo ya da sütunu rol için tamamen gizler.' }
+    { t: 'mc', q: 'Maaş sütununun belirli kullanıcılar için hiç görünmemesi gerekiyor (alan listesinde bile). Hangi özellik?', o: ['RLS', 'OLS', 'Alanı gizle', 'Rapor filtresi'], a: 1, why: 'Nesne düzeyinde güvenlik tablo ya da sütunu rol için tamamen gizler.' }
   ]
 },
 

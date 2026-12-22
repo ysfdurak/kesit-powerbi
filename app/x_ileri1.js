@@ -136,10 +136,10 @@ ADDCOLUMNS(
   { t: 'mc',
     q: `Excel'den gelen, satır numarası olmayan bir "kampanya satışları" tablosunda <code>SUMX(Kampanya, [Kampanya Tutarı])</code> kaynak sistemdeki toplamdan %4 fazla çıkıyor. En olası neden ve çözüm hangisi?`,
     o: [
-      `Ölçü toplam satırında yanlış; ISINSCOPE ile toplamı gizlemek gerekir`,
-      `Tabloda ilişki yönü tek taraflı; çift yönlü yapmak gerekir`,
-      `Birebir aynı satırlar var; Power Query'de dizin sütunu eklenmeli`,
-      `SUMX ondalıkları yuvarlıyor; ROUND ile sarmak gerekir`
+      `Ölçü toplam satırında yanlış, ISINSCOPE ile toplamı gizlemek gerekir`,
+      `Tabloda ilişki yönü tek taraflı, çift yönlü yapmak gerekir`,
+      `Birebir aynı satırlar var, Power Query'de dizin sütunu eklenmeli`,
+      `SUMX ondalıkları yuvarlıyor, ROUND ile sarmak gerekir`
     ], a: 2,
     why: `Bağlam geçişi satırın bütün sütunlarını filtreler. Birebir aynı iki satır birbirini de seçer ve tutar iki kez sayılır. Dizin sütunu her satırı benzersiz kılar. Toplamı gizlemek hatayı saklar; ilişki yönü ve yuvarlama bu farkı açıklamaz.` },
   { t: 'mc',
@@ -616,7 +616,7 @@ ADDCOLUMNS(
   { t: 'mc',
     q: `Satış müdürü, ölçü testinde "Durum: KALDI" görüyor. Sorgu <code>IF([Net Satış] = SUMX(VALUES(Kategoriler[Kategori]), [Net Satış]), "GEÇTİ", "KALDI")</code>. İki sayı ekranda aynı görünüyor. En olası neden hangisi?`,
     o: [
-      `Kayan nokta farkı; tolerans gerekir`,
+      `Kayan nokta farkı, tolerans gerekir`,
       `SUMX kategorilerde bağlam geçişi yapmıyor`,
       `IF içinde ölçüler yalnızca bir kez hesaplanır`,
       `Kategoriler tablosunda boş satır olduğu için`
@@ -797,10 +797,10 @@ RETURN COUNTROWS(INTERSECT(EXCEPT(Simdi, Onceki), Eski))`,
   { t: 'mc',
     q: `Tedarik ekibi, ABC raporunda kümülatif payı %70,4 olan ürünün B çıkmasına itiraz ediyor; ürünün önceki ürünlerle toplam payı %68,1. Ne yaparsın?`,
     o: [
-      `Eşiği %71'e çıkarıp ürünü A sınıfına alırım`,
+      `Eşiği %71’e çıkarıp ürünü A sınıfına alırım`,
       `Kuralı ekiple seçer, ölçünün açıklamasına yazarım`,
-      `Ürünü elle A olarak işaretleyen bir istisna eklerim`,
-      `ABC yerine yalnızca kümülatif payı gösteririm`
+      `Ürünü elle A yapan bir istisna eklerim`,
+      `Sınıfı kümülatif yerine kendi payına göre veririm`
     ], a: 1,
     why: `"Ürün dahil ≤ %70" ve "önceki ürünler &lt; %70" iki geçerli kuraldır; bu ürün birinde B, diğerinde A olur. Doğru iş, bir kuralı ekiple seçmek ve belgelemektir. Eşiği ürün için kaydırmak ya da elle istisna eklemek her ay yeni itirazlar doğurur. Sınıfı kaldırmak, stok kararlarını tetikleyen bilgiyi yok eder.` },
   { t: 'mc',
@@ -951,10 +951,10 @@ ADDCOLUMNS(
   { t: 'mc',
     q: `RLS her çalışanı kendi alt ağacıyla sınırlıyor. Bir temsilci, [Ekip Satışı] içindeki <code>FILTER(ALL(Calisanlar), ...)</code> sayesinde şirket toplamını görebileceğinden endişeleniyor. Doğru açıklama hangisi?`,
     o: [
-      `ALL tüm filtreleri kaldırır; RLS'yi de aşar, ölçüyü değiştirmek gerekir`,
-      `ALL yalnızca rapor filtrelerini kaldırır; RLS'nin gizlediği satırlar görünmez`,
-      `ALL, RLS'yi yalnızca toplam satırında aşar; ISINSCOPE eklenmeli`,
-      `RLS yalnızca boyut tablolarını süzer; Satislar'a ulaşmaz`
+      `ALL tüm filtreleri kaldırır, RLS'yi de aşar, ölçüyü değiştirmek gerekir`,
+      `ALL yalnızca rapor filtrelerini kaldırır, RLS'nin gizlediği satırlar görünmez`,
+      `ALL, RLS'yi yalnızca toplam satırında aşar, ISINSCOPE eklenmeli`,
+      `RLS yalnızca boyut tablolarını süzer, Satislar'a ulaşmaz`
     ], a: 1,
     why: `RLS filtreleri modelin görebildiği satırları baştan sınırlar; DAX içindeki ALL ya da REMOVEFILTERS bu satırları geri getiremez. Temsilci yalnızca kendi satırını görür. RLS boyut tablosunda tanımlansa da ilişkiler üzerinden olgu tablosuna yayılır.` },
   { t: 'mc',

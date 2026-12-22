@@ -326,7 +326,7 @@ CALCULATE([Net Satış], TOPN(5, ALL(Urunler[Urun]), [Net Satış]))</pre>
 </ul>
 `,
   ex: [
-    { t: 'mc', q: 'Bir sütun grafiğinde y ekseni 90.000\'den başlıyor ve iki çubuk arasındaki %5\'lik fark 3 kat gibi görünüyor. Ne yapmalısın?', o: ['Ekseni sıfırdan başlatmak', 'Çubukları farklı renklere boyamak', '3B efekt eklemek', 'Veri etiketlerini kapatmak'], a: 0, why: 'Çubuk uzunluğu değeri temsil eder; eksen sıfırdan başlamazsa oranlar bozulur.' },
+    { t: 'mc', q: 'Bir sütun grafiğinde y ekseni 90.000\'den başlıyor ve iki çubuk arasındaki %5\'lik fark 3 kat gibi görünüyor. Ne yapmalısın?', o: ['Ekseni sıfırdan başlatmak', 'Veri etiketlerini açmak', 'Eksene başlık eklemek', 'Çubukların arasını açmak'], a: 0, why: 'Çubuk uzunluğu değeri temsil eder; eksen sıfırdan başlamazsa oranlar bozulur.' },
     { t: 'mc', q: 'Hedefin altında kalan kategorileri işaretlemek istiyorsun. Renk körü kullanıcılar için en iyi yaklaşım?', o: ['Yalnızca kırmızı/yeşil renk', 'Renk + ▲/▼ simgesi ya da metin', 'Yanıp sönen animasyon', 'Kalın kenarlık'], a: 1, why: 'Durum bilgisi rengin yanında simge ya da metinle de taşınmalı.' },
     { t: 'mc', q: 'Web, Mobil, Mağaza kanalları bir sayfada mavi/turuncu/yeşil, diğer sayfada yeşil/mavi/turuncu. Sorun ne?', o: ['Sorun yok', 'Renk kimliği tutarsız; okuyucu her sayfada yeniden öğrenmek zorunda', 'Çok az renk var', 'Tema yüklenmemiş'], a: 1, why: 'Kategorik renk bir varlığa bağlıdır; rapor boyunca sabit kalmalı.' }
   ]

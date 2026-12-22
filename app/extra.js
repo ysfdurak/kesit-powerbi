@@ -154,7 +154,7 @@ W.PBI_PLACEMENT = [
   { lv: 'C1', q: 'SUMX(Musteriler, [Toplam Satış]) neden her müşteri için o müşterinin satışını hesaplar?', o: ['Ölçü çağrısı gizli bir CALCULATE ile bağlam geçişi yapar', 'SUMX her zaman filtre uygular', 'Musteriler ilişkisi iki yönlüdür', 'Hesaplanmış sütun gibi çalışır'], a: 0 },
   { lv: 'C1', q: 'İlişkisi olmayan bir parametre tablosundaki seçimi Urunler[Kategori] filtresi gibi uygulamanın en doğru yolu?', o: ['FILTER(ALL(Urunler), ...) ile karşılaştırma', 'TREATAS(VALUES(Param[Kategori]), Urunler[Kategori])', 'RELATED', 'USERELATIONSHIP'], a: 1 },
   { lv: 'C1', q: 'VertiPaq’te bir sütunun bellek boyutunu en çok ne belirler?', o: ['Satır sayısı', 'Kardinalite', 'Sütun adı', 'Görsel sayısı'], a: 1 },
-  { lv: 'C1', q: 'Çalışma alanında hangi roldeki kullanıcılara RLS uygulanır?', o: ['Yönetici', 'Üye', 'Katkıda bulunan', 'Görüntüleyici'], a: 3 },
+  { lv: 'C1', q: 'Çalışma alanında hangi roldeki kullanıcılara RLS uygulanır?', o: ['Üye', 'Görüntüleyici', 'Katkıda bulunan', 'Yönetici'], a: 3 },
   { lv: 'C2', q: 'Hesaplama grubu öğesinde görseldeki ölçünün yerini tutan fonksiyon?', o: ['SELECTEDVALUE', 'SELECTEDMEASURE', 'ISSELECTEDMEASURE', 'CURRENTMEASURE'], a: 1 },
   { lv: 'C2', q: 'DAX Studio’da bir sorgunun süresinin çoğu “FE” (formül motoru) tarafındaysa en olası neden?', o: ['Çok büyük sütunlar', 'Satır satır çalışan, depolama motoruna itilemeyen karmaşık yineleyiciler/koşullar', 'Ağ gecikmesi', 'Görsel sayısı'], a: 1 },
   { lv: 'C2', q: 'Raporu Git ile sürüm kontrolünde tutmak için hangi kayıt biçimi uygundur?', o: ['.pbix', '.pbit', 'Power BI Projesi (.pbip) + TMDL', '.xlsx'], a: 2 },

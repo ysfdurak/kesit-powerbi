@@ -253,7 +253,7 @@ FiyatSenaryosu Değeri = SELECTEDVALUE(FiyatSenaryosu[FiyatDegisimi], 0)</pre>
     { t: 'mc', q: 'Rapor yazarlarının şirketin onaylı satış modeli üzerinde kendi raporlarını yapabilmesini, ama modeli değiştirememesini istiyorsun.', o: ['Çalışma alanı Üye rolü', 'Anlam modelinde Derleme (Build) izni', 'Web\'de yayımla', 'Görüntüleyici rolü yeterli'], a: 1, why: 'Derleme izni modeli kullanarak yeni rapor oluşturmayı sağlar; düzenleme yetkisi vermez.' },
     { t: 'mc', q: 'Net satış kartı belirli bir değerin altına düşünce yöneticiye bildirim gitmeli.', o: ['Pano kutucuğunda veri uyarısı', 'Yer işareti', 'RLS', 'Duyarlılık etiketi'], a: 0, why: 'Veri uyarıları pano kutucuklarında (kart, KPI, gösterge) tanımlanır.' },
     { t: 'mc', q: 'Kuruluşta kalite onayından geçmiş tek bir satış modeli olduğunu herkese göstermek için?', o: ['Tanıtmak (Promoted)', 'Sertifikalamak (Certified)', 'Gizlemek', 'Etiketlemek'], a: 1, why: 'Sertifikalama, yetkili kişilerin kalite onayıdır; tanıtma ise sahibin beyanıdır.' },
-    { t: 'mc', q: 'Kaynak OneDrive İş\'teki bir Excel dosyası. Zamanlanmış yenileme için ağ geçidi gerekir mi?', o: ['Evet, her zaman', 'Hayır, bulut kaynağı', 'Yalnızca DirectQuery\'de', 'Yalnızca RLS varsa'], a: 1, why: 'Bulut kaynaklarına Service doğrudan erişir.' }
+    { t: 'mc', q: 'Kaynak OneDrive İş\'teki bir Excel dosyası. Zamanlanmış yenileme için ağ geçidi gerekir mi?', o: ['Evet, Excel dosyası olduğu için', 'Hayır, bulut kaynağı', 'Evet, zamanlanmış yenileme olduğu için', 'Hayır, ama dosya her gün yeniden yayımlanmalı'], a: 1, why: 'Bulut kaynaklarına Service doğrudan erişir.' }
   ]
 },
 
