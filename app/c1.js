@@ -220,7 +220,7 @@ in
 `,
   ex: [
     { t: 'mc', q: 'Bu modelde Urunler ile Satislar arasındaki ilişkinin kardinalitesi nedir?', o: ['Bire-bir', 'Bire-çok (Urunler 1 → Satislar *)', 'Çoka-çok', 'İlişki yok'], a: 1, why: 'Her ürün bir kez listelenir ama birçok satış satırında geçer.' },
-    { t: 'mc', q: 'Dilimleyicide “Mobil” kanalı seçildiğinde Urunler tablosu kendiliğinden süzülür mü? (İlişki tek yönlü)', o: ['Evet, her zaman', 'Hayır; filtre boyuttan olguya akar, olgudan boyuta akmaz', 'Yalnızca DirectQuery\'de', 'Yalnızca hesaplanmış sütunlarda'], a: 1, why: 'Tek yönlü ilişkide filtre 1 tarafından * tarafına akar. Satislar\'daki bir filtre Urunler\'i süzmez.' },
+    { t: 'mc', q: 'Dilimleyicide “Mobil” kanalı seçildiğinde Urunler tablosu kendiliğinden süzülür mü? (İlişki tek yönlü)', o: ['Evet, her zaman', 'Hayır; filtre boyuttan olguya akar', 'Yalnızca DirectQuery\'de', 'Yalnızca hesaplanmış sütunlarda'], a: 1, why: 'Tek yönlü ilişkide filtre 1 tarafından * tarafına akar. Satislar\'daki bir filtre Urunler\'i süzmez.' },
     { t: 'mc', q: 'Hangisi tipik bir boyut tablosu sütunudur?', o: ['Tutar', 'Adet', 'Segment', 'Maliyet'], a: 2, why: 'Segment bir niteliktir; müşteriyi tanımlar. Tutar, Adet, Maliyet olgu tablosundaki ölçülebilir değerlerdir.' }
   ]
 },
@@ -362,7 +362,7 @@ Satış GY = CALCULATE([Net Satış], SAMEPERIODLASTYEAR(Tarih[Tarih]))</pre>Des
 `,
   ex: [
     { t: 'mc', q: 'Yönetici “Bu yılki net satışımız ne kadar?” diye soruyor. Sayfanın en üstüne hangi görsel?', thumbs: ['card', 'line', 'table', 'scatter'], o: ['Kart', 'Çizgi grafik', 'Tablo', 'Dağılım grafiği'], a: 0, why: 'Tek bir sayı, tek bir kartla en hızlı okunur.' },
-    { t: 'mc', q: 'Ölçünün para birimi biçimini nerede ayarlamak en verimlidir?', o: ['Her görselin biçim bölmesinde ayrı ayrı', 'Ölçünün kendisinde (Ölçü araçları → Biçim)', 'Power Query\'de', 'Temada'], a: 1, why: 'Ölçüde ayarlanan biçim, ölçünün kullanıldığı her görsele taşınır.' }
+    { t: 'mc', q: 'Ölçünün para birimi biçimini nerede ayarlamak en verimlidir?', o: ['Her görselin biçim bölmesinde ayrı ayrı', 'Ölçü araçları’ndaki Biçim kutusunda', 'Power Query\'de', 'Temada'], a: 1, why: 'Ölçüde ayarlanan biçim, ölçünün kullanıldığı her görsele taşınır.' }
   ]
 },
 

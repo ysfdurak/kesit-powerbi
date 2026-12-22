@@ -252,7 +252,7 @@ W.PBI_CONFUSED = [
   quiz: [
     { q: 'Müşterileri “Genç / Orta / Olgun” yaş grubuna ayırıp dilimleyicide kullanmak istiyorsun. Ne yazarsın?', o: ['Ölçü', 'Ölçü + alan parametresi', 'Hızlı ölçü', 'Hesaplanmış sütun'], a: 3, why: 'Dilimleyici ve eksen sabit değerlere ihtiyaç duyar; bunlar sütunlardır. Ölçü sonucu dilimleyiciye konamaz.' },
     { q: 'Hesaplanmış sütun ne zaman yeniden hesaplanır?', o: ['Her görsel etkileşiminde', 'Dilimleyici değiştiğinde', 'Rapor her açıldığında', 'Yenilemede'], a: 3, why: 'Sütun değerleri yenileme sırasında hesaplanıp saklanır; filtrelere tepki vermez. Ölçüler ise her sorguda yeniden hesaplanır.' },
-    { q: 'Kâr marjı % için en iyi yaklaşım?', o: ['Satır düzeyinde marj sütunu, görselde Ortalama', 'Power Query’de marj sütunu', 'Satır düzeyinde marj sütunu, görselde Toplam', 'Ölçü: `DIVIDE([Brüt Kâr], [Net Satış])`'], a: 3, why: 'Oran, toplanmış pay ve paydanın oranı olmalıdır; ölçü her bağlamda bunu doğru hesaplar. Satır marjlarının ortalaması küçük satırlara gereğinden fazla ağırlık verir.' }
+    { q: 'Kâr marjı % için en iyi yaklaşım?', o: ['Sütun: satır marjı, görselde Ortalama', 'Ölçü: `[Brüt Kâr] - [Net Satış]`', 'Sütun: satır marjı, görselde Toplam', 'Ölçü: `DIVIDE([Brüt Kâr], [Net Satış])`'], a: 3, why: 'Oran, toplanmış pay ve paydanın oranı olmalıdır; ölçü her bağlamda bunu doğru hesaplar. Satır marjlarının ortalaması küçük satırlara gereğinden fazla ağırlık verir.' }
   ]
 },
 {
@@ -354,7 +354,7 @@ W.PBI_CONFUSED = [
   rule: 'Ortak temizlik adımlarını tek yerde tutup ondan birden çok tablo türeteceksen Başvuru; aynı adımlarla başlayıp tamamen farklı bir yöne gidecek bağımsız bir sorgu istiyorsan Çoğalt.',
   body: 'Tipik kalıp: ham satış sorgusunu temizle, yüklemeyi kapat (Yüklemeyi etkinleştir işaretini kaldır), sonra ondan Başvuru ile olgu ve boyut sorguları türet.',
   quiz: [
-    { q: 'Temel sorguya yeni bir temizlik adımı ekledin; türetilen sorguların hepsinin bunu alması gerekiyor. Türetilenler nasıl oluşturulmalıydı?', o: ['Çoğalt ile', 'Kopyala/yapıştır ile', 'Yeni grup ile', 'Başvuru ile'], a: 3, why: 'Başvuru, orijinalin sonucuna bağlıdır; orijinaldeki her adım türetilen sorgulara da yansır. Çoğaltılan sorgular adımların o anki kopyasıdır.' },
+    { q: 'Temel sorguya yeni bir temizlik adımı ekledin; türetilen sorguların hepsinin bunu alması gerekiyor. Türetilenler nasıl oluşturulmalıydı?', o: ['Çoğalt ile', 'Kopyala/yapıştır ile', 'Birleştirme ile', 'Başvuru ile'], a: 3, why: 'Başvuru, orijinalin sonucuna bağlıdır; orijinaldeki her adım türetilen sorgulara da yansır. Çoğaltılan sorgular adımların o anki kopyasıdır.' },
     { q: 'Temel sorgunun yüklemesini kapattın (Yüklemeyi etkinleştir işareti kaldırıldı). Ondan Başvuru ile türetilen sorgu ne olur?', o: ['Boş tablo döndürür', 'Hata verir', 'Çalışır', 'Çoğaltılmış sorguya dönüşür'], a: 2, why: 'Yüklemeyi kapatmak yalnızca o sorgunun modele tablo olarak gelmesini engeller; sorgu yine çalışır ve başvuran sorgulara sonucunu verir. Ara sorguları modelden saklamanın standart yolu budur.' },
     { q: 'Çoğalt’ın Başvuru’ya göre avantajı?', o: ['Kaynağa yalnız bir kez gidilir', 'Temizlik adımları tek yerde kalır', 'Sorgular birbirinden bağımsızdır', 'İkinci sorgu modele yüklenmez'], a: 2, why: 'Çoğaltılan sorgu kendi adımlarına sahiptir; orijinali değiştirmek onu bozmaz. Bedeli, ortak adımların iki yerde bakım gerektirmesidir.' }
   ]

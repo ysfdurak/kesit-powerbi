@@ -72,7 +72,7 @@ W.PBI_DP600 = [
   m(VH, 'Yıldız şemada müşteri adresinin geçmiş değerlerini de saklamak (SCD Tür 2) için boyuta ne eklenir?', ['Geçerlilik başlangıç/bitiş tarihleri ve vekil anahtar', 'Yalnızca güncel adres sütunu', 'Adresin JSON hâli', 'Hesaplanmış ölçü'], 0, 'Tür 2 boyut, her değişiklik için yeni satır, vekil anahtar ve geçerlilik aralığı tutar.'),
   m(VH, 'Bir not defterinde PySpark ile hazırlanan DataFrame’i lakehouse’ta Delta tablosu olarak kaydetmek için?', ['df.write.format("delta").saveAsTable("tablo")', 'df.to_csv("tablo.csv")', 'EVALUATE tablo', 'Table.Combine'], 0, 'saveAsTable ile Delta tablosu lakehouse’un Tables bölümünde oluşur.'),
   m(AM, 'Direct Lake modunda bir sorgu desteklenmeyen bir özellik (ör. SQL uç noktasında tanımlı görünüm) kullanırsa varsayılan davranış nedir?', ['DirectQuery’ye geri dönüş (fallback)', 'Sorgu hata verir ve rapor açılmaz', 'Veri Import’a kopyalanır', 'Sorgu önbellekten yanıtlanır'], 0, 'Varsayılan “Otomatik” davranışta DirectQuery’ye düşülür; DirectLakeBehavior ile bu engellenebilir.'),
-  m(AM, 'Direct Lake’te “çerçeveleme (framing)” ne demektir?', ['Modelin Delta tablolarının belirli bir sürümüne başvuracak şekilde meta verisinin güncellenmesi', 'Raporun sayfa düzeninin dondurulması', 'Verinin Import’a kopyalanması', 'RLS kurallarının önbelleğe alınması'], 0, 'Yenileme, Direct Lake’te veriyi kopyalamaz; modelin hangi Delta sürümünü okuyacağını belirleyen hafif bir işlemdir.'),
+  m(AM, 'Direct Lake’te “çerçeveleme (framing)” ne demektir?', ['Modelin Delta tablolarının belirli bir sürümüne başvuracak şekilde meta verisinin güncellenmesi', 'Raporun açılışta gösterdiği sayfanın seçilmesi', 'Verinin Import’a kopyalanması', 'RLS kurallarının önbelleğe alınması'], 0, 'Yenileme, Direct Lake’te veriyi kopyalamaz; modelin hangi Delta sürümünü okuyacağını belirleyen hafif bir işlemdir.'),
   m(AM, 'Bir hesaplama grubu öğesinde “Geçen yıl” mantığı yazmak için hangi ifade doğrudur?', ['CALCULATE(SELECTEDMEASURE(), SAMEPERIODLASTYEAR(Tarih[Tarih]))', 'SELECTEDVALUE(Ölçü) - 1', 'SUMX(Tarih, SELECTEDMEASURE())', 'CALCULATE([Net Satış], ALL(Tarih))'], 0, 'SELECTEDMEASURE() görseldeki ölçüyü temsil eder; öğe her ölçüye aynı zaman mantığını uygular.'),
   m(AM, 'Model boyutu 10 GB’ı aşacak bir anlam modeli Premium/Fabric kapasitesinde nasıl desteklenir?', ['Büyük anlam modeli depolama biçimini etkinleştirmek', 'Modeli ikiye bölmek zorunludur', 'DirectQuery’ye çevirmek zorunludur', 'Desktop’ta sıkıştırmayı kapatmak'], 0, 'Büyük model biçimi, modelin boyutunu kapasite belleğiyle sınırlar ve XMLA yazma işlemlerini iyileştirir.'),
   m(AM, 'Artımlı yenileme ilkesinde “son 5 yılı sakla, son 10 günü yenile” ayarı neyi sağlar?', ['Yalnızca son 10 günün bölümleri yenilenir; eski bölümler korunur', 'Her yenilemede 5 yıl yeniden yüklenir', 'Model 10 günde bir yenilenir', 'Eski veriler silinir'], 0, 'Artımlı yenileme tabloyu tarih bölümlerine ayırır ve yalnızca belirlenen yakın dönemi yeniden işler.'),
@@ -88,7 +88,7 @@ W.PBI_DP600 = [
 /* Şık dengeleme: ilk yazımda doğru cevap PL-300’de 33/44, DP-600’de 22/25 soruda en uzun şıktı. */
 const PLF = {
   0: ['“Yerel sorguyu görüntüle” etkin mi diye bakmak', 'Sorgu adını değiştirip yenilemeyi yeniden başlatmak', 'Gelişmiş Düzenleyici’de toplam satır sayısını saymak', 'Sorgu bağımlılıkları görünümünde okların rengine bakmak'],
-  2: ['Sütunu kaldırıp aynı adla yeniden eklemek', 'Hata hücresine tıklayıp ayrıntıyı okumak', 'Hataları hemen 0 ile değiştirip devam etmek', 'Tüm sorguyu baştan, yeni bir kaynakla kurmak'],
+  2: ['Sütunu kaldırıp aynı adla yeniden eklemek', 'Hata hücresine tıklayıp ayrıntıyı okumak', 'Hataları 0 ile değiştirip devam etmek', 'Tüm sorguyu baştan, yeni bir kaynakla kurmak'],
   3: ['Profil ayarını “Tüm veri kümesi” yapmak', 'Sorguyu modele yükleyip DAX ile satırları saymak', 'Önizlemede satır sayısını 1.000 ile sınırlamak', 'Önizlemeyi kapatıp Power Query’yi yeniden açmak'],
   5: ['En soldaki boşlukta, iki parçaya böl', 'En sağdaki sınırlayıcıda böl', 'Her sınırlayıcıda böl ve birleştir', 'Karakter sayısına göre böl'],
   7: ['Yenilemede hiç değerlendirilmez', 'Başvuran sorgular için yine değerlendirilir', 'Bir kez değerlendirilip hepsine dağıtılır', 'Yalnız Desktop’ta değerlendirilir'],
@@ -104,7 +104,7 @@ const PLF = {
   21: ['Sütunu gizlemek', 'Sütunu kaldırmak (ya da hiç yüklememek)', 'Sütunu metinden tam sayıya çevirmek', 'Sütunu bir hiyerarşiye eklemek'],
   22: ['CALCULATE(SUM(Stok[Adet]), FILTER(ALL(Tarih[Tarih]), Tarih[Tarih] <= MAX(Tarih[Tarih])))', 'CALCULATE(SUM(Stok[Adet]), LASTNONBLANK(Tarih[Tarih], CALCULATE(COUNTROWS(Stok))))', 'AVERAGEX(VALUES(Tarih[YilAy]), SUM(Stok[Adet]))', 'CALCULATE(SUM(Stok[Adet]), DATESYTD(Tarih[Tarih]))'],
   23: ['Tek tarih tablosuyla model küçük kalır', 'Dilimleyicide iki tarih aynı anda seçilebilir', 'RLS kuralları daha hızlı değerlendirilir', 'Hesaplanmış sütunlara hiç gerek kalmaz'],
-  24: ['Pasta grafik (hedef ayrı dilim)', 'Kümelenmiş çubuk grafik, hedef ayrı seri ya da işaretçi olarak', 'Fiyat ile satışın dağılım (scatter) grafiği', 'Kategori ağaç haritası, hedef araç ipucunda'],
+  24: ['Pasta grafik (hedef ayrı dilim)', 'Kümelenmiş çubuk grafik, hedef işaretçi olarak', 'Fiyat ile satışın dağılım (scatter) grafiği', 'Kategori ağaç haritası, hedef araç ipucunda'],
   25: ['Ayrı bir sıra sütunu ve ölçüyle “Diğer”i sona almak', 'Ekseni kategori adına göre alfabetik sıralamak', '“Diğer” kategorisini görsel filtresiyle gizlemek', 'Görseli tablo görseline çevirip elle sıralamak'],
   26: ['Dilimleyiciyi kilitlemek', 'Etkileşimleri düzenle → “Yok”', 'Grafiğe ayrı bir görsel filtresi eklemek', 'Dilimleyiciyi başka sayfalarla eşitlemek'],
   27: ['Görselleri kişiselleştir', 'Web’de yayımla', 'Yer işareti grubu oluşturmak', 'Sayfaları gizleyip göstermek'],
@@ -116,7 +116,7 @@ const PLF = {
   35: ['Seçilmiş içerik, gezinme ve hedef kitleler', 'Kullanıcılar için ayrı lisans gerekmemesi', 'Kullanıcıların içeriği düzenleyebilmesi', 'Verinin uygulamada daha sık yenilenmesi'],
   36: ['Anlam modelinin Güvenlik sayfasında', 'Raporun biçim bölmesinde, rol listesinde', 'Çalışma alanı ayarlarının tema bölümünde', 'Power Query’de kullanıcı tablosunda'],
   39: ['Etiket dosyadan düşer', 'Etiket ve koruma dosyaya taşınır', 'Dışa aktarma her zaman engellenir', 'Dosya parolasız ve etiketsiz açılır'],
-  40: ['Köken görünümü ya da etki analizi', 'Modelin ayarlar sayfasındaki yenileme geçmişi', 'Çalışma alanının kullanım ölçümleri raporu', 'Desktop’taki model görünümü'],
+  40: ['Modelin köken görünümü', 'Modelin ayarlar sayfasındaki yenileme geçmişi', 'Çalışma alanının kullanım ölçümleri raporu', 'Desktop’taki model görünümü'],
   41: ['USERPRINCIPALNAME()', 'SELECTEDVALUE(Kullanici[Ad])', 'ISFILTERED(Kullanici[Eposta])', 'LOOKUPVALUE(Yetki[Bolge])'],
   43: ['Service’te veri kaynağı bağlantısının kimlik bilgisinde', 'Desktop’ta Veri kaynağı ayarlarında', 'Ağ geçidi sunucusunun Windows hizmetinde', 'Modelin RLS rollerinde']
 };
@@ -135,7 +135,7 @@ const DPF = {
   14: ['Modelin okuyacağı Delta sürümünün güncellenmesi', 'Raporun sayfa düzeninin dondurulması', 'Verinin Import belleğine kopyalanması', 'RLS kurallarının önbelleğe alınması'],
   15: ['CALCULATE(SELECTEDMEASURE(), SAMEPERIODLASTYEAR(Tarih[Tarih]))', 'SELECTEDVALUE(Olcu[Ad]) - 1', 'SUMX(Tarih, SELECTEDMEASURE() * 1)', 'CALCULATE(SELECTEDMEASURE(), ALL(Tarih), Tarih[Yil] = YEAR(TODAY()) - 1)'],
   16: ['Büyük model biçimini etkinleştirmek', 'Modele artımlı yenileme tanımlamak', 'Modeli iki Import modele bölmek', 'Yayımlamadan önce .pbix’i sıkıştırmak'],
-  17: ['Yalnızca son 10 günün bölümleri yenilenir', 'Her yenilemede 5 yılın tamamı yüklenir', 'Model 10 günde bir kez yenilenir', 'Son 5 yıldan eski tüm bölümler hemen silinir'],
+  17: ['Yalnızca son 10 günün bölümleri yenilenir', 'Her yenilemede 5 yılın tamamı yüklenir', 'Model 10 günde bir kez yenilenir', 'Son 5 yıldan eski bölümler silinir'],
   18: ['Dinamik biçim dizesi', 'Para birimi için hesaplanmış sütun', 'Tema dosyasında sayı biçimi', 'Power Query’de para birimi parametresi'],
   19: ['DAX Studio’daki VertiPaq Analyzer', 'Raporun Performans Analizi bölmesi', 'Power Query sorgu bağımlılıkları', 'Tema oluşturucu'],
   20: ['Nesne düzeyinde güvenlik (OLS)', 'Satır düzeyinde güvenlik kuralı (RLS)', 'Rapor sayfasını gizlemek', 'Duyarlılık etiketi uygulamak'],
