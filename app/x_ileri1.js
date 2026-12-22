@@ -127,9 +127,9 @@ ADDCOLUMNS(
   { t: 'mc',
     q: `40 milyon satırlık bir Satislar tablosunda KDV ölçüsü <code>SUMX(Satislar, [Net Satış] * 0.18)</code> olarak yazılmış ve kart 9 saniyede açılıyor. En iyi düzeltme hangisi?`,
     o: [
-      `SUMX'i AVERAGEX ile değiştirip sonucu satır sayısıyla çarpmak`,
-      `<code>[Net Satış] * 0.18</code> yazmak; sabitle çarpım toplamaya dağılır`,
-      `Hesabı Satislar'da CALCULATE kullanan bir hesaplanmış sütuna taşımak`,
+      `SUMX yerine AVERAGEX yazıp satır sayısıyla çarpmak`,
+      `<code>[Net Satış] * 0.18</code> yazmak`,
+      `Hesabı Satislar’da bir hesaplanmış sütuna taşımak`,
       `SUMX'in tablosunu FILTER(Satislar, Satislar[Tutar] &gt; 0) ile daraltmak`
     ], a: 1,
     why: `Sabit bir oranla çarpım toplamaya dağılır: Σ(x·0,18) = 0,18·Σx. İterasyona ve 40 milyon bağlam geçişine hiç gerek yoktur. AVERAGEX aynı geçişleri yapar. CALCULATE'li hesaplanmış sütun yenilemeyi katlar ve dilimleyiciye tepki vermez. FILTER satırların çoğunu tutar, maliyeti düşürmez.` },
@@ -806,7 +806,7 @@ RETURN COUNTROWS(INTERSECT(EXCEPT(Simdi, Onceki), Eski))`,
   { t: 'mc',
     q: `Pazarlama, Hediye–Kozmetik çifti için sipariş düzeyinde kaldıracı 2023'te 1,21 görüp "birlikte kampanya" planlıyor. Çift yalnızca 9 siparişte birlikte geçiyor. En iyi tavsiye hangisi?`,
     o: [
-      `Kaldıraç 1'den büyük olduğu için kampanyayı hemen başlatmak`,
+      `Kaldıraç 1'den büyük olduğu için kampanyayı başlatmak`,
       `Kaldıracı müşteri düzeyine çevirip yeniden hesaplamak`,
       `Önce destek eşiği koyup yeni veriyle doğrulamak`,
       `Destek düşük olduğu için güven metriğini tek ölçüt yapmak`

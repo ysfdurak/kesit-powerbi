@@ -357,7 +357,7 @@ CALCULATE([Net Satış], Musteriler[Cinsiyet] = "Erkek")</pre>
       o: ['Analiz bölmesinde tek bir sabit çizgi eklemek', 'Hata çubuklarını [Hedef] ölçüsüne bağlamak', 'Çubukları %100 yığılmış hâle getirmek', 'Ağaç haritasına hedef alanını eklemek'], a: 1,
       why: 'Hata çubuklarının üst ve alt sınırı [Hedef] ölçüsüne bağlanınca her çubukta kendi hedefinde bir işaret çıkar. Sabit çizgi tüm çubuklar için tek bir değerdir.' },
     { t: 'mc', q: 'Kuruluşunun kiracı ayarlarında “Yalnızca sertifikalı görselleri ekle ve kullan” açık. Raporuna AppSource’tan sertifikasız bir görsel ekledin. Service’te ne olur?',
-      o: ['Görsel çalışır ama bir uyarı simgesi gösterir', 'Görsel otomatik olarak sertifikalanır', 'Görsel tablo görseline dönüştürülür', 'Görsel çizilmez, hata gösterilir'], a: 3,
+      o: ['Görsel çalışır ama bir uyarı simgesi gösterir', 'Görsel sertifikalanır, rapor açılır', 'Görsel tablo görseline dönüştürülür', 'Görsel çizilmez, hata gösterilir'], a: 3,
       why: 'Bu ayar açıkken yalnızca sertifikalı görseller çizilir; sertifikasız olanlar hata gösterir. Yönetici bir görseli kuruluş görseli olarak eklerse bu kısıttan etkilenmez.' }
   ]
 });

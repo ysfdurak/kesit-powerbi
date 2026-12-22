@@ -255,7 +255,7 @@ RETURN
       sol: 'CALCULATE([İptal Oranı %], Satislar[Kanal] = "Web")',
       hint: 'Hazır [İptal Oranı %] ölçüsünü CALCULATE içinde Satislar[Kanal] = "Web" filtresiyle kullan.' },
     { t: 'mc', q: 'Bir KPI kartı “Net satış: 145.102 ₺” gösteriyor, başka bilgi yok. Toplantıda ilk sorulacak soru hangisi?',
-      o: ['Bu sayı neye göre iyi ya da kötü?', 'Bu sayı hangi tablodan geliyor?', 'Kuruşu neden göstermiyoruz?', 'Bunu grafik olarak görebilir miyiz?'], a: 0,
+      o: ['Bu sayı neye göre iyi?', 'Bu sayı hangi tablodan geliyor?', 'Kuruşu neden göstermiyoruz?', 'Bunu grafik olarak görebilir miyiz?'], a: 0,
       why: 'Karşılaştırması olmayan bir sayı yorumlanamaz. Aynı 145.102 ₺ hedefe göre kırmızı, geçen yıla göre yeşil, önceki çeyreğe göre sarıdır.' },
     { t: 'mc', q: 'Mağaza satışı önceki çeyreğe göre 11.137 ₺ düştü. Ama önceki çeyrekte verinin en büyük siparişi (12.335 ₺) vardı; sipariş sayısı ve medyan sipariş tutarı arttı. Ne önerirsin?',
       o: ['Mağazada büyük sepete indirim denemek', 'Büyük siparişi veriden çıkarıp yeniden hesaplamak', 'Şimdilik eylem yok, karta medyan sipariş eklemek', 'Mağaza hedefini 11.137 ₺ düşürmek'], a: 2,
@@ -391,7 +391,7 @@ RETURN
       o: ['Certification', 'Create workspaces', 'Publish to web', 'Export to Excel'], a: 2,
       why: 'Publish to web herkese açık bağlantı üretir. Hassas veri riski yüzünden genelde kapalı tutulur ya da çok dar bir gruba açılır.' },
     { t: 'mc', q: 'Orta ölçekli bir şirket CoE kuruyor. Learn’e göre çoğu kuruluş için hangi yapılar en etkilidir?',
-      o: ['Merkezî yapı, bütün raporlar BI ekibinde', 'Birleşik ya da federe yapı', 'Merkezsiz yapı, her birim kendi kuralını koyar', 'Yönetilen self servis, yalnız BT’nin içinde'], a: 1,
+      o: ['Merkezî yapı, bütün raporlar BI ekibinde', 'Federe yapı', 'Merkezsiz yapı, her birim kendi kuralını koyar', 'Yönetilen self servis, yalnız BT’nin içinde'], a: 1,
       why: 'Birleşik ve federe yapılar merkezî standartları birimlerin bilgisiyle birleştirir ve birimler arası sınırı aşar. Dağınık yapı tutarsızlık, tamamen merkezî yapı ise iş ihtiyacından kopma riski taşır.' },
     { t: 'query', q: 'Örnek kullanım tablosundaki her rapor için <b>"Tekil Kullanıcı"</b> (satır sayısı; her satır bir rapor-kullanıcı çiftidir) ve <b>"Görüntüleme"</b> (Goruntuleme toplamı) sütunlarını döndür. İlk sütun "Rapor" olsun.',
       start: 'EVALUATE\nVAR Kullanim =\n    DATATABLE(\n        "Rapor", STRING, "Kullanici", STRING, "Goruntuleme", INTEGER,\n        {\n            {"Satış Panosu", "ayse", 18}, {"Satış Panosu", "mert", 12},\n            {"Satış Panosu", "deniz", 9}, {"Satış Panosu", "selin", 7},\n            {"Satış Panosu", "burak", 4}, {"Stok Raporu", "ayse", 3},\n            {"Stok Raporu", "kerem", 6}, {"Bölge Raporu", "mert", 1}\n        }\n    )\nRETURN\n    ',
@@ -512,7 +512,7 @@ CALCULATE(COUNTROWS(Satislar), ISBLANK(Satislar[KargoGun]), Satislar[Durum] = "T
       sol: 'DIVIDE(CALCULATE(COUNTROWS(Satislar), ISBLANK(Satislar[KargoGun]), Satislar[Durum] <> "İptal"), CALCULATE(COUNTROWS(Satislar), Satislar[Durum] <> "İptal"))',
       hint: 'Pay: CALCULATE(COUNTROWS(Satislar), ISBLANK(Satislar[KargoGun]), Satislar[Durum] <> "İptal"). Payda: aynı ifade ISBLANK filtresi olmadan. DIVIDE ile böl.' },
     { t: 'mc', q: 'Projenin 2. haftasında satış müdürü “bir de stok sayfası ekleyelim” diyor. Brifte stok yok. En iyi cevap?',
-      o: ['Hemen ekleyip teslim tarihini korumaya çalışmak', 'Sonraki sürüm listesine yazmak', 'İsteği reddedip konuyu kapatmak', 'Stok verisini mevcut satış sayfasına sıkıştırmak'], a: 1,
+      o: ['İsteği ekleyip teslim tarihini korumaya çalışmak', 'Sonraki sürüm listesine yazmak', 'İsteği reddedip konuyu kapatmak', 'Stok verisini mevcut satış sayfasına sıkıştırmak'], a: 1,
       why: 'Bu kapsam kaymasıdır. İsteği kaybetme, ama mevcut sprinte de sokma: “sonraki sürüm” listesine yaz ve sponsorla birlikte önceliklendir.' },
     { t: 'mc', q: 'RACI tablosunda “KPI tanımları” satırında hem satış müdürü hem finans müdürü “A” olarak işaretli. Sorun ne?',
       o: ['Sorun yok, iki onay daha güvenlidir', 'R harfi eksik olduğu için tablo geçersizdir', 'Hesap veren tek kişi olmalı', 'Finans müdürü I olmalı, çünkü raporu kullanmaz'], a: 2,
@@ -524,7 +524,7 @@ CALCULATE(COUNTROWS(Satislar), ISBLANK(Satislar[KargoGun]), Satislar[Durum] = "T
       o: ['131 satır hatalıdır, kaynağa düzeltme talebi açılmalı', 'Boşlar iş kuralına uygun, teslim edilenlerde boş yok', 'Boş satırlar silinmeli, yoksa ortalama bozulur', 'KargoGun sütunu güvenilmez, modelden çıkarılmalı'], a: 1,
       why: 'İptal edilen sipariş kargoya çıkmaz, kargodaki siparişin teslim süresi henüz bilinmez. Tamlık ölçüsünü iş kuralına göre tanımla: teslim edilmiş satırlarda boş olmamalı.' },
     { t: 'mc', q: 'Yeni pano canlıda. Eski “Bölge Satış v3” raporu 30 gündür açılmadı. İlk adım ne olmalı?',
-      o: ['Raporu ve anlam modelini hemen silmek', 'Raporu yeni bir çalışma alanına taşımak', 'Sahibine ve kullanıcılara haber vermek', 'Raporu yeni panoyla birleştirmek'], a: 2,
+      o: ['Raporu ve anlam modelini silmek', 'Raporu yeni bir çalışma alanına taşımak', 'Sahibine ve kullanıcılara haber vermek', 'Raporu yeni panoyla birleştirmek'], a: 2,
       why: 'Önce haber ver, sonra erişimi kaldır, sonra arşivle. Hemen silmek, modeli besleyen başka içerik varsa onları da bozabilir; önce etki analizine bakılır.' }
   ]
 });

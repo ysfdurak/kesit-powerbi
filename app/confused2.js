@@ -148,7 +148,7 @@ W.PBI_CONFUSED.push(
   rule: 'Grafikte, tabloda ve sıralamada kullanılacak her değer sayı kalmalı: biçim dizesi ya da dinamik biçim dizesi. FORMAT’ı yalnızca başlık, etiket ve açıklama gibi metin ölçülerinde kullan.',
   body: 'En sık görülen hata, “₺ işareti görünsün” diye ölçüyü FORMAT ile sarmaktır. Ölçü metne döner ve “9.500 ₺” değeri “12.000 ₺”den büyük sıralanır, çünkü metin karakter karakter karşılaştırılır. Seçime göre değişen biçim gerekiyorsa (ör. Görünüm tablosu: Cari / YoY %) dinamik biçim dizesi doğru araçtır; hesaplama grubu öğelerinde de aynı mekanizma vardır.',
   quiz: [
-    { q: 'Alan parametresiyle ölçü seçiliyor: “Net Satış” seçilince ₺, “YoY %” seçilince yüzde biçimi gerekiyor ve grafik çizilmeye devam etmeli. Ne yaparsın?', o: ['Dinamik biçim dizesi', '`FORMAT` ile metne çevir', 'İki ayrı grafik ve yer işareti', 'Biçimi Genel bırak'], a: 0, why: 'Dinamik biçim dizesi değeri sayı olarak bırakır, yalnızca gösterimi seçime göre değiştirir. FORMAT metin üretir ve grafik çizemez.' },
+    { q: 'Alan parametresiyle ölçü seçiliyor: “Net Satış” seçilince ₺, “YoY %” seçilince yüzde biçimi gerekiyor ve grafik çizilmeye devam etmeli. Ne yaparsın?', o: ['Ölçüye dinamik biçim dizesi yaz', 'Ölçüyü `FORMAT` ile metne çevir', 'İki grafik çiz, yer işaretiyle değiştir', 'Biçimi Genel bırak, birimi başlığa yaz'], a: 0, why: 'Dinamik biçim dizesi değeri sayı olarak bırakır, yalnızca gösterimi seçime göre değiştirir. FORMAT metin üretir ve grafik çizemez.' },
     { q: 'Tablo Net Satış’a göre sıralanınca “9.500 ₺” en üstte, “120.000 ₺” aşağıda. Ölçüde ne olabilir?', o: ['Biçim dizesinde binlik ayırıcı var', 'Tablo önce Kategori’ye göre sıralanmış', 'Ölçü toplam satırında farklı hesaplanıyor', 'Ölçü metin döndürüyor'], a: 3, why: 'Metin, karakter karakter sıralanır: “9” “1”den büyüktür. Ölçünün sayı döndürmesini sağla, para birimini biçim dizesiyle göster.' }
   ]
 },
@@ -276,7 +276,7 @@ W.PBI_CONFUSED.push(
   body: 'İşaretli tarih tablosunda, tarih sütununa filtre koyan zaman zekâsı fonksiyonları (SAMEPERIODLASTYEAR gibi) tablonun diğer sütunlarındaki filtreleri de kendiliğinden kaldırır. Otomatik tarih/saat açıkken ise “Tarih” ve “Tarih Hiyerarşisi” diye iki farklı alan görünür ve ekipte hangi yılın kullanıldığı karışır.',
   quiz: [
     { q: 'Modelde kendi Tarih tablon var; dosya beklenenden büyük ve alan listesinde her tarih sütununun altında hiyerarşi çıkıyor. Ne yaparsın?', o: ['Tarih tablosunu sil', 'Tarihleri metne çevir', 'Otomatik tarihi kapat', 'Hiyerarşileri gizle'], a: 2, why: 'Gizli takvim tabloları otomatik tarih/saat ayarından gelir. Kapatınca tablolar silinir, model küçülür; kendi Tarih tablon tek takvim olur.' },
-    { q: '“Tarih tablosu olarak işaretle” hata veriyor. En olası neden?', o: ['Tarih sütununda tekrar ya da boşluk var', 'Tabloda Yıl sütunu bulunmuyor', 'Tablo DAX ile üretilmiş', 'Tablonun Satışlar ile ilişkisi kurulmamış'], a: 0, why: 'İşaretlenecek sütun benzersiz ve kesintisiz tarih değerleri içermelidir. DAX ile üretilmiş tablo da işaretlenebilir; Yıl sütunu şart değildir.' }
+    { q: '“Tarih tablosu olarak işaretle” hata veriyor. En olası neden?', o: ['Tarih sütununda tekrar eden gün var', 'Tabloda Yıl sütunu bulunmuyor', 'Tablo DAX ile üretilmiş', 'Tablonun Satışlar ile ilişkisi kurulmamış'], a: 0, why: 'İşaretlenecek sütun benzersiz ve kesintisiz tarih değerleri içermelidir. DAX ile üretilmiş tablo da işaretlenebilir; Yıl sütunu şart değildir.' }
   ]
 },
 {
@@ -376,7 +376,7 @@ W.PBI_CONFUSED.push(
   rule: 'Her kaynağa gerçeği yansıtan düzeyi ver. “Formula.Firewall” hatasını gizlilik düzeylerini yok sayarak değil, sorguyu yeniden düzenleyerek ya da düzeyleri doğru ayarlayarak çöz. Service’te de aynı düzeyler kullanılır.',
   body: 'Gizlilik düzeyleri, Power Query birleştirme yaparken bir kaynaktan aldığı değeri (ör. bir filtre listesi) başka bir kaynağa sorgu içinde göndermesini kontrol eder. Özel bir Excel dosyasındaki müşteri listesiyle Genel bir web servisini birleştirirsen, motor müşteri adlarını web servisine göndermemek için katlamayı durdurur ve veriyi yerelde işler. “Gizlilik düzeylerini yoksay” Desktop’ta hızlı çözüm gibi görünür ama Service’te aynı sorgu farklı davranabilir.',
   quiz: [
-    { q: 'İK’nın maaş Excel’i ile herkese açık bir enflasyon servisini birleştiriyorsun. Maaş dosyasına hangi düzeyi verirsin?', o: ['Genel', 'Kuruluş', 'Özel', 'Hiçbir düzey vermem'], a: 2, why: 'Maaş verisi hassastır; Özel düzeyi bu değerlerin başka bir kaynağa sorgu içinde gönderilmesini engeller.' },
+    { q: 'İK’nın maaş Excel’i ile herkese açık bir enflasyon servisini birleştiriyorsun. Maaş dosyasına hangi düzeyi verirsin?', o: ['Genel', 'Kuruluş', 'Özel', 'Düzey vermem'], a: 2, why: 'Maaş verisi hassastır; Özel düzeyi bu değerlerin başka bir kaynağa sorgu içinde gönderilmesini engeller.' },
     { q: 'İki kurum içi SQL veritabanını birleştirirken katlama gereksiz yere duruyor; biri Özel, diğeri Kuruluş işaretli. Doğru çözüm?', o: ['Gizlilik düzeylerini yoksay', 'İkisini de Kuruluş yap', 'İkisini de Genel yap', 'Birleştirmeyi DAX’a taşı'], a: 1, why: 'İkisi de kurum içi veridir; aynı Kuruluş düzeyi aralarında veri akışına izin verir. Genel yanlış bir beyan olur, yoksaymak Service’te risk taşır.' }
   ]
 },
@@ -436,7 +436,7 @@ W.PBI_CONFUSED.push(
   body: 'Kanal sütun grafiğinde Web’e tıklandığında kategori grafiği vurgulama modunda “Web her kategoride ne kadar yer tutuyor?” sorusunu cevaplar. Filtreleme modunda ise “Web’de kategori sıralaması nasıl?” sorusunu cevaplar; çünkü eksen Web’in değerlerine göre yeniden ölçeklenir. Biçim → Etkileşimleri düzenle ile her görsel çifti için ayrı ayarlanır.',
   quiz: [
     { q: 'Yönetici bir şehre tıklayınca kategori grafiğinde o şehrin her kategorideki payını, toplam çubuğun içinde görmek istiyor. Hangisi?', o: ['Çapraz filtreleme', 'Etkileşim yok', 'Çapraz vurgulama', 'Detaylandırma'], a: 2, why: 'Vurgulama tüm çubuğu soluk bırakıp seçili payı koyu gösterir; bütün içindeki pay okunur.' },
-    { q: 'Kullanıcılar küçük bir kanala tıklayınca diğer grafikteki çubukların neredeyse görünmediğinden şikâyetçi. Ne değiştirirsin?', o: ['Görseli daha büyük yap', 'Çubuk rengini koyulaştır', 'Etkileşimi tamamen kapat', 'Filtrelemeye geç'], a: 3, why: 'Vurgulamada küçük kanalın payı tüm ölçeğe göre ince kalır. Filtreleme ekseni seçime göre yeniden ölçekler ve dağılım okunur hâle gelir.' }
+    { q: 'Kullanıcılar küçük bir kanala tıklayınca diğer grafikteki çubukların neredeyse görünmediğinden şikâyetçi. Ne değiştirirsin?', o: ['Görseli daha büyük yap', 'Çubuk rengini koyulaştır', 'Etkileşimi kapat', 'Filtrelemeye geç'], a: 3, why: 'Vurgulamada küçük kanalın payı tüm ölçeğe göre ince kalır. Filtreleme ekseni seçime göre yeniden ölçekler ve dağılım okunur hâle gelir.' }
   ]
 },
 {

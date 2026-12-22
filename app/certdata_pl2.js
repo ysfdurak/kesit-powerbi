@@ -50,7 +50,7 @@ W.PBI_CERTQ = (W.PBI_CERTQ || []).concat([
   why: 'Araç ipucu sayfası önce araç ipucu olarak işaretlenir ve küçük tuvalde tasarlanır; ardından hedef görselin araç ipucu ayarında bu sayfa seçilir. Yer işareti gerekmez.' },
 { ex: 'pl300', id: 'pl-m12', k: 'Yönet ve güvenli hâle getir', s: 'pl-ws1', type: 'mc',
   q: 'Yeni bir çalışma alanı açıyorsun. Bu alandaki uygulamayı, Pro lisansı olmayan (ücretsiz lisanslı) çalışanların da görüntüleyebilmesi gerekiyor. Çalışma alanında neyi yapılandırırsın?',
-  o: ['Çalışma alanının iletişim listesine bütün çalışanları içeren bir güvenlik grubu eklemek', 'Lisans modunu uygun bir Premium ya da Fabric kapasitesine atamak', 'Çalışma alanını bir OneDrive klasörüne bağlamak', 'Bütün çalışanlara çalışma alanında Katkıda bulunan rolü vermek'], a: 1,
+  o: ['Çalışma alanının iletişim listesine bütün çalışanları içeren bir güvenlik grubu eklemek', 'Lisans modunu Fabric kapasitesine atamak', 'Çalışma alanını bir OneDrive klasörüne bağlamak', 'Bütün çalışanlara çalışma alanında Katkıda bulunan rolü vermek'], a: 1,
   why: 'Paylaşılan kapasitede (Pro) içeriği görüntülemek için de Pro gerekir. Çalışma alanı uygun bir kapasiteye atandığında ücretsiz lisanslı kullanıcılar uygulamayı görüntüleyebilir. Katkıda bulunan rolü gereğinden fazla yetki verir.' },
 { ex: 'pl300', id: 'pl-m13', k: 'Yönet ve güvenli hâle getir', s: 'pl-ws5', type: 'multi',
   q: 'Kuruluşta güvenilir anlam modellerini öne çıkarmak için onaylamayı (endorsement) kullanacaksın. Hangi iki ifade doğrudur? İki tane seç.',

@@ -253,10 +253,10 @@ RETURN
       sol:'EVALUATE\nFILTER(\n    ADDCOLUMNS(VALUES(Musteriler[Sehir]), "Sipariş", [Sipariş Sayısı], "İade %", [İade Oranı %]),\n    [Sipariş] >= 30\n)',
       hint:'ADDCOLUMNS(VALUES(Musteriler[Sehir]), …) ile iki sütun ekle, sonra FILTER(…, [Sipariş] >= 30).' },
     { t:'mc', q:'Konya’nın iade oranı %0 (22 sipariş). Kıyas tablosunda bunu nasıl göstermelisin?',
-      o:['En iyi şehir olarak öne çıkar','Örnek az diye işaretle','Konya’yı tablodan tamamen çıkar','Şirket ortalamasını Konya’ya yaz'], a:1,
+      o:['En iyi şehir olarak öne çıkar','Örnek az diye işaretle','Konya’yı tablodan çıkar','Şirket ortalamasını Konya’ya yaz'], a:1,
       why:'22 siparişte hiç iade olmaması şans eseri olabilir; birkaç sipariş oranı çok oynatır. Eşik altındaki şehri silmek bilgiyi gizler, ortalama yazmak uydurmadır. “Örnek az” notuyla göster.' },
     { t:'mc', q:'Trabzon’un iade oranı %11,8. Can Aydın’ın Trabzon müşterilerinde %19,4, diğer temsilcilerin Trabzon müşterilerinde %6,1. En doğru yorum hangisi?',
-      o:['Trabzon’a kargo gönderimi durdurulmalı','Trabzon’daki fark tamamen şans eseridir','Fark büyük ölçüde bir portföyden geliyor','Trabzon’un iadesi ortalamanın altındadır'], a:2,
+      o:['Trabzon’a kargo gönderimi durdurulmalı','Trabzon’daki fark şans eseridir','Fark büyük ölçüde bir portföyden geliyor','Trabzon’un iadesi ortalamanın altındadır'], a:2,
       why:'Aynı şehirde diğer portföylerin iadesi şirket ortalamasına yakın (%6,1). Yüksek oran şehrin genelinden değil, Can Aydın’ın müşterilerinden geliyor; kırılımı ikinci bir boyutla kesmek bunu gösterdi.' }
   ]
 });
