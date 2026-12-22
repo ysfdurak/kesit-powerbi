@@ -38,17 +38,17 @@
    ]
   },
   {
-   "ad": "Alıştırma sayısı: ana sayfa = Pratik",
+   "ad": "Pratik görev sayısı: başlık = seviyelerin toplamı",
    "kaynaklar": [
     {
-     "ad": "ana sayfa",
-     "sayfa": "",
-     "desen": "([\\d.]+) alıştırma"
+     "ad": "başlık",
+     "sayfa": "#alistirma",
+     "desen": "([\\d.]+) görev; konu"
     },
     {
-     "ad": "Pratik",
-     "sayfa": "#pratik",
-     "desen": "([\\d.]+) alıştırma"
+     "ad": "seviyeler",
+     "sayfa": "#alistirma",
+     "js": "() => [...document.querySelectorAll('.lvl-head span')].reduce((t, e) => t + (+(e.innerText.match(/(\\d+) görev/) || [0, 0])[1]), 0)"
     }
    ]
   }
@@ -111,11 +111,15 @@
   },
   {
    "ad": "Öğrenme yolları",
-   "sayfa": "#paths"
+   "sayfa": "#patikalar"
   },
   {
    "ad": "Dersler",
-   "sayfa": "#curr"
+   "sayfa": "#dersler",
+   "artik_izin": [
+    "null"
+   ],
+   "_artik_izin_neden": "Ders özetlerinde M dilindeki null değeri anlatılır."
   },
   {
    "ad": "Ders",
@@ -125,7 +129,11 @@
   },
   {
    "ad": "Pratik",
-   "sayfa": "#pratik"
+   "sayfa": "#alistirma",
+   "artik_izin": [
+    "null"
+   ],
+   "_artik_izin_neden": "Görev metninde M dilindeki null değeri geçer."
   },
   {
    "ad": "Arena",
@@ -133,7 +141,7 @@
   },
   {
    "ad": "Sınavlar",
-   "sayfa": "#sinav"
+   "sayfa": "#sinavlar"
   },
   {
    "ad": "Power Query Lab",
@@ -158,11 +166,41 @@
   },
   {
    "ad": "İlerlemem",
-   "sayfa": "#profile"
+   "sayfa": "#profil"
   },
   {
    "ad": "Hakkında",
    "sayfa": "#hakkinda"
+  },
+  {
+   "ad": "DAX Playground",
+   "sayfa": "#studyo",
+   "haric": ".ed-shell"
+  },
+  {
+   "ad": "DAX fonksiyonları",
+   "sayfa": "#formuller"
+  },
+  {
+   "ad": "Sözlük",
+   "sayfa": "#sozluk"
+  },
+  {
+   "ad": "Seviye testi",
+   "sayfa": "#test"
+  },
+  {
+   "ad": "Menü",
+   "sayfa": "#menu"
+  },
+  {
+   "ad": "Mülakat",
+   "sayfa": "#kariyer"
   }
- ]
+ ],
+ "artik_izin": [
+  "null",
+  "NaN"
+ ],
+ "_artik_izin_neden": "M dilindeki null ve DAX dersindeki NaN konunun kendisidir."
 }
