@@ -1,6 +1,6 @@
 /* Kesit Power BI service worker: önce ağ, ağ yoksa son kaydedilen kopya.
    Kurulumda uygulama dosyaları önbelleğe alınır; yeni sürümde eski önbellekler silinir. Sürüm ghpack.sh ile yazılır. */
-const CACHE = 'kesit-powerbi-461e4c53b2';
+const CACHE = 'kesit-powerbi-d256f07b54';
 const CORE = ['./', './tasima.js', './kesit.js', './kesit-ek.js?v=d59e8c0eab', './config.js', './content-manifest.json', './vendor/fonts.css', './favicon.svg', './manifest.webmanifest', './en-tour.js'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).catch(() => {}).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('kesit-powerbi-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
