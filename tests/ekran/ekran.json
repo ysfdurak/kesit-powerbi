@@ -197,5 +197,10 @@
    "ad": "Mülakat",
    "sayfa": "#kariyer"
   }
- ]
+ ],
+ "artik_izin": [
+  "null",
+  "NaN"
+ ],
+ "_artik_izin_neden": "M dilindeki null ve DAX dersindeki NaN konunun kendisidir."
 }
