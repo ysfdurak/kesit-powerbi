@@ -19,6 +19,7 @@ jobs:
       - run: node tests/hiddenval.js # her çözüm kendi gizli testlerini geçer, ALL/ALLSELECTED mutasyonları yakalanır
       - run: node tests/yolval.js # doğrulayıcıların ders listesi derleme listesiyle aynı (hata defteri korumasıydı ama CI'da koşmuyordu)
       - run: node tests/ortak-sozluk.cjs # beş Kesit'te aynı düğme ve ileti adları (karar 19 Aralık 2026)
+      - run: node tests/soru-denetimi.cjs # konuyu bilmeyen çözücü şıkların biçiminden cevabı bulamasın (22 Aralık 2026)
   tarayici-on-test:
     runs-on: ubuntu-latest
     steps:
