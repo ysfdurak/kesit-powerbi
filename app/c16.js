@@ -614,7 +614,7 @@ RETURN
       o:['Para harcandı, karara girmez','12.000 ₺’yi sabit gidere ekleyip yeniden hesapla','Harcamayı beş yıla bölüp yıllık 2.400 ₺ ekle','Kendi üretimi seç, aksi halde para boşa gider'], a:0,
       why:'Batık maliyet hangi seçenek seçilirse seçilsin geri gelmez; seçenekler arasında fark yaratmaz. Karara yalnızca seçeneğe göre değişen (artımlı) maliyetler girer.' },
     { t:'mc', q:'Yönetime kararı sunarken hangi cümle en sağlıklıdır?',
-      o:['Kendi üretim her durumda en ucuz seçenek','Hesap kesin, varsayım yazmaya gerek yok','Bugün yeni tedarikçi, 348 adedi geçince kendi üretim','En yüksek tasarrufu gösteren iyimser senaryoyu sun'], a:2,
+      o:['Kendi üretim, birim maliyeti daha düşük olduğu için','Hesap kesin, varsayım yazmaya gerek yok','Bugün yeni tedarikçi, 348 adedi geçince kendi üretim','En yüksek tasarrufu gösteren iyimser senaryoyu sun'], a:2,
       why:'Sonuç adede bağlı: 299 adette yeni tedarikçi, 348’in üstünde kendi üretim ucuz. Kararı eşik ve varsayımlarla birlikte söylemek, durum değişince neyin yeniden hesaplanacağını da gösterir.' }
   ]
 });
@@ -786,7 +786,7 @@ RETURN
       o:['Takipteki kredi faiz getirmiyor','Bireysel kredilerin vadesi daha kısa','Bireysel müşteri sayısı daha fazla','Bireyselde anapara daha yavaş ödeniyor'], a:0,
       why:'Riskten arındırılmış getiride takipteki (90+ gün) kredilerin faizi sıfır sayılır. K04 Bireysel bakiyenin %36,7’si olduğu için segmentin getirisi sert düşer. Yüksek faiz risk primidir; risk gerçekleşince kaybolur.' },
     { t:'mc', q:'Gecikme oranını neden kredi sayısıyla değil bakiyeyle hesaplıyoruz?',
-      o:['Kredi sayısı DAX’ta hesaplanamaz','Bakiye her zaman daha düşük sonuç verir','Kayıp riski bakiyenin büyüklüğüne bağlı','Düzenleyici kurum kredi sayısını yasaklar'], a:2,
+      o:['Kredi sayısı DAX’ta hesaplanamaz','Bakiye küçük çıktığı için daha az karşılık ayrılır','Kayıp riski bakiyenin büyüklüğüne bağlı','Düzenleyici kurum kredi sayısını yasaklar'], a:2,
       why:'Şirketin riske attığı para kalan bakiyedir. 12.234 ₺ bakiyeli bir kredinin gecikmesiyle 582.299 ₺ bakiyeli bir kredininki aynı ağırlıkta sayılırsa tablo riski yanlış gösterir. Kredi sayısını ek bilgi olarak verebilirsin.' }
   ]
 });

@@ -458,7 +458,7 @@ ADDCOLUMNS(
   { t: 'mc',
     q: `Analist tek bir matriste "önceki aya göre değişim" için görsel hesaplama yazdı. Finans aynı rakamı aylık Excel dışa aktarımında ve üç ayrı raporda kullanmak istiyor. Ne önerirsin?`,
     o: [
-      `Görsel hesaplamayı her rapora kopyalayıp yapıştırmayı`,
+      `Görsel hesaplamayı raporlara kopyalayıp yapıştırmayı`,
       `Hesabı model ölçüsü olarak yazıp tüm raporlarda kullanmayı`,
       `Görsel hesaplamayı gizleyip yalnızca dışa aktarmada açmayı`,
       `Matrisi panoya sabitleyip finansa panoyu paylaşmayı`
@@ -816,7 +816,7 @@ RETURN COUNTROWS(INTERSECT(EXCEPT(Simdi, Onceki), Eski))`,
     q: `Yıllık müşteri köprüsünde 2022 için "32 yeni müşteri, 0 kayıp" görünüyor; yönetim "2022 harika bir kazanım yılı" diyor. Doğru yorum hangisi?`,
     o: [
       `Veri Haziran 2022'de başladığı için herkes yeni görünüyor`,
-      `2022'de gerçekten hiç müşteri kaybedilmemiş`,
+      `2022'de müşteri kaybı gerçekten yaşanmamış`,
       `Kayıp ölçüsü toplam satırında hesaplanmadığı için 0`,
       `İptal edilen siparişler kayıpları gizliyor`
     ], a: 0,
@@ -951,7 +951,7 @@ ADDCOLUMNS(
   { t: 'mc',
     q: `RLS her çalışanı kendi alt ağacıyla sınırlıyor. Bir temsilci, [Ekip Satışı] içindeki <code>FILTER(ALL(Calisanlar), ...)</code> sayesinde şirket toplamını görebileceğinden endişeleniyor. Doğru açıklama hangisi?`,
     o: [
-      `ALL tüm filtreleri kaldırır, RLS'yi de aşar, ölçüyü değiştirmek gerekir`,
+      `ALL, RLS'yi de aşar; ölçüyü REMOVEFILTERS ile değiştirmek gerekir`,
       `ALL yalnızca rapor filtrelerini kaldırır, RLS'nin gizlediği satırlar görünmez`,
       `ALL, RLS'yi yalnızca toplam satırında aşar, ISINSCOPE eklenmeli`,
       `RLS yalnızca boyut tablolarını süzer, Satislar'a ulaşmaz`

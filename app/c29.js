@@ -116,7 +116,7 @@ DIVIDE([Net Satış], CALCULATE([Net Satış], REMOVEFILTERS(Urunler[Kategori]))
     { t: 'dax', name: 'Elektronik ve 2024', q: '<b>Elektronik ve 2024</b>: Elektronik kategorisinin 2024 yılı [Net Satış] değeri (iki filtre birlikte).', sol: 'CALCULATE([Net Satış], Urunler[Kategori] = "Elektronik", Tarih[Yil] = 2024)', hint: 'CALCULATE içinde virgülle ayrılan filtreler VE ile birleşir.' },
     { t: 'dax', name: 'İndirimli Net Satış', q: '<b>İndirimli Net Satış</b>: indirimi (Satislar[Indirim]) sıfırdan büyük olan satırların [Net Satış] toplamı.', sol: 'CALCULATE([Net Satış], Satislar[Indirim] > 0)', hint: 'Sayısal karşılaştırma filtresi: Satislar[Indirim] > 0' },
     { t: 'dax', name: 'Yıl Payı', q: '<b>Yıl Payı</b>: her yılın [Net Satış] değerinin, üç yılın toplamına oranı (kategori filtresi korunsun).', sol: 'DIVIDE([Net Satış], CALCULATE([Net Satış], REMOVEFILTERS(Tarih)))', hint: 'Tarih tablosundaki filtreyi kaldır.' },
-    { t: 'mc', q: 'Bir görselde satırlarda kategori var. <code>CALCULATE([Net Satış], Urunler[Kategori] = "Kitap")</code> Elektronik satırında ne gösterir?', o: ['Boş bir hücre', 'Kitap satışı', 'Elektronik satışı', 'Tüm kategorilerin toplamı'], a: 1, why: 'CALCULATE aynı sütundaki filtreyi değiştirir: Elektronik filtresi kalkar, yerine Kitap gelir. Boş görmek için KEEPFILTERS gerekir.' },
+    { t: 'mc', q: 'Bir görselde satırlarda kategori var. <code>CALCULATE([Net Satış], Urunler[Kategori] = "Kitap")</code> Elektronik satırında ne gösterir?', o: ['Boş bir hücre', 'Kitap satışı', 'Elektronik satışı', 'Kategorilerin toplam satışı'], a: 1, why: 'CALCULATE aynı sütundaki filtreyi değiştirir: Elektronik filtresi kalkar, yerine Kitap gelir. Boş görmek için KEEPFILTERS gerekir.' },
   ],
 });
 

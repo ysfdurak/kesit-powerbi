@@ -196,7 +196,7 @@ CALCULATE([Ortalama Sepet], Satislar[Durum] &lt;&gt; "İade")</pre>
       o: ['Kart görseli tanım metnini kabul etmez', 'İptal/iade seçimine göre sayı değişir', 'Ölçü adı en az iki kelimeden oluşmalıdır', 'Tanımsız ölçü Power BI’da hata verir'], a: 1,
       why: 'Aynı modelde “satış” brüt tutar, iptal hariç tutar ya da iade hariç tutar olabilir; her biri farklı sayı verir. Tanımsız KPI, test sırasında “hangisi doğru?” tartışmasına döner.' },
     { t: 'mc', q: 'Hangisi iyi yazılmış bir kabul kriteridir?',
-      o: ['Rapor kullanıcı dostu, modern ve sade görünmeli', 'Sayılar her zaman mümkün olduğunca doğru olmalı', 'Sayfa hızlı açılmalı ve göze güzel görünmeli', 'Sayfa 3 sn altında açılır (Performans Analizi)'], a: 3,
+      o: ['Rapor kullanıcı dostu, modern ve sade görünmeli', 'Sayfa hızlı açılır ve sayılar doğru olur', 'Sayfa hızlı açılmalı ve göze güzel görünmeli', 'Sayfa 3 sn altında açılır (Performans Analizi)'], a: 3,
       why: 'Kabul kriteri ölçülebilir ve test edilebilir olmalı. “Kullanıcı dostu”, “hızlı”, “mümkün olduğunca doğru” kişiden kişiye değişir; 3 saniye eşiği ise ölçülür.' }
   ]
 });
