@@ -73,8 +73,9 @@ function writeOzet() { try { KESIT_STORAGE.setItem('kesit.ozet.pbi', JSON.string
    geçilse de, çünkü taslak bellekte kalıyordu). TASLAK_SINIR'ı aşan metin kayda yazılmaz, ekranda durur. */
 const TASLAK_SINIR = 100000; let taslakUyarildi = false;
 function kayitMetni() { return JSON.stringify(P, (k, v) => { if (typeof v === 'string' && v.length > TASLAK_SINIR) { if (!taslakUyarildi) { taslakUyarildi = true; try { toast('Bu metin çok uzun (' + v.length.toLocaleString('tr-TR') + ' karakter), kaydedilmiyor. İlerlemen kaydedilmeye devam ediyor.'); } catch (er) { /* */ } } return undefined; } return v; }); }
-function save() { if (KESIT_STORAGE.isBlocked()) return; clearTimeout(saveT); saveT = setTimeout(() => { P._ts = Date.now(); writeOzet(); try { KESIT_STORAGE.setItem(KEY, kayitMetni()); STORE_OK = true; } catch (e) { STORE_OK = false; if (!storeWarned) { storeWarned = true; toast('İlerleme bu tarayıcıya kaydedilemedi: depolama dolu ya da kapalı (gizli pencere). Kaybetmemek için İlerlemem sayfasından yedeği indir.'); } } try { window.dispatchEvent(new CustomEvent('pbi-saved')); } catch (e) {} }, 150); }
-function flushSave() { if (KESIT_STORAGE.isBlocked()) return; clearTimeout(saveT); P._ts = Date.now(); writeOzet(); try { KESIT_STORAGE.setItem(KEY, kayitMetni()); } catch (e) {} }
+const KAYIT_YAZILAMADI = 'İlerleme bu tarayıcıya kaydedilemedi: depolama dolu ya da kapalı (gizli pencere). Kaybetmemek için İlerlemem sayfasından yedeği indir.';
+function save() { if (KESIT_STORAGE.isBlocked()) return; clearTimeout(saveT); saveT = setTimeout(() => { P._ts = Date.now(); writeOzet(); try { KESIT_STORAGE.setItem(KEY, kayitMetni()); STORE_OK = true; } catch (e) { STORE_OK = false; if (!storeWarned) { storeWarned = true; toast(KAYIT_YAZILAMADI); } } try { window.dispatchEvent(new CustomEvent('pbi-saved')); } catch (e) {} }, 150); }
+function flushSave() { if (KESIT_STORAGE.isBlocked()) return; clearTimeout(saveT); P._ts = Date.now(); writeOzet(); try { KESIT_STORAGE.setItem(KEY, kayitMetni()); STORE_OK = true; } catch (e) { STORE_OK = false; } }
 /* Aktif süre: sayfa görünür ve son 60 saniyede etkileşim varken dakika sayılır */
 let actAt = Date.now(), actSn = 0;
 ['pointerdown', 'pointermove', 'keydown', 'scroll', 'touchstart'].forEach(n => window.addEventListener(n, () => { actAt = Date.now(); }, { passive: true, capture: true }));
@@ -92,8 +93,8 @@ window.addEventListener('storage', ev => {
   Object.keys(P).forEach(k => { delete P[k]; }); Object.assign(P, n); writeOzet();
   if (sifir) render(); else try { renderStats(); } catch (x) { /* yan çubuk yoksa geç */ }
 });
-/* Dışarıdan gelen ilerlemeyi (dosya ya da bulut) yerine koy */
-function replaceProgress(o) { const n = sanitize(o); Object.keys(P).forEach(k => { delete P[k]; }); Object.assign(P, n); writeOzet(); try { KESIT_STORAGE.setItem(KEY, kayitMetni()); } catch (e) {} render(); }
+/* Dışarıdan gelen ilerlemeyi (dosya ya da bulut) yerine koy; yazılamadıysa false döner (KPB-01: "birleştirildi" deyip kaydetmiyordu) */
+function replaceProgress(o) { const n = sanitize(o); Object.keys(P).forEach(k => { delete P[k]; }); Object.assign(P, n); writeOzet(); try { KESIT_STORAGE.setItem(KEY, kayitMetni()); STORE_OK = true; } catch (e) { STORE_OK = false; } render(); return STORE_OK; }
 const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 const today = () => ymd(new Date());
 function streak() { let n = 0; const d = new Date(); if (!P.days[today()]) d.setDate(d.getDate() - 1); for (;;) { if (P.days[ymd(d)]) { n++; d.setDate(d.getDate() - 1); } else break; } return n; }

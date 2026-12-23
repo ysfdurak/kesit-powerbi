@@ -88,6 +88,16 @@ def main():
         sonuc5b = kontrol(d, '89')
         if 'Doğru' in sonuc5b:
             sorun.append('sabit 89 kabul edildi')
+        # Dolu depo (denetim, 23 Aralık 2026): kaydedilemeyen ilerleme sessiz kalmaz; dolgu 1 bayta kadar doldurur
+        dol = """()=>{localStorage.removeItem('dolgu');let s='',n=1<<20;while(n>=1){try{localStorage.setItem('dolgu',s+'x'.repeat(n));s+='x'.repeat(n)}catch{n>>=1}}}"""
+        z = tarayici.new_context(service_workers='block').new_page(); z.on('pageerror', lambda e: hatalar.append(str(e)))
+        z.goto(adres); z.wait_for_timeout(1500); z.locator('button:has-text("İlerlemem")').first.click(); z.wait_for_selector('[data-act=prog-import]', state='attached', timeout=60000); z.evaluate(dol)
+        idler = ['ilk-olcu', 'arayuz', 'kurulum', 'model-temel', 'm-dili', 'baglam', 'calculate', 'iteratorler']
+        z.set_input_files('[data-act=prog-import]', {'name': 'y.json', 'mimeType': 'application/json', 'buffer': json.dumps({'app': 'kesit-powerbi', 'v': 3, 'data': {
+            'done': {i: '2026-12-01' for i in idler}, 'ex': {f'{i}:{j}': 1 for i in idler for j in range(9)}, 'xp': 900}}).encode()})
+        z.wait_for_timeout(1500); ileti = z.evaluate("(document.querySelector('#live')?.textContent || '') + ' ' + (document.querySelector('#ioMsg')?.textContent || '')")
+        if 'birleştirildi' in ileti or 'kaydedilemedi' not in ileti:
+            sorun.append('dolu depo: yedek "birleştirildi" deyip kaydetmiyor: ' + ileti[:80])
         tarayici.close()
     srv.shutdown()
     if hatalar:
