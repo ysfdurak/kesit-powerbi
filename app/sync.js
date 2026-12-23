@@ -37,7 +37,8 @@ function importProgress(file) {
     const res = parseBackup(r.result);
     if (res.err) { C.toast(res.err); const m = document.getElementById('ioMsg'); if (m) m.textContent = res.err; return; }
     const before = Object.keys(P.done || {}).filter(k => C.LMAP[k]).length;
-    C.replaceProgress(merge(P, cleanIds(res.data))); const after = Object.keys(P.done || {}).filter(k => C.LMAP[k]).length;
+    const yazildi = C.replaceProgress(merge(P, cleanIds(res.data))); const after = Object.keys(P.done || {}).filter(k => C.LMAP[k]).length;
+    if (!yazildi) { const t = 'Yedek okundu ama bu tarayıcıya kaydedilemedi: depolama dolu ya da kapalı (gizli pencere). Sayfa yenilenince kaybolur; yer açıp yeniden yükle.'; C.toast(t); const m = document.getElementById('ioMsg'); if (m) m.textContent = t; return; }
     C.toast('Yedek bu cihazdakiyle birleştirildi: ' + before + ' → ' + after + ' ders.'); pushSoon();
   }; r.onerror = () => C.toast('Dosya okunamadı.'); r.readAsText(file);
 }
