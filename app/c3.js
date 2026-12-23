@@ -213,7 +213,7 @@ SWITCH(TRUE(),
   ex: [
     { t: 'mc', q: 'Bir sütunun model boyutunu en çok ne belirler?', o: ['Sütun adının uzunluğu', 'Kardinalitesi (farklı değer sayısı)', 'Veri türünün adı', 'Görsellerde kaç kez kullanıldığı'], a: 1, why: 'Sözlük kodlaması nedeniyle farklı değer sayısı, sıkıştırmayı en çok etkileyen etkendir.' },
     { t: 'mc', q: 'Bir sayfadaki görsellerden hangisinin yavaş olduğunu bulmak için ilk adım?', o: ['DAX Studio\'yu kurmak', 'İyileştir → Performans Analizi ile kaydı başlatıp görselleri yenilemek', 'Modeli DirectQuery\'ye çevirmek', 'Tüm ölçüleri silmek'], a: 1, why: 'Performans Analizi her görselin DAX, çizim ve diğer sürelerini ayrı ayrı gösterir.' },
-    { t: 'mc', q: 'Hangisi genellikle daha hızlıdır?', o: ['CALCULATE([Satış], FILTER(Satislar, Satislar[Kanal] = "Web"))', 'CALCULATE([Satış], Satislar[Kanal] = "Web")', 'İkisi aynı plan', 'IFERROR ile sarmak'], a: 1, why: 'Boolean filtre yalnızca Kanal sütununu tarar. FILTER(Satislar, …) tüm tabloyu satır satır dolaşır ve genişletilmiş tablo filtresi uygular.' },
+    { t: 'mc', q: 'Hangisi genellikle daha hızlıdır?', o: ['CALCULATE([Satış], FILTER(Satislar, Satislar[Kanal] = "Web"))', 'CALCULATE([Satış], Satislar[Kanal] = "Web")', 'CALCULATE([Satış], FILTER(ALL(Satislar), Satislar[Kanal] = "Web"))', 'SUMX(FILTER(Satislar, Satislar[Kanal] = "Web"), [Satış])'], a: 1, why: 'Boolean filtre yalnızca Kanal sütununu tarar. FILTER(Satislar, …) tüm tabloyu satır satır dolaşır ve genişletilmiş tablo filtresi uygular.' },
     { t: 'mc', q: '“2024-03-15 14:32:07” biçiminde 5 milyon satırlık bir sütun var. Saat bilgisi raporlarda kullanılmıyor. Ne yaparsın?', o: ['Olduğu gibi bırak', 'Sütunu yalnızca Tarih türüne çevir', 'Metne çevir', 'Hesaplanmış sütunla kopyala'], a: 1, why: 'Saniye düzeyinde tarih-saat neredeyse her satırda farklıdır (yüksek kardinalite). Tarihe indirgemek, farklı değer sayısını binlere düşürür.' }
   ]
 },
@@ -289,7 +289,7 @@ Yetkiler[Eposta] = USERPRINCIPALNAME()</pre>
 </ul>
 `,
   ex: [
-    { t: 'mc', q: 'Satış raporlarını 300 kişilik satış ekibine menülü ve sürümlü bir şekilde dağıtmanın en iyi yolu?', o: ['Herkese çalışma alanı Üye rolü vermek', 'Uygulama (app) yayımlamak', 'Rapora kısa bir bağlantı üretip grupla paylaşmak', 'Rapor dosyasını e-postayla göndermek'], a: 1, why: 'Uygulamalar son kullanıcı dağıtımı içindir; düzenleme yetkisi vermez, kitleye göre içerik sunabilir.' },
+    { t: 'mc', q: 'Satış raporlarını 300 kişilik satış ekibine menülü ve sürümlü bir şekilde dağıtmanın en iyi yolu?', o: ['Çalışma alanında Üye rolü vermek', 'Uygulama (app) yayımlamak', 'Paylaşım bağlantısı üretmek', 'E-posta aboneliği kurmak'], a: 1, why: 'Uygulamalar son kullanıcı dağıtımı içindir; düzenleme yetkisi vermez, kitleye göre içerik sunabilir.' },
     { t: 'mc', q: '5 yıllık satış tablosunda her gece yalnızca son 3 günün değişebildiğini biliyorsun. Yenilemeyi hızlandırmak için?', o: ['Artımlı yenileme', 'DirectQuery\'ye geçmek', 'Daha sık tam yenileme', 'Ağ geçidini kaldırmak'], a: 0, why: 'Artımlı yenileme geçmiş bölümleri dokunmadan bırakır, yalnızca son bölümü yeniler.' },
     { t: 'mc', q: 'Hangisi kurumsal veriler için asla kullanılmamalıdır?', o: ['Uygulama', 'Web\'de yayımla', 'Teams\'e ekleme', 'Abonelik'], a: 1, why: 'Web\'de yayımla, bağlantıyı bilen herkesin kimlik doğrulaması olmadan raporu görmesini sağlar.' }
   ]
@@ -414,7 +414,7 @@ in
 `,
   ex: [
     { t: 'mc', q: 'Bir rapor “her kategori için satışın genel toplam içindeki payını” göstermeli; dilimleyicide seçim yapılsa bile payda tüm kategoriler olmalı. Paydada ne kullanılır?', o: ['ALLSELECTED(Kategoriler)', 'ALL(Kategoriler)', 'VALUES(Kategoriler[Kategori])', 'KEEPFILTERS'], a: 1, why: 'ALL tüm filtreleri (dilimleyici dahil) kaldırır. ALLSELECTED dilimleyici seçimini korurdu.' },
-    { t: 'mc', q: 'En az geliştirme çabasıyla, bir görselde aylık satışı geçen yılla karşılaştırmak istiyorsun. Tarih tablosu işaretli. En hızlı yol?', o: ['Power Query\'de geçen yıl sütunu hesaplamak', 'Hızlı ölçü → Yıldan yıla değişim', 'Ayrı bir geçen yıl tablosu oluşturmak', 'R betiği'], a: 1, why: 'Hızlı ölçüler, zaman zekâsı DAX\'ını sihirbazla üretir.' },
+    { t: 'mc', q: 'En az geliştirme çabasıyla, bir görselde aylık satışı geçen yılla karşılaştırmak istiyorsun. Tarih tablosu işaretli. En hızlı yol?', o: ['Yeni sütun → Geçen yılın satışı', 'Hızlı ölçü → Yıldan yıla değişim', 'Yeni tablo → Geçen yılın satışları', 'Yeni parametre → Yıl seçimi'], a: 1, why: 'Hızlı ölçüler, zaman zekâsı DAX\'ını sihirbazla üretir.' },
     { t: 'mc', q: 'Kullanıcılar raporda Kategori → Ürün hiyerarşisinde aynı görsel içinde ilerlemek istiyor. Ne yapılandırılır?', o: ['Drill-through sayfası', 'Eksende iki alanlı hiyerarşi ve detaya inme', 'Yer işareti', 'Araç ipucu sayfası'], a: 1, why: 'Aynı görselde düzeyler arası geçiş drill-down\'dur.' },
     { t: 'mc', q: 'Bir CSV\'deki “Tutar” sütunu metin olarak geliyor ve bazı satırlarda “-” var. Modelde sayısal toplam gerekiyor. Ne yaparsın?', o: ['DAX\'ta VALUE kullanmak', 'Power Query\'de “-”i null ile değiştirip türü Ondalık Sayı yapmak', 'Sütunu silmek', 'Görselde örtük ölçü kullanmak'], a: 1, why: 'Tür ve temizlik sorunları kaynağa en yakın yerde, Power Query\'de çözülür.' }
   ]

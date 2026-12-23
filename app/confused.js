@@ -23,7 +23,7 @@ W.PBI_CONFUSED = [
   ] },
   quiz: [
     { q: 'Raporda yıl dilimleyicisinde 2024 seçili. Kategori payının paydası yalnızca 2024’ün tüm kategorilerini içermeli. Paydada hangisi?', o: ['`REMOVEFILTERS(Urunler[Kategori], Tarih)`', '`ALL(Urunler)`', '`ALL(Satislar)`', '`ALLSELECTED(Urunler[Kategori])`'], a: 3, why: 'ALLSELECTED görselin kategori satırlarının filtresini kaldırır ama dilimleyiciden gelen 2024 seçimini korur. ALL(Urunler) da yılı korurdu ama aynı görsele bir ürün dilimleyicisi eklenirse onu da silerdi; ALL(Satislar) yıl filtresini de kaldırır.' },
-    { q: '`CALCULATE([Net Satış], ALLEXCEPT(Satislar, Satislar[Kanal]))` kategori × kanal matrisinde ne gösterir?', o: ['Her kanalın tüm kategorilerdeki satışını', 'Her hücrede genel toplamı', 'Hücrenin kendi değerini', 'Her kategorinin tüm kanallardaki satışını'], a: 0, why: 'ALLEXCEPT, genişletilmiş Satislar tablosundaki (Urunler dahil) tüm filtreleri kaldırır, yalnızca Kanal’ı korur. Sonuç: aynı kanal sütununda her kategoride o kanalın toplamı.' },
+    { q: '`CALCULATE([Net Satış], ALLEXCEPT(Satislar, Satislar[Kanal]))` kategori × kanal matrisinde ne gösterir?', o: ['Her kanalın tüm kategorilerdeki satışını', 'Her kanalın o kategorideki satışını', 'Her kategorinin en büyük kanal satışını', 'Her kategorinin tüm kanallardaki satışını'], a: 0, why: 'ALLEXCEPT, genişletilmiş Satislar tablosundaki (Urunler dahil) tüm filtreleri kaldırır, yalnızca Kanal’ı korur. Sonuç: aynı kanal sütununda her kategoride o kanalın toplamı.' },
     { q: 'REMOVEFILTERS ile ALL arasındaki gerçek fark hangisi?', o: ['REMOVEFILTERS dilimleyiciyi korur', 'REMOVEFILTERS tablo döndürmez', 'ALL yalnızca sütun alabilir, tablo alamaz', 'REMOVEFILTERS satır bağlamını da kaldırır'], a: 1, why: 'CALCULATE filtre argümanı olarak ikisi aynı işi yapar. Fark: ALL bir tablo fonksiyonudur (FILTER(ALL(...)) içinde kullanılabilir), REMOVEFILTERS yalnızca filtre kaldırıcıdır.' }
   ]
 },
@@ -44,7 +44,7 @@ W.PBI_CONFUSED = [
   quiz: [
     { q: 'Liste fiyatıyla ciro (adet × birim fiyat) hesaplanacak. Hangisi doğru?', o: ['`SUM(Satislar[Adet]) * SUM(Satislar[BirimFiyat])`', '`SUMX(Satislar, Satislar[Adet] * Satislar[BirimFiyat])`', '`SUM(Satislar[Adet] * Satislar[BirimFiyat])`', '`AVERAGE(Satislar[BirimFiyat]) * COUNT(Satislar[Adet])`'], a: 1, why: 'Çarpım her satırda yapılmalı, sonra toplanmalı; bunu SUMX yapar. SUM tek sütun alır, içine ifade yazılamaz; toplamların çarpımı ise satır düzeyindeki ilişkiyi kaybeder.' },
     { q: '`SUM(Satislar[Tutar])` ile `SUMX(Satislar, Satislar[Tutar])` aynı bağlamda farklı sonuç verir mi?', o: ['Evet, SUMX bağlam geçişi yapar', 'Evet, SUMX boşları sıfır sayar', 'Hayır', 'Yalnızca toplam satırında farklıdır'], a: 2, why: 'SUM, tek sütunlu SUMX’in kısaltmasıdır. SUMX içinde ölçü çağırmadıkça bağlam geçişi olmaz; burada yalnızca bir sütun var.' },
-    { q: 'SUMX hangi durumda gereksiz yere yavaş olur?', o: ['Tablo yerine VALUES verildiğinde', 'Her satırda ölçü çağrılınca', 'İfade tek bir sütun olduğunda', 'Filtre bağlamı boş olduğunda'], a: 1, why: 'Her satırda bir ölçü çağırmak, her satırda bağlam geçişi demektir. Mümkünse daha az satırlı bir tabloda (ör. VALUES(Urunler[Urun])) dön.' }
+    { q: 'SUMX hangi durumda gereksiz yere yavaş olur?', o: ['Tabloya filtre verilince', 'Her satırda ölçü çağrılınca', 'Her satırda sütun okununca', 'Her satırda çarpma yapılınca'], a: 1, why: 'Her satırda bir ölçü çağırmak, her satırda bağlam geçişi demektir. Mümkünse daha az satırlı bir tabloda (ör. VALUES(Urunler[Urun])) dön.' }
   ]
 },
 {
@@ -85,7 +85,7 @@ W.PBI_CONFUSED = [
     ['COUNTROWS(ALL(Kategori))', 'COUNTROWS(ALL(Urunler[Kategori]))']
   ] },
   quiz: [
-    { q: 'Görselde kategori listesinde “(Boş)” satırı çıktı. En olası sebep?', o: ['Kategori sütununda yazım farkları var', 'Satışlar’da tarihi boş satırlar var', 'Kategori tablosunda yinelenen satırlar var', 'Satışta, kategori tablosunda bulunmayan anahtar var'], a: 3, why: 'Eşleşmeyen olgu satırları için motor boyut tarafına sanal bir boş satır ekler. Çözüm, eksik boyut kayıtlarını eklemek ya da anahtarı Power Query’de düzeltmektir.' },
+    { q: 'Görselde kategori listesinde “(Boş)” satırı çıktı. En olası sebep?', o: ['Kategori tablosunda, satışı olmayan kategori var', 'Satışta, tarih tablosunda bulunmayan gün var', 'Kategori tablosunda, aynı ad iki kez yazılmış', 'Satışta, kategori tablosunda bulunmayan anahtar var'], a: 3, why: 'Eşleşmeyen olgu satırları için motor boyut tarafına sanal bir boş satır ekler. Çözüm, eksik boyut kayıtlarını eklemek ya da anahtarı Power Query’de düzeltmektir.' },
     { q: 'Eşleşmeyen satırlar varken hangisi bu sanal boş satırı içermez?', o: ['`VALUES(Urunler[Kategori])`', '`DISTINCT(Urunler[Kategori])`', '`ALL(Urunler[Kategori])`', '`ALLSELECTED(Urunler[Kategori])`'], a: 1, why: 'DISTINCT yalnızca sütunda gerçekten bulunan değerleri döndürür; VALUES ve ALL ilişkiden gelen sanal boş satırı da ekler.' },
     { q: 'Kategori satırlarının olduğu bir matriste `COUNTROWS(VALUES(Urunler[Kategori]))` her satırda kaç verir?', o: ['1', 'Kategori sayısı', 'O kategorideki ürün sayısı', 'Boş'], a: 0, why: 'VALUES o anki filtre bağlamındaki farklı değerleri döndürür; her satırda yalnızca bir kategori görünür. ALL kullansaydın her satırda tüm kategorilerin sayısı çıkardı.' }
   ]
@@ -151,7 +151,7 @@ W.PBI_CONFUSED = [
   ] },
   quiz: [
     { q: 'Dilimleyicide tek kategori seçiliyken toplam satırında `ISINSCOPE(Urunler[Kategori])` ne döner?', o: ['TRUE', 'BLANK', 'FALSE', 'Seçili kategori adı'], a: 2, why: 'ISINSCOPE yalnızca görselin gruplama düzeyini sorar; toplam satırında kategori gruplaması yoktur. Dilimleyici seçimi ISFILTERED’ı TRUE yapar ama ISINSCOPE’u değiştirmez.' },
-    { q: 'Dinamik başlıkta seçili yılı göstermek istiyorsun; seçim yoksa “Tüm yıllar” yazsın. En kısa doğru yazım?', o: ['`SELECTEDVALUE(Tarih[Yil], "Tüm yıllar")`', '`IF(ISINSCOPE(Tarih[Yil]), Tarih[Yil], "Tüm yıllar")`', '`MAX(Tarih[Yil])`', '`IF(ISFILTERED(Tarih[Yil]), VALUES(Tarih[Yil]))`'], a: 0, why: 'SELECTEDVALUE tek değer varsa onu, yoksa alternatif sonucu döndürür. İki yıl seçilirse VALUES birden çok satır döndürüp hata verir; MAX ise yalnızca son yılı gösterir.' },
+    { q: 'Dinamik başlıkta seçili yılı göstermek istiyorsun; seçim yoksa “Tüm yıllar” yazsın. En kısa doğru yazım?', o: ['`SELECTEDVALUE(Tarih[Yil], "Tüm yıllar")`', '`SELECTEDVALUE("Tüm yıllar", Tarih[Yil])`', '`IF(HASONEVALUE(Tarih[Yil]), "Tüm yıllar")`', '`CONCATENATEX(VALUES(Tarih[Yil]), "Tüm yıllar")`'], a: 0, why: 'SELECTEDVALUE tek değer varsa onu, yoksa alternatif sonucu döndürür. İki yıl seçilirse VALUES birden çok satır döndürüp hata verir; MAX ise yalnızca son yılı gösterir.' },
     { q: 'Kategori → Ürün hiyerarşisinde ürün düzeyinde sıra, kategori düzeyinde boş göstermek için hangisi?', o: ['`ISCROSSFILTERED(Urunler)`', '`HASONEVALUE(Urunler[Kategori])`', '`ISFILTERED(Urunler[Kategori])`', '`ISINSCOPE(Urunler[Urun])`'], a: 3, why: 'ISINSCOPE(Urunler[Urun]) yalnızca ürün düzeyindeki hücrelerde TRUE’dur. HASONEVALUE(Urunler[Urun]), tek ürünlü bir kategoride kategori satırında da TRUE olabilir.' }
   ]
 },
@@ -192,7 +192,7 @@ W.PBI_CONFUSED = [
   quiz: [
     { q: 'Grafikte çizgi her Ocak ayında aşağı düşüyor. Ölçü hangisi olabilir?', o: ['TOTALYTD', 'Kümülatif toplam', '3 ay hareketli ortalama', 'SAMEPERIODLASTYEAR'], a: 0, why: 'TOTALYTD her yılın başında sıfırlanır; Ocak değeri yalnızca Ocak’ın satışıdır. Kümülatif toplam hiç sıfırlanmaz.' },
     { q: 'Kümülatif toplamda neden `ALL(Tarih[Tarih])` gerekir?', o: ['Toplam satırını gizlemek için', 'İlişkiyi etkinleştirmek için', 'Önceki ayları görebilmek için', 'Performansı artırmak için'], a: 2, why: 'Hücrede yalnızca o ayın tarihleri görünür; önceki ayları toplayabilmek için tarih filtresini kaldırıp “son tarihe kadar olanlar” koşulunu yeniden kurmak gerekir.' },
-    { q: 'Şirketin mali yılı Temmuz’da başlıyor. YTD için hangisi doğru yaklaşım?', o: ['DATEADD ile altı ay kaydır', '`TOTALYTD(…, "06-30")`', 'Kümülatif toplam kullan', 'Tarih tablosunu Temmuz’dan başlat'], a: 1, why: 'TOTALYTD ve DATESYTD isteğe bağlı yıl sonu tarihi alır; "06-30" ile yıl 1 Temmuz’da yeniden başlar. Tarih tablosunu kesmek zaman zekâsını bozar.' }
+    { q: 'Şirketin mali yılı Temmuz’da başlıyor. YTD için hangisi doğru yaklaşım?', o: ['`DATEADD(…, 6, MONTH)`', '`TOTALYTD(…, "06-30")`', '`TOTALYTD(…, "01-07")`', '`DATESYTD(…, 7)`'], a: 1, why: 'TOTALYTD ve DATESYTD isteğe bağlı yıl sonu tarihi alır; "06-30" ile yıl 1 Temmuz’da yeniden başlar. Tarih tablosunu kesmek zaman zekâsını bozar.' }
   ]
 },
 {
@@ -306,7 +306,7 @@ W.PBI_CONFUSED = [
   ],
   rule: 'İlişkileri tek yönlü bırak. İki yönlü filtre yalnızca belirli bir hesap için gerekiyorsa ölçü içinde CROSSFILTER(…, BOTH) kullan; modelde çift yönü yalnızca köprü tablolarında ve bilerek aç.',
   quiz: [
-    { q: 'İki boyut ve bir olgu tablosu arasında birden çok çift yönlü ilişki açınca Power BI bir ilişkiyi etkinleştirmeyi reddediyor. Sebep?', o: ['İlişki kardinalitesi yanlış', 'Belirsiz filtre yolu', 'Tarih tablosu işaretli değil', 'Veri türleri uyuşmuyor'], a: 1, why: 'Bir tablodan diğerine filtrenin birden çok yoldan ulaşabileceği durumda model belirsiz olur; Power BI bunu engeller. Çözüm, ilişkileri tek yönlü yapmaktır.' },
+    { q: 'İki boyut ve bir olgu tablosu arasında birden çok çift yönlü ilişki açınca Power BI bir ilişkiyi etkinleştirmeyi reddediyor. Sebep?', o: ['Yanlış kardinalite', 'Belirsiz filtre yolu', 'Eksik tarih tablosu', 'Uyuşmayan veri türü'], a: 1, why: 'Bir tablodan diğerine filtrenin birden çok yoldan ulaşabileceği durumda model belirsiz olur; Power BI bunu engeller. Çözüm, ilişkileri tek yönlü yapmaktır.' },
     { q: 'Ürün dilimleyicisinde yalnızca satışı olan ürünlerin listelenmesini istiyorsun. Çift yönlü ilişkiye alternatif?', o: ['Hesaplanmış tablo ile Urunler’i kopyalamak', 'İlişkiyi pasif yapmak', 'Dilimleyiciye görsel filtresi', 'Urunler’i DirectQuery yapmak'], a: 2, why: 'Dilimleyiciye ölçü tabanlı görsel filtresi eklemek, modeli değiştirmeden aynı sonucu verir. Çift yönlü ilişki tüm modeli etkiler.' },
     { q: 'CROSSFILTER’ın USERELATIONSHIP’ten farkı?', o: ['İkisi aynı işi yapar', 'CROSSFILTER ilişkinin yönünü değiştirir', 'CROSSFILTER pasif ilişkiyi etkinleştirir', 'USERELATIONSHIP yönü BOTH yapar'], a: 1, why: 'USERELATIONSHIP hangi ilişkinin kullanılacağını seçer (pasifi etkinleştirir); CROSSFILTER mevcut ilişkinin filtre yönünü değiştirir ya da ilişkiyi kapatır (NONE).' }
   ]
@@ -322,7 +322,7 @@ W.PBI_CONFUSED = [
   ],
   rule: 'Varsayılan Import; veri çok büyük ya da gerçek zamana yakın olmalıysa DirectQuery; Fabric lakehouse/warehouse üzerinde büyük veri için Direct Lake. Bileşik modelde DirectQuery olgusuna bağlanan boyutları Çift yap.',
   quiz: [
-    { q: 'Direct Lake yenilemesinde ne olur?', o: ['Tüm veri tekrar kopyalanır', 'Sorgular kaynağa SQL olarak gönderilir', 'Yalnızca meta veri yeniden okunur', 'Power Query adımları yeniden çalışır'], a: 2, why: 'Direct Lake yenilemesi “framing”dir: modeldeki tablolar en son Delta sürümünün dosyalarına yönlendirilir; veri kopyalanmaz.' },
+    { q: 'Direct Lake yenilemesinde ne olur?', o: ['Verinin tamamı yeniden kopyalanır', 'Yalnızca değişen satırlar kopyalanır', 'Yalnızca meta veri yeniden okunur', 'Verinin tamamı SQL ile yeniden sorgulanır'], a: 2, why: 'Direct Lake yenilemesi “framing”dir: modeldeki tablolar en son Delta sürümünün dosyalarına yönlendirilir; veri kopyalanmaz.' },
     { q: 'Bileşik modelde Satislar DirectQuery, Urunler Import. Ürün dilimleyicili sorgular yavaş. İlk öneri?', o: ['Satislar’ı Çift yap', 'İlişkiyi çift yönlü yap', 'Urunler’i Çift yap', 'Urunler’i DirectQuery yap'], a: 2, why: 'Boyutu Çift yapınca DirectQuery olguyla birlikte sorgulandığında kaynaktan, tek başına sorgulandığında önbellekten yanıt verebilir; DirectQuery ile Import arasındaki zayıf ilişki sorunu da kalkar.' },
     { q: 'Hangi tablo depolama modu değişikliği Desktop’ta tek yönlüdür?', o: ['Import → DirectQuery', 'DirectQuery → Import', 'Çift → DirectQuery', 'Import → Çift'], a: 1, why: 'Microsoft Learn’e göre depolama modu çoğu tabloda yalnızca DirectQuery (veya OneLake üzerinde Direct Lake) olarak oluşturulanlarda değiştirilebilir ve Import’a geçiş geri alınamaz. Import tablosu sonradan DirectQuery’ye çevrilemez.' }
   ]
@@ -354,7 +354,7 @@ W.PBI_CONFUSED = [
   rule: 'Ortak temizlik adımlarını tek yerde tutup ondan birden çok tablo türeteceksen Başvuru; aynı adımlarla başlayıp tamamen farklı bir yöne gidecek bağımsız bir sorgu istiyorsan Çoğalt.',
   body: 'Tipik kalıp: ham satış sorgusunu temizle, yüklemeyi kapat (Yüklemeyi etkinleştir işaretini kaldır), sonra ondan Başvuru ile olgu ve boyut sorguları türet.',
   quiz: [
-    { q: 'Temel sorguya yeni bir temizlik adımı ekledin; türetilen sorguların hepsinin bunu alması gerekiyor. Türetilenler nasıl oluşturulmalıydı?', o: ['Çoğalt ile', 'Kopyala/yapıştır ile', 'Birleştirme ile', 'Her türetilen sorgu için başvuru ile'], a: 3, why: 'Başvuru, orijinalin sonucuna bağlıdır; orijinaldeki her adım türetilen sorgulara da yansır. Çoğaltılan sorgular adımların o anki kopyasıdır.' },
+    { q: 'Temel sorguya yeni bir temizlik adımı ekledin; türetilen sorguların hepsinin bunu alması gerekiyor. Türetilenler nasıl oluşturulmalıydı?', o: ['Her türetilen sorgu için çoğaltma ile', 'Her türetilen sorgu için kopyalayıp yapıştırma ile', 'Her türetilen sorgu için birleştirme ile', 'Her türetilen sorgu için başvuru ile'], a: 3, why: 'Başvuru, orijinalin sonucuna bağlıdır; orijinaldeki her adım türetilen sorgulara da yansır. Çoğaltılan sorgular adımların o anki kopyasıdır.' },
     { q: 'Temel sorgunun yüklemesini kapattın (Yüklemeyi etkinleştir işareti kaldırıldı). Ondan Başvuru ile türetilen sorgu ne olur?', o: ['Boş tablo döndürür', 'Hata verir', 'Çalışır', 'Çoğaltılmış sorguya dönüşür'], a: 2, why: 'Yüklemeyi kapatmak yalnızca o sorgunun modele tablo olarak gelmesini engeller; sorgu yine çalışır ve başvuran sorgulara sonucunu verir. Ara sorguları modelden saklamanın standart yolu budur.' },
     { q: 'Çoğalt’ın Başvuru’ya göre avantajı?', o: ['Kaynağa yalnız bir kez gidilir', 'Temizlik adımları tek yerde kalır', 'Sorgular birbirinden bağımsızdır', 'İkinci sorgu modele yüklenmez'], a: 2, why: 'Çoğaltılan sorgu kendi adımlarına sahiptir; orijinali değiştirmek onu bozmaz. Bedeli, ortak adımların iki yerde bakım gerektirmesidir.' }
   ]
@@ -388,7 +388,7 @@ W.PBI_CONFUSED = [
   quiz: [
     { q: 'Müşteri adına sağ tıklayıp o müşterinin sipariş listesini gösteren ayrı sayfaya gitmek için ne kurulur?', o: ['Alt düzeye inme', 'Araç ipucu (tooltip) sayfası', 'Yer işareti', 'Detaylandırma sayfası'], a: 3, why: 'Detaylandırma, hedef sayfanın Detaylandırma alanına konan alanla çalışır; kaynak görselden gelen değer o sayfayı filtreler.' },
     { q: 'Alt düzeye inme hangi koşulda kullanılabilir?', o: ['Görselde hiyerarşi varsa', 'Rapor yayımlandıysa', 'Detaylandırma sayfası varsa', 'Ölçü kullanılıyorsa'], a: 0, why: 'Alt düzeye inme, görselin ekseninde (veya satırlarında) birden çok düzeyli alan olmasını gerektirir; tarih hiyerarşisi bunun tipik örneğidir.' },
-    { q: 'Detaylandırma sayfasında “Tüm filtreleri koru” (Keep all filters) açık olduğunda ne olur?', o: ['Diğer görsellerden gelen filtreler de korunur', 'Hedef sayfa filtrelenmez', 'Dilimleyiciler eşitlenir', 'Yer işaretleri sıfırlanır'], a: 0, why: 'Bu seçenek açıkken yalnızca tıklanan değer değil, kaynak görseldeki tüm filtre bağlamı da hedef sayfaya aktarılır.' }
+    { q: 'Detaylandırma sayfasında “Tüm filtreleri koru” (Keep all filters) açık olduğunda ne olur?', o: ['Diğer görsellerden gelen filtreler de korunur', 'Yalnız detaylandırma alanının filtresi korunur', 'Hedef sayfadaki dilimleyiciler sıfırlanır', 'Diğer görsellerden gelen filtreler silinir'], a: 0, why: 'Bu seçenek açıkken yalnızca tıklanan değer değil, kaynak görseldeki tüm filtre bağlamı da hedef sayfaya aktarılır.' }
   ]
 },
 {
@@ -402,7 +402,7 @@ W.PBI_CONFUSED = [
   ],
   rule: 'Görünüm değiştirme (grafik ↔ tablo) düğmelerinde Veri’yi kapat, Görüntü’yü açık bırak; böylece kullanıcının filtreleri sıfırlanmaz. Hikâye anlatımında belirli bir seçimi göstermek istiyorsan Veri açık kalsın.',
   quiz: [
-    { q: 'Grafik/tablo geçiş düğmesine basınca kullanıcının dilimleyici seçimleri sıfırlanıyor. Ne değiştirilmeli?', o: ['Görüntü seçeneğini kapat', 'Veri’yi kapat', 'Geçerli sayfa seçeneğini aç', 'Dilimleyicileri eşitle'], a: 1, why: 'Veri açıkken yer işareti, oluşturulduğu andaki filtreleri geri yükler. Kapatınca yalnızca görünürlük değişir, filtreler yerinde kalır.' },
+    { q: 'Grafik/tablo geçiş düğmesine basınca kullanıcının dilimleyici seçimleri sıfırlanıyor. Ne değiştirilmeli?', o: ['Görüntü’yü kapat', 'Veri’yi kapat', 'Geçerli sayfa’yı kapat', 'Seçili görseller’i kapat'], a: 1, why: 'Veri açıkken yer işareti, oluşturulduğu andaki filtreleri geri yükler. Kapatınca yalnızca görünürlük değişir, filtreler yerinde kalır.' },
     { q: 'Yer işaretinin yalnızca iki grafiği gizleyip göstermesi, diğerlerine dokunmaması için?', o: ['Tüm görseller seçeneği', 'Seçili görseller', 'Veri seçeneği', 'Geçerli sayfa'], a: 1, why: 'Seçili görseller seçeneği, yer işaretini oluşturmadan önce seçtiğin görsellerle sınırlar; böylece farklı yer işaretleri sayfanın farklı bölümlerini yönetebilir.' },
     { q: 'Görsellerin gizli/görünür durumunu hangi seçenek yakalar?', o: ['Veri', 'Görüntü', 'Geçerli sayfa', 'Seçim bölmesi'], a: 1, why: 'Görüntü seçeneği görünürlük ve spot ışığı durumunu yakalar. Seçim bölmesi görünürlüğü ayarladığın yerdir, yer işareti seçeneği değildir.' }
   ]

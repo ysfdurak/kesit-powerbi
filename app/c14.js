@@ -145,7 +145,7 @@ COUNTROWS(
       o: ['Satislar’a eşik için hesaplanmış bir sütun eklemek', 'Her eşik için ayrı bir ölçü yazıp yedi kart koymak', 'Eşikleri Satislar[KargoGun] sütunundan seçtirmek', 'GENERATESERIES tablosu + SELECTEDVALUE ölçüsü'], a: 3,
       why: 'İlişkisiz bir GENERATESERIES tablosu seçimi taşır, ölçü SELECTEDVALUE ile okur. KargoGun’dan seçim yapmak satırları süzer; eşik mantığı kurmaz.' },
     { t: 'mc', q: 'İş biriminin her ay kendisinin güncelleyeceği 6 satırlık bir “bölge sorumlusu” listesi gerekiyor. En uygun yer neresi?',
-      o: ['Power Query’de Veri gir', 'DATATABLE hesaplanmış tablosu', 'Bir ölçünün içinde sanal tablo', 'Tablo oluşturucu { } içeren sütun'], a: 0,
+      o: ['Power Query’de Veri gir', 'DAX’ta DATATABLE', 'DAX’ta tablo oluşturucu', 'Power Query’de Örneklerden sütun'], a: 0,
       why: 'Veri gir tablosu Power Query arayüzünden formül bilmeden düzenlenir. DATATABLE da çalışır ama her değişiklik DAX düzenlemesi ister; ölçü içindeki sanal tablo ise modelde görünmez.' }
   ]
 });
@@ -348,16 +348,16 @@ CALCULATE([Net Satış], Musteriler[Cinsiyet] = "Erkek")</pre>
       sol: 'CEILING(MAX([Net Satış], [Hedef]) * 1.1, 1000)',
       hint: 'MAX iki değerle çalışır: MAX([Net Satış], [Hedef]). Sonucu 1.1 ile çarp ve CEILING(..., 1000) ile yukarı yuvarla.' },
     { t: 'mc', q: 'Yöneticin 2023 ile 2024 net satışı arasındaki farkın hangi kategorilerden geldiğini tek grafikte görmek istiyor. Hangi kurulum?',
-      o: ['Kategori ve yıla göre iç içe ağaç haritası', 'Şelale: Kategori = Yıl, Ayrıntı = Kategori', 'Yıl ve kategoriye göre huni grafiği', 'Yıla göre %100 yığılmış sütun grafik'], a: 1,
+      o: ['Şelale: Kategori = Kategori, Ayrıntı = Ay', 'Şelale: Kategori = Yıl, Ayrıntı = Kategori', 'Huni: Kategori = Yıl, Değer = Net Satış', 'Yığılmış sütun: Eksen = Yıl, Gösterge = Kategori (%100)'], a: 1,
       why: 'Şelale, başlangıç değerinden bitiş değerine giden köprüyü katkılara böler. Ayrıntı kutusundaki kategori, iki yıl arasındaki farkı parçalara ayırır.' },
     { t: 'mc', q: 'Tornado grafiğinde sol kanat negatif ölçüyle çiziliyor ve etiketlerde “-229.892” görünüyor. Eksi işaretini nasıl kaldırırsın?',
       o: ['Biçim dizesini #,0;-#,0 yaparsın', 'Ölçüyü ABS ile yeniden yazarsın', 'Negatif için de aynı biçimi yaz: #,0;#,0', 'Veri etiketinin görüntü birimini değiştirirsin'], a: 2,
       why: 'Biçim dizesinin noktalı virgülden sonraki kısmı negatif sayıların yazımını belirler. Değer negatif kalır, çubuk sola uzar ama etiket eksisiz görünür. ABS çubuğu sağa geri taşır.' },
     { t: 'mc', q: 'Power BI’da yerleşik bir bullet grafik yok. Kümelenmiş çubuk grafikte her çubuğa kendi hedefini küçük bir işaretle eklemenin yerleşik yolu hangisi?',
-      o: ['Analiz bölmesinde tek bir sabit çizgi eklemek', 'Hata çubuklarını [Hedef] ölçüsüne bağlamak', 'Çubukları %100 yığılmış hâle getirmek', 'Ağaç haritasına hedef alanını eklemek'], a: 1,
+      o: ['Sabit çizgiyi [Hedef] ölçüsüne bağlamak', 'Hata çubuklarını [Hedef] ölçüsüne bağlamak', 'Veri etiketlerini [Hedef] ölçüsüne bağlamak', 'Küçük katları [Hedef] ölçüsüne bağlamak'], a: 1,
       why: 'Hata çubuklarının üst ve alt sınırı [Hedef] ölçüsüne bağlanınca her çubukta kendi hedefinde bir işaret çıkar. Sabit çizgi tüm çubuklar için tek bir değerdir.' },
     { t: 'mc', q: 'Kuruluşunun kiracı ayarlarında “Yalnızca sertifikalı görselleri ekle ve kullan” açık. Raporuna AppSource’tan sertifikasız bir görsel ekledin. Service’te ne olur?',
-      o: ['Görsel çalışır ama bir uyarı simgesi gösterir', 'Görsel sertifikalanır, rapor açılır', 'Görsel tablo görseline dönüştürülür', 'Görselin yeri boş kalır, hata iletisi çıkar'], a: 3,
+      o: ['Görselin yeri dolu gelir, uyarı simgesi çıkar', 'Görselin yeri dolu gelir, yöneticiye onay isteği gider', 'Görselin yeri boş kalır, rapor yayımdan kalkar', 'Görselin yeri boş kalır, hata iletisi çıkar'], a: 3,
       why: 'Bu ayar açıkken yalnızca sertifikalı görseller çizilir; sertifikasız olanlar hata gösterir. Yönetici bir görseli kuruluş görseli olarak eklerse bu kısıttan etkilenmez.' }
   ]
 });
@@ -471,13 +471,13 @@ CALCULATE([İade Oranı %], EXCEPT(ALL(Musteriler[Segment]), Secili))</pre>
       hint: 'MAXX(VALUES(Kategoriler[Kategori]), [Net Satış]) en büyük kategorinin satışını verir. DIVIDE ile [Net Satış]’a böl.',
       grid: [{ t: 'Satislar', c: 'Kanal' }, { t: 'Musteriler', c: 'Segment' }] },
     { t: 'mc', q: 'Ayrıştırma ağacında “Yüksek değer” bölmesi mutlak modda ilk düzey için Cinsiyet = Kadın’ı seçti. Göreli moda geçince Bölge = İç Anadolu seçildi. Bunun sebebi nedir?',
-      o: ['Göreli mod yalnızca coğrafi alanlara bakar', 'Mutlak mod alanları alfabetik sırayla dener', 'Göreli mod, ortalamasına göre daha çok öne çıkanı arar', 'Cinsiyet alanında boş değerler bulunuyor'], a: 2,
+      o: ['Göreli mod, toplamda en büyük olanı arar', 'Göreli mod, en az satırı olanı arar', 'Göreli mod, ortalamasına göre daha çok öne çıkanı arar', 'Mutlak mod, ortalamasına göre en çok sapanı arar'], a: 2,
       why: 'Mutlak mod en büyük düğümü seçer; iki değerli Cinsiyet doğal olarak büyük parçalar verir. Göreli mod düğümü o boyuttaki düğümlerin ortalamasına böler: İç Anadolu 2,39 katla öne çıkar.' },
     { t: 'mc', q: 'Anahtar etkileyiciler görselinde Durum = İade’yi çözümlüyorsun ve yalnızca 2023’ü süzünce “yeterli veri yok” uyarısı geliyor. En olası neden?',
-      o: ['Seçili durumda 100 gözlem eşiği aşılmıyor', 'Görsel tek yıllık veriyle çalışır', 'Durum sütunu metin türünde tanımlanmış', 'Tarih tablosu tarih tablosu işaretli değil'], a: 0,
+      o: ['Seçili durumda 100 gözlem eşiği aşılmıyor', 'Seçili durumda iki yıllık veri yok', 'Seçili durumda sayısal alan yok', 'Seçili durumda 100 farklı ürün yok'], a: 0,
       why: 'Görsel seçilen durum için en az 100, karşılaştırılan durumlar için en az 10 gözlem ister. Tüm yıllarda 110 iade satırı var; tek yıla süzünce eşiğin altına düşülür.' },
     { t: 'mc', q: 'Görsel “Segment Kurumsal olduğunda İade olasılığı 1,74 kat artar” diyor. Rapora yazılacak en doğru cümle hangisi?',
-      o: ['Kurumsal müşteriler iadeye neden oluyor', 'Kurumsal müşteriyi azaltmak iadeyi düşürür', 'Kurumsal segment 1,74 kat daha çok iade eder', 'Kurumsalda iade %9,8, diğerlerinde %5,6'], a: 3,
+      o: ['Kurumsal olmak iade olasılığını 1,74 kat artırıyor', 'Kurumsal müşteri azalırsa iade %5,6’ya iner', 'Kurumsalda iade diğerlerinden 1,74 puan fazla', 'Kurumsalda iade %9,8, diğerlerinde %5,6'], a: 3,
       why: 'Görsel bir ilişki bildirir, neden bildirmez. Sayıyı ve karşılaştırma tabanını açıkça yazmak doğru; “neden olur” ya da “azaltırsak düşer” gibi cümleler nedensellik iddiasıdır.' },
     { t: 'mc', q: 'Anlatı görselini Copilot modunda kullanıyorsun. Okuyucu dilimleyicide başka bir kanal seçiyor. Özet metni ne olur?',
       o: ['Yeni seçime göre anında yazılır', 'Yenile düğmesine basılana dek eski seçim için kalır', 'Boşalır ve görsel hata simgesi gösterir', 'Yalnızca rapor yazarı için güncellenir'], a: 1,

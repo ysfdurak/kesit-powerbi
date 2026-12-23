@@ -136,10 +136,10 @@ RETURN
       o: ['İade oranı %1,37 azaldı', 'İade oranı 1,37 puan azaldı', 'İade oranı %81,3 seviyesine indi', 'İade sayısı %18,8 azaldı'], a: 1,
       why: 'Fark 1,37 yüzde puandır; göreli değişim −%18,8’dir. “%1,37 azaldı” göreli değişim gibi okunur ve yanlıştır. Oran düştü diye iade sayısının aynı oranda düştüğü de söylenemez, çünkü satır sayısı da değişti.' },
     { t: 'mc', q: 'Bir yönetici “Hediye kategorisi %183 büyüdü, bütçeyi oraya kaydıralım” diyor. Analist olarak ilk ne söylersin?',
-      o: ['Hediye’nin büyümesi hedefin üstünde kaldığı için öneri yerinde', 'Taban küçük: ek satış yalnızca 3.670 ₺', 'Yüzdeler doğru değil, çünkü DIVIDE kullanılmamış', 'Büyüme oranları medyanla hesaplanmalıdır'], a: 1,
+      o: ['Taban büyük: ek satış hedefin üstünde', 'Taban küçük: ek satış yalnızca 3.670 ₺', 'Taban yanlış: geçen yıl iptaller sayılmış', 'Taban eksik: oran medyanla alınmalı'], a: 1,
       why: 'Küçük taban etkisi: Hediye’nin yüzdesi büyük ama ek satışı yalnızca 3.670 ₺; Elektronik’in 2024’teki eki 100.285 ₺. Kararı yüzdeye değil, mutlak katkıya ve potansiyele bakarak ver.' },
     { t: 'mc', q: 'A ekibi her iki müşteri grubunda B’den daha yüksek dönüşüm oranına sahip, ama toplam oranda B önde. En olası açıklama?',
-      o: ['Hesapta bir hata var, böyle bir sonuç matematiksel olarak imkânsız', 'İki ekip farklı tarih tablosu kullanıyor', 'Ekiplerin müşteri karışımı farklı (Simpson paradoksu)', 'Toplam satırında DIVIDE yerine / kullanılmış'], a: 2,
+      o: ['Ekiplerin toplam oranı yanlış hesaplanmış (yuvarlama)', 'Ekiplerin dönemi farklı (mevsim etkisi)', 'Ekiplerin müşteri karışımı farklı (Simpson paradoksu)', 'Ekiplerin müşteri sayısı eşit (örneklem küçük)'], a: 2,
       why: 'Toplam oran, grupların ağırlığına bağlıdır. A zor gruba daha çok müşteri almışsa her grupta önde olup toplamda geride kalabilir. Bu bir hesap hatası değil, karışım etkisidir.' }
   ]
 });
@@ -255,10 +255,10 @@ RETURN
       sol: 'CALCULATE([İptal Oranı %], Satislar[Kanal] = "Web")',
       hint: 'Hazır [İptal Oranı %] ölçüsünü CALCULATE içinde Satislar[Kanal] = "Web" filtresiyle kullan.' },
     { t: 'mc', q: 'Bir KPI kartı “Net satış: 145.102 ₺” gösteriyor, başka bilgi yok. Toplantıda ilk sorulacak soru hangisi?',
-      o: ['Bu sayı neye göre iyi?', 'Bu sayı hangi tablodan geliyor?', 'Kuruşu neden göstermiyoruz?', 'Bunu grafik olarak görebilir miyiz?'], a: 0,
+      o: ['Bu sayı neye göre iyi?', 'Bu sayı hangi tablodan geliyor?', 'Bu sayı neden kuruşsuz?', 'Bu sayı grafik olabilir mi?'], a: 0,
       why: 'Karşılaştırması olmayan bir sayı yorumlanamaz. Aynı 145.102 ₺ hedefe göre kırmızı, geçen yıla göre yeşil, önceki çeyreğe göre sarıdır.' },
     { t: 'mc', q: 'Mağaza satışı önceki çeyreğe göre 11.137 ₺ düştü. Ama önceki çeyrekte verinin en büyük siparişi (12.335 ₺) vardı; sipariş sayısı ve medyan sipariş tutarı arttı. Ne önerirsin?',
-      o: ['Mağazada büyük sepete indirim denemek', 'Büyük siparişi veriden çıkarıp yeniden hesaplamak', 'Şimdilik eylem yok, karta medyan sipariş eklemek', 'Mağaza hedefini 11.137 ₺ düşürmek'], a: 2,
+      o: ['Hemen eylem: mağazada büyük sepete indirim denemek', 'Şimdilik eylem yok, büyük siparişi veriden çıkarmak', 'Şimdilik eylem yok, karta medyan sipariş eklemek', 'Hemen eylem: mağaza hedefini 11.137 ₺ düşürmek'], a: 2,
       why: 'Düşüş tek bir aykırı değerden geliyor; talepte sorun yok. Eylem gerekmediğini kaydet ve bir sonraki sefer aynı yanılgıyı önlemek için medyanı göster. Gerçek bir siparişi veriden silmek ise veriyi bozmak olur.' },
     { t: 'mc', q: 'Hangisi bir <b>takip ölçüsü</b> olarak en zayıftır?',
       o: ['Haftalık Web iptal oranı', 'Kümülatif toplam kayıtlı müşteri', 'İptal nedeni boş olan satırların payı', 'Web siparişlerinde medyan kargo günü'], a: 1,
@@ -376,7 +376,7 @@ RETURN
 `,
   ex: [
     { t: 'mc', q: 'Anadolu Market F32 Fabric kapasitesi aldı. Raporları yalnızca okuyacak, ücretsiz lisanslı mağaza müdürleri Görüntüleyici rolüyle eklendi ama içeriği göremiyorlar. Neden?',
-      o: ['Görüntüleyici rolü yerine Katkıda bulunan rolü gerekiyor', 'F64 altında her okuyucuya Pro/PPU gerekir', 'Raporlar sertifikalanmadan paylaşılamaz', 'Kapasite yalnızca not defterleri içindir'], a: 1,
+      o: ['F64 altında her okuyucuya Katkıda bulunan rolü gerekir', 'F64 altında her okuyucuya Pro/PPU gerekir', 'F32’de yalnız sertifikalı rapor paylaşılır', 'F32’de yalnız yöneticiler rapor okur'], a: 1,
       why: 'Learn’e göre F64’ten küçük kapasitelerde Power BI içeriğini gören her kullanıcının Pro, PPU ya da bireysel deneme lisansı olmalı. Ücretsiz kullanıcı ancak F64 ve üstünde, Görüntüleyici rolüyle görebilir.' },
     { t: 'mc', q: 'BI ekibi tek bir Satış anlam modelini yönetiyor; bölge analistleri bu modele canlı bağlanıp kendi raporlarını yazıyor. Bu hangi içerik sahipliği stratejisidir?',
       o: ['Kurumsal BI', 'Gölge BI', 'Yönetilen self-servis', 'İş birimi liderliğinde self-servis'], a: 2,
@@ -524,7 +524,7 @@ CALCULATE(COUNTROWS(Satislar), ISBLANK(Satislar[KargoGun]), Satislar[Durum] = "T
       o: ['131 satır hatalı, kaynağa düzeltme talebi açılmalı', 'Boşlar yalnızca iptal ve yoldaki siparişlerde', 'Boş satırlar silinmeli, yoksa ortalama bozulur', 'KargoGun sütunu güvenilmez, modelden çıkarılmalı'], a: 1,
       why: 'İptal edilen sipariş kargoya çıkmaz, kargodaki siparişin teslim süresi henüz bilinmez. Tamlık ölçüsünü iş kuralına göre tanımla: teslim edilmiş satırlarda boş olmamalı.' },
     { t: 'mc', q: 'Yeni pano canlıda. Eski “Bölge Satış v3” raporu 30 gündür açılmadı. İlk adım ne olmalı?',
-      o: ['Raporu ve anlam modelini silmek', 'Raporu arşiv çalışma alanına taşımak', 'Sahibine ve kullanıcılara haber vermek', 'Raporu yeni panoyla birleştirmek'], a: 2,
+      o: ['Sahibini listeden çıkarıp raporu silmek', 'Kullanıcıların erişimini kapatıp beklemek', 'Sahibine ve kullanıcılara haber vermek', 'Raporun kopyasını alıp aslını silmek'], a: 2,
       why: 'Önce haber ver, sonra erişimi kaldır, sonra arşivle. Hemen silmek, modeli besleyen başka içerik varsa onları da bozabilir; önce etki analizine bakılır.' }
   ]
 });

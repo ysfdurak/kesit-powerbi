@@ -145,10 +145,10 @@ ADDCOLUMNS(
   { t: 'mc',
     q: `Kanal satırlı bir matriste <code>AVERAGEX(VALUES(Kategoriler[Kategori]), [Seçime Göre Pay %])</code> her satırda %14,29 yerine çok daha küçük değerler veriyor. Ne yaparsın?`,
     o: [
-      `Ölçüyü SUMX ile yazıp sonucu kategori sayısına bölerim`,
+      `Kategorinin satışını VAR'a alıp her kanalı ona bölerim`,
       `Kanalın satışını VAR'a alıp her kategoriyi ona bölerim`,
-      `ALLSELECTED() yerine ALL(Kategoriler) yazarım`,
-      `Matristeki Kanal alanını dilimleyiciye taşırım`
+      `Kanalın payını SUMX'e alıp kategori sayısına bölerim`,
+      `Payı ALL(Kategoriler) ile genel toplama bölerim`
     ], a: 1,
     why: `İçerideki ALLSELECTED() görselin Kanal satırını da kaldırır; payda kanalın değil genel toplamın satışıdır. Paydayı iteratörden önce değişkene almak her kanalın kendi toplamını kullandırır. SUMX/sayı aynı yanlış paydayı kullanır. ALL(Kategoriler) Kanal filtresini korur ama dilimleyicileri de yok sayar; Kanal'ı dilimleyiciye taşımak ise kanal kırılımını yok eder.` }
 ] });
@@ -309,10 +309,10 @@ FILTER(CROSSJOIN(VALUES(Urunler[Urun]), VALUES(Satislar[Kanal])), ISBLANK([Net S
   { t: 'mc',
     q: `"Önceki yıllar" listesini <code>SELECTCOLUMNS(VALUES(Tarih[Yil]), "Y", Tarih[Yil] - 1)</code> ile kurup CALCULATE'e filtre olarak verdin, ama sonuç değişmiyor. Ne yaparsın?`,
     o: [
-      `Listeyi ADDCOLUMNS ile yeniden kurarım`,
+      `Listeyi ad için SELECTCOLUMNS(..., "Yil") ile sararım`,
       `Listeyi soy için TREATAS(..., Tarih[Yil]) ile sararım`,
-      `Listeyi bir VAR'a alıp sonra filtrede kullanırım`,
-      `Listedeki değerleri VALUE ile sayıya çeviririm`
+      `Listeyi tür için VALUE(...) ile sararım`,
+      `Listeyi bir VAR'a alıp CALCULATE'e veririm`
     ], a: 1,
     why: `İfadeyle üretilen sütunun soyu yoktur; motor bu değerlerin hangi model sütununu süzeceğini bilemez. TREATAS soyu Tarih[Yil] olarak verir. ADDCOLUMNS'un yeni sütununun da soyu olmaz. VAR'a almak soyu geri getirmez. Değerler zaten sayıdır; sorun türde değil soyda.` }
 ] });
@@ -440,10 +440,10 @@ ADDCOLUMNS(
   { t: 'mc',
     q: `Dilimleyicide 2024 seçili. "Önceki ay" ölçüsünü <code>OFFSET(-1, ALL(Tarih[YilAy]), ...)</code> ile yazdın ama Ocak 2024 hâlâ boş. Neden?`,
     o: [
-      `ALL, ORDERBY ile birlikte kullanılınca sıralamayı bozar`,
-      `OFFSET'in ilişkisi ALLSELECTED olmadan dilimleyiciyi görmez`,
+      `Yil = 2024 filtresi CALCULATE'te kalktığı için tüm yıllar gelir`,
+      `YilAy sıralaması CALCULATE'te bozulduğu için kesişim yanlış`,
       `Yil = 2024 filtresi CALCULATE'te kaldığı için kesişim boş`,
-      `YilAy metin olduğu için 2023-12 ile 2024-01 komşu sayılmaz`
+      `YilAy metin olduğu için 2023-12’nin komşusu yok`
     ], a: 2,
     why: `OFFSET doğru satırı (2023-12) bulur ve CALCULATE onu YilAy'a filtre olarak koyar. Ama aynı tablodaki Yil sütununda dilimleyicinin 2024 filtresi durur; 2023-12 ile 2024 kesişimi boştur. REMOVEFILTERS(Tarih[Yil]) eklemek çözer. ALL sıralamayı bozmaz; YYYY-AA metni doğru sıralanır.` },
   { t: 'mc',
@@ -458,10 +458,10 @@ ADDCOLUMNS(
   { t: 'mc',
     q: `Analist tek bir matriste "önceki aya göre değişim" için görsel hesaplama yazdı. Finans aynı rakamı aylık Excel dışa aktarımında ve üç ayrı raporda kullanmak istiyor. Ne önerirsin?`,
     o: [
-      `Görsel hesaplamayı raporlara kopyalayıp yapıştırmayı`,
+      `Hesabı görsel hesaplama olarak üç rapora da kopyalamayı`,
       `Hesabı model ölçüsü olarak yazıp tüm raporlarda kullanmayı`,
-      `Görsel hesaplamayı gizleyip yalnızca dışa aktarmada açmayı`,
-      `Matrisi panoya sabitleyip finansa panoyu paylaşmayı`
+      `Hesabı matriste bırakıp dışa aktarmayı finansa vermeyi`,
+      `Hesabı hesaplanmış sütun yazıp tüm raporlarda toplamayı`
     ], a: 1,
     why: `Görsel hesaplamalar modelde değil görselde yaşar; görseller arasında kopyalanamaz, veri dışa aktarmalarında sonuçları yer almaz ve panoya sabitlenemez. Birden çok raporda ve dışa aktarmada kullanılacak bir iş tanımı model ölçüsü olmalıdır.` }
 ] });
@@ -617,9 +617,9 @@ ADDCOLUMNS(
     q: `Satış müdürü, ölçü testinde "Durum: KALDI" görüyor. Sorgu <code>IF([Net Satış] = SUMX(VALUES(Kategoriler[Kategori]), [Net Satış]), "GEÇTİ", "KALDI")</code>. İki sayı ekranda aynı görünüyor. En olası neden hangisi?`,
     o: [
       `Kayan nokta farkı, tolerans gerekir`,
-      `SUMX kategorilerde bağlam geçişi yapmıyor`,
-      `IF içinde ölçüler yalnızca bir kez hesaplanır`,
-      `Kategoriler tablosunda boş satır olduğu için`
+      `Bağlam geçişi farkı, CALCULATE gerekir`,
+      `Boş satır farkı, ALLNOBLANKROW gerekir`,
+      `Biçim farkı, FORMAT gerekir`
     ], a: 0,
     why: `Ondalıklı toplamalar farklı sırayla yapılınca çok küçük farklar oluşur (bu modelde yaklaşık 0,0000000005). Eşitlik testi bu yüzden başarısız olur; ABS(fark) &lt; 0.01 ya da ROUND kullanılmalı. SUMX ölçü çağırdığı için bağlam geçişi yapar. IF'in değerlendirme sırası eşitliği etkilemez. Boş kategori satırı olsaydı fark gözle görülürdü.` },
   { t: 'mc',
@@ -797,10 +797,10 @@ RETURN COUNTROWS(INTERSECT(EXCEPT(Simdi, Onceki), Eski))`,
   { t: 'mc',
     q: `Tedarik ekibi, ABC raporunda kümülatif payı %70,4 olan ürünün B çıkmasına itiraz ediyor; ürünün önceki ürünlerle toplam payı %68,1. Ne yaparsın?`,
     o: [
-      `Eşiği %71’e çıkarıp ürünü A sınıfına alırım`,
+      `Eşiği ekiple %71’e çıkarır, ürünü A yaparım`,
       `Kuralı ekiple seçer, ölçünün açıklamasına yazarım`,
-      `Ürünü elle A yapan bir istisna eklerim`,
-      `Sınıfı kümülatif yerine kendi payına göre veririm`
+      `Ürünü listeye istisna olarak yazar, ölçüyü bırakırım`,
+      `Kuralı kendi payına göre kurar, sırayı kaldırırım`
     ], a: 1,
     why: `"Ürün dahil ≤ %70" ve "önceki ürünler &lt; %70" iki geçerli kuraldır; bu ürün birinde B, diğerinde A olur. Doğru iş, bir kuralı ekiple seçmek ve belgelemektir. Eşiği ürün için kaydırmak ya da elle istisna eklemek her ay yeni itirazlar doğurur. Sınıfı kaldırmak, stok kararlarını tetikleyen bilgiyi yok eder.` },
   { t: 'mc',
@@ -816,9 +816,9 @@ RETURN COUNTROWS(INTERSECT(EXCEPT(Simdi, Onceki), Eski))`,
     q: `Yıllık müşteri köprüsünde 2022 için "32 yeni müşteri, 0 kayıp" görünüyor; yönetim "2022 harika bir kazanım yılı" diyor. Doğru yorum hangisi?`,
     o: [
       `Veri Haziran 2022'de başladığı için herkes yeni görünüyor`,
-      `2022'de müşteri kaybı gerçekten yaşanmamış`,
-      `Kayıp ölçüsü toplam satırında hesaplanmadığı için 0`,
-      `İptal edilen siparişler kayıpları gizliyor`
+      `Veri Haziran 2022'de bittiği için kimse kayıp görünmüyor`,
+      `Veri 2021'i de içerdiği için 32 müşteri gerçekten yeni`,
+      `Veri iptalleri içermediği için kayıplar 0 görünüyor`
     ], a: 0,
     why: `İlk veri döneminde "daha önce alışveriş yapmış" müşteri olamaz; herkes yeni sayılır ve kayıp hesaplanamaz. Bu bir veri başlangıcı etkisidir, gerçek kazanım değildir. Köprüyü 2023'ten başlatmak ya da ilk dönemi işaretlemek gerekir. Toplam satırı ve iptaller bu satırı açıklamaz.` }
 ] });
@@ -942,10 +942,10 @@ ADDCOLUMNS(
   { t: 'mc',
     q: `Organizasyon matrisinde Satış Müdürü'nün altında "(Boş)" adlı bir satır ve 183 bin ₺ görünüyor; kullanıcılar bunun kim olduğunu soruyor. En uygun çözüm hangisi?`,
     o: [
-      `Matristeki boş değerleri filtre bölmesinden gizlemek`,
+      `Boş düzeyi görsel filtresiyle gizlemek`,
       `Boş düzeyi "Ad (kendi satışı)" etiketiyle doldurmak`,
-      `Müdürün satışlarını bir temsilciye aktarmak`,
-      `PATHITEM'in dönüş türünü metne çevirmek`
+      `Boş düzeyin satışını temsilcilere bölmek`,
+      `Boş düzeyi "Diğer" satırında toplamak`
     ], a: 1,
     why: `Boş satır, müdürün kendi satışıdır; hiyerarşi onun için bir düzey erken biter. Etiketle doldurmak tutarı adı olan bir satıra koyar. Filtreyle gizlemek tutarı alt satırlardan siler ve alt toplamlar tutmaz görünür. Satışı başkasına aktarmak veriyi bozar. Dönüş türü bu boşluğu açıklamaz.` },
   { t: 'mc',
@@ -960,9 +960,9 @@ ADDCOLUMNS(
   { t: 'mc',
     q: `Departman → Çalışan matrisinde çalışan satırları alt ağaç satışını gösteriyor. Finans, Satış departmanı satırının (1,25 milyon ₺) çalışan satırlarının toplamından (2,32 milyon ₺) neden küçük olduğunu soruyor. Ne yaparsın?`,
     o: [
-      `Alt ağaç ölçüsünü HASONEVALUE ile yeniden yazarım`,
-      `Departman satırını da alt ağaç toplamına çeviririm`,
-      `Matrisi düzleştirip alt toplamları kapatırım`,
+      `Ölçüyü "departman" diye adlandırıp satırları HASONEVALUE ile toplarım`,
+      `Departman satırına alt ağaç toplamını yazıp farkı kapatırım`,
+      `Ölçüyü olduğu gibi bırakıp alt toplamları gizlerim`,
       `Ölçüyü "alt ağaç" diye adlandırıp satırların toplanmadığını not ederim`
     ], a: 3,
     why: `Departman toplamı doğrudur; çalışan satırları örtüşür (müdürün satırı ekibini de içerir), bu yüzden toplanmaz. Doğru iş, ölçünün anlamını adında ve notta açıkça söylemektir. HASONEVALUE durumu değiştirmez. Departmanı da alt ağaç yapmak satışları çift sayar. Alt toplamları kapatmak soruyu ortadan kaldırmaz, bilgiyi saklar.` }
@@ -1104,9 +1104,9 @@ RETURN ROW("Bahar 2024", B24, "Bahar 2023", B23, "Değişim %", DIVIDE(B24 - B23
   { t: 'mc',
     q: `Pazarlama sayfada iki bağımsız tarih dilimleyicisi istiyor: biri kampanya dönemi, biri karşılaştırma dönemi. Hangi model tasarımı doğru?`,
     o: [
-      `Tarih tablosuna ikinci bir pasif ilişki eklemek`,
-      `Aynı Tarih sütunuyla iki dilimleyici koyup birini düzenlemek`,
-      `Satislar'da ikinci bir tarih sütunu oluşturmak`,
+      `İlişkili ikinci bir tarih sütunu ve onu okuyan bir dilimleyici`,
+      `Aynı tarih tablosu ve etkileşimi kapatılmış iki dilimleyici`,
+      `İlişkili ikinci bir tarih tablosu ve USERELATIONSHIP’siz bir ölçü`,
       `İlişkisiz ikinci bir tarih tablosu ve onu okuyan bir ölçü`
     ], a: 3,
     why: `Aynı tablodaki iki dilimleyici birbirini süzer; bağımsız seçim için ilişkisiz ikinci bir tarih tablosu gerekir. Ölçü bu tablonun MIN/MAX değerini okur ve DATESBETWEEN ile Tarih'e uygular. Pasif ilişki ve ikinci tarih sütunu farklı bir olayın (ör. teslim) tarihi içindir, ikinci bir seçim için değil.` },
@@ -1261,9 +1261,9 @@ ADDCOLUMNS(
     q: `İK, altı temsilcinin verisiyle "kıdem ile satış arasında r = −0,24; kıdemli temsilciler daha az satıyor" sonucunu sunmak istiyor. Ne dersin?`,
     o: [
       `n = 6 ile bu r anlamlı değil; sonuç çıkarılamaz`,
-      `Negatif r, kıdemlinin daha az sattığını gösterir`,
-      `r'nin karesini alıp %6 etki olarak sunmak gerekir`,
-      `Korelasyonu STDEV.P yerine STDEV.S ile hesaplamak gerekir`
+      `n = 6 ile bu r anlamlı; kıdemli daha az satıyor`,
+      `r² = 0,06 olduğu için kıdem satışın %6’sını düşürüyor`,
+      `r negatif çıktığı için hesap yanlış; işaret çevrilmeli`
     ], a: 0,
     why: `Altı gözlemle %5 düzeyinde anlamlı olmak için |r| yaklaşık 0,81'i geçmelidir; −0,24 rastgele dalgalanmayla rahatça açıklanır. Negatif işaret tek başına bir şey kanıtlamaz. r² yine aynı belirsiz sayıdan türetilir. Standart sapma türü korelasyonda payda ve paydada sadeleşir, sonucu değiştirmez.` },
   { t: 'mc',
