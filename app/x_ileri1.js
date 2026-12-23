@@ -127,10 +127,10 @@ ADDCOLUMNS(
   { t: 'mc',
     q: `40 milyon satırlık bir Satislar tablosunda KDV ölçüsü <code>SUMX(Satislar, [Net Satış] * 0.18)</code> olarak yazılmış ve kart 9 saniyede açılıyor. En iyi düzeltme hangisi?`,
     o: [
-      `SUMX yerine AVERAGEX yazıp satır sayısıyla çarpmak`,
+      `SUMX yerine AVERAGEX yazmak`,
       `<code>[Net Satış] * 0.18</code> yazmak`,
-      `Hesabı Satislar’da bir hesaplanmış sütuna taşımak`,
-      `SUMX'in tablosunu FILTER(Satislar, Satislar[Tutar] &gt; 0) ile daraltmak`
+      `[Net Satış] * 0.18'i hesaplanmış sütuna taşımak`,
+      `SUMX'in tablosunu FILTER ile daraltmak`
     ], a: 1,
     why: `Sabit bir oranla çarpım toplamaya dağılır: Σ(x·0,18) = 0,18·Σx. İterasyona ve 40 milyon bağlam geçişine hiç gerek yoktur. AVERAGEX aynı geçişleri yapar. CALCULATE'li hesaplanmış sütun yenilemeyi katlar ve dilimleyiciye tepki vermez. FILTER satırların çoğunu tutar, maliyeti düşürmez.` },
   { t: 'mc',

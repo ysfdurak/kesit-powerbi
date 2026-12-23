@@ -256,7 +256,7 @@ RETURN
       o:['En iyi şehir olarak öne çıkar','Örnek az diye işaretle','Konya’yı tablodan çıkar','Şirket ortalamasını Konya’ya yaz'], a:1,
       why:'22 siparişte hiç iade olmaması şans eseri olabilir; birkaç sipariş oranı çok oynatır. Eşik altındaki şehri silmek bilgiyi gizler, ortalama yazmak uydurmadır. “Örnek az” notuyla göster.' },
     { t:'mc', q:'Trabzon’un iade oranı %11,8. Can Aydın’ın Trabzon müşterilerinde %19,4, diğer temsilcilerin Trabzon müşterilerinde %6,1. En doğru yorum hangisi?',
-      o:['Trabzon’a kargo gönderimi durdurulmalı','Trabzon’daki fark şans eseridir','Fark büyük ölçüde bir portföyden geliyor','Trabzon’un iadesi ortalamanın altındadır'], a:2,
+      o:['Fark büyük ölçüde şehrin kendisinden geliyor','Fark büyük ölçüde sipariş sayısının azlığından geliyor','Fark büyük ölçüde bir portföyden geliyor','Fark büyük ölçüde diğer temsilcilerden geliyor'], a:2,
       why:'Aynı şehirde diğer portföylerin iadesi şirket ortalamasına yakın (%6,1). Yüksek oran şehrin genelinden değil, Can Aydın’ın müşterilerinden geliyor; kırılımı ikinci bir boyutla kesmek bunu gösterdi.' }
   ]
 });

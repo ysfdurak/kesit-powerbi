@@ -114,9 +114,9 @@ W.PBI_CERTQ = (W.PBI_CERTQ || []).concat([
     ]
   }
 }`,
-  slots:[ { o:['createOrReplace', 'refresh', 'alter'], a:1 },
-          { o:['clearValues', 'calculate', 'full'], a:2 },
-          { o:['partition', 'segment', 'column'], a:0 } ],
+  slots:[ { o:['createOrReplace', 'refresh', 'alter', 'sequence'], a:1 },
+          { o:['clearValues', 'calculate', 'full', 'dataOnly'], a:2 },
+          { o:['partition', 'segment', 'column', 'table'], a:0 } ],
   why:'`refresh` komutu verilen nesneleri yeniler; `full` türü veriyi yeniden yükler ve bağlı nesneleri yeniden hesaplar. `clearValues` bölümü boşaltır, `calculate` veriyi yeniden okumaz. Nesne listesinde `partition` belirtildiği için yalnızca o bölüm işlenir.' },
 
 /* ================= dp-lc6: .pbit, .pbids, paylaşılan modeller ================= */
@@ -176,9 +176,9 @@ RETURN DIVIDE(Simdi - Gecen, Gecen)
 
 -- Öğede Dinamik biçim dizesi (Dynamic format string) açık:
 {2}`,
-  slots:[ { o:['SELECTEDVALUE', 'SELECTEDMEASURE', 'ISSELECTEDMEASURE'], a:1 },
-          { o:['SAMEPERIODLASTYEAR', 'DATESYTD', 'PREVIOUSDAY'], a:0 },
-          { o:['"#,##0.0%"', 'SELECTEDMEASUREFORMATSTRING()', '"#,##0 ₺"'], a:0 } ],
+  slots:[ { o:['SELECTEDVALUE', 'SELECTEDMEASURE', 'ISSELECTEDMEASURE', 'SELECTEDMEASURENAME'], a:1 },
+          { o:['SAMEPERIODLASTYEAR', 'DATESYTD', 'PREVIOUSDAY', 'PREVIOUSMONTH'], a:0 },
+          { o:['"#,##0.0%"', 'SELECTEDMEASUREFORMATSTRING()', '"#,##0 ₺"', '"0.0"'], a:0 } ],
   why:'`SELECTEDMEASURE()` öğenin uygulandığı ölçünün yer tutucusudur; `SAMEPERIODLASTYEAR` aynı dönemi bir yıl geri kaydırır. Hesaplama öğeleri varsayılan olarak ölçünün biçimini kullanır; öğede dinamik biçim dizesini açıp yüzde biçimi yazmak bunu değiştirir. `SELECTEDMEASUREFORMATSTRING()` ölçünün kendi ₺ biçimini döndürürdü.' },
 { ex:'dp600', id:'dp-y21', k:AM, s:'dp-sm5', type:'yesno',
   q:'Fabric kapasitesindeki Lojistik çalışma alanında artımlı yenilemeli, 7 GB’lık bir model önümüzdeki yıl 10 GB’ı aşacak. Ekip modele Tabular Editor ile XMLA üzerinden sık değişiklik yazıyor ve çalışma alanında yeni modeller de yayımlanacak. Her ifade için Evet ya da Hayır seç.',

@@ -66,7 +66,7 @@ W.PBI_CONFUSED = [
   ] },
   quiz: [
     { q: 'Satış satırlarının sayısı isteniyor; bazı satırlarda KargoGun boş. Hangisi her zaman doğru sayar?', o: ['`COUNT(Satislar[KargoGun])`', '`COUNTA(Satislar[KargoGun])`', '`COUNTROWS(Satislar)`', '`DISTINCTCOUNT(Satislar[SatirNo]) - 1`'], a: 2, why: 'COUNTROWS satırları sayar, herhangi bir sütunun boş olmasından etkilenmez. COUNT ve COUNTA boş KargoGun satırlarını atlar.' },
-    { q: 'Bir sütunda 3 farklı değer ve bazı boş hücreler var. `DISTINCTCOUNT` kaç döndürür?', o: ['4', '3', 'Hata verir', '2'], a: 0, why: 'DISTINCTCOUNT boş değeri de ayrı bir değer olarak sayar: 3 + 1 = 4. Boşu saymamak için DISTINCTCOUNTNOBLANK kullanılır.' },
+    { q: 'Bir sütunda 3 farklı değer ve bazı boş hücreler var. `DISTINCTCOUNT` kaç döndürür?', o: ['4', '3', '2', 'Satır sayısı kadar'], a: 0, why: 'DISTINCTCOUNT boş değeri de ayrı bir değer olarak sayar: 3 + 1 = 4. Boşu saymamak için DISTINCTCOUNTNOBLANK kullanılır.' },
     { q: 'COUNT ile COUNTA arasındaki fark ne zaman önemlidir?', o: ['TRUE/FALSE sütununda', 'Boş değer içeren satırlarda', 'Metin sütununda', 'Toplam satırında'], a: 0, why: 'Microsoft Learn’e göre COUNT sayı, tarih ve metin değerlerini sayar, TRUE/FALSE değerlerini desteklemez; mantıksal sütun için COUNTA gerekir. Boşları ikisi de atlar.' }
   ]
 },
@@ -106,7 +106,7 @@ W.PBI_CONFUSED = [
     ['FILTER(Satislar, Durum = "İade")', 'COUNTROWS(FILTER(Satislar, Satislar[Durum] = "İade"))']
   ] },
   quiz: [
-    { q: 'Kategori matrisinde `CALCULATE([Net Satış], Urunler[Kategori] = "Kitap")` her satırda aynı değeri gösteriyor. Neden?', o: ['Ölçü hesaplanmış sütun gibi davranıyor', 'İlişki pasif', 'Dış filtrenin yerine geçiyor', 'Kitap kategorisi boş'], a: 2, why: 'Sütun filtresi aynı sütundaki dış filtreyi kaldırıp kendi değerini koyar. Kesişim için KEEPFILTERS(Urunler[Kategori] = "Kitap") kullanılır.' },
+    { q: 'Kategori matrisinde `CALCULATE([Net Satış], Urunler[Kategori] = "Kitap")` her satırda aynı değeri gösteriyor. Neden?', o: ['Dış filtreyle kesişiyor', 'İlişki pasif, filtre akmıyor', 'Dış filtrenin yerine geçiyor', 'Ölçü sütun gibi saklanıyor'], a: 2, why: 'Sütun filtresi aynı sütundaki dış filtreyi kaldırıp kendi değerini koyar. Kesişim için KEEPFILTERS(Urunler[Kategori] = "Kitap") kullanılır.' },
     { q: '`FILTER(Urunler, Urunler[Fiyat] > 1000)` ile `Urunler[Fiyat] > 1000` filtresinin farkı?', o: ['İkincisi dış fiyat filtresini korur', 'Birincisi ilişkileri devre dışı bırakır', 'Birincisi tablo filtresi üretir', 'İkincisi yalnızca ölçülerle çalışır'], a: 2, why: 'FILTER(Urunler, …) bağlamdaki Urunler satırlarını tüm sütunlarıyla filtre olarak verir; bu daha yavaştır ve diğer Urunler sütunlarını da sabitler. Sütun filtresi yalnızca Fiyat sütununu etkiler.' },
     { q: 'Koşul bir ölçü içeriyorsa (`[Net Satış] > 10000`) hangisi gerekir?', o: ['`FILTER(VALUES(Urunler[Urun]), [Net Satış] > 10000)`', 'KEEPFILTERS', 'Kısa yazım: `CALCULATE([Net Satış], [Net Satış] > 10000)`', 'USERELATIONSHIP'], a: 0, why: 'CALCULATE’in kısa filtre yazımı ölçü kabul etmez; ölçüyü satır satır değerlendirmek için FILTER gerekir. En küçük tabloda (ürün listesi) dönmek performansı korur.' }
   ]
@@ -355,7 +355,7 @@ W.PBI_CONFUSED = [
   body: 'Tipik kalıp: ham satış sorgusunu temizle, yüklemeyi kapat (Yüklemeyi etkinleştir işaretini kaldır), sonra ondan Başvuru ile olgu ve boyut sorguları türet.',
   quiz: [
     { q: 'Temel sorguya yeni bir temizlik adımı ekledin; türetilen sorguların hepsinin bunu alması gerekiyor. Türetilenler nasıl oluşturulmalıydı?', o: ['Her türetilen sorgu için çoğaltma ile', 'Her türetilen sorgu için kopyalayıp yapıştırma ile', 'Her türetilen sorgu için birleştirme ile', 'Her türetilen sorgu için başvuru ile'], a: 3, why: 'Başvuru, orijinalin sonucuna bağlıdır; orijinaldeki her adım türetilen sorgulara da yansır. Çoğaltılan sorgular adımların o anki kopyasıdır.' },
-    { q: 'Temel sorgunun yüklemesini kapattın (Yüklemeyi etkinleştir işareti kaldırıldı). Ondan Başvuru ile türetilen sorgu ne olur?', o: ['Boş tablo döndürür', 'Hata verir', 'Çalışır', 'Çoğaltılmış sorguya dönüşür'], a: 2, why: 'Yüklemeyi kapatmak yalnızca o sorgunun modele tablo olarak gelmesini engeller; sorgu yine çalışır ve başvuran sorgulara sonucunu verir. Ara sorguları modelden saklamanın standart yolu budur.' },
+    { q: 'Temel sorgunun yüklemesini kapattın (Yüklemeyi etkinleştir işareti kaldırıldı). Ondan Başvuru ile türetilen sorgu ne olur?', o: ['Çalışır ama boş tablo yüklenir', 'Hata verir, başvuru kopar', 'Çalışır, verisi yüklenir', 'Çalışmaz, o da yüklenmez olur'], a: 2, why: 'Yüklemeyi kapatmak yalnızca o sorgunun modele tablo olarak gelmesini engeller; sorgu yine çalışır ve başvuran sorgulara sonucunu verir. Ara sorguları modelden saklamanın standart yolu budur.' },
     { q: 'Çoğalt’ın Başvuru’ya göre avantajı?', o: ['Kaynağa yalnız bir kez gidilir', 'Temizlik adımları tek yerde kalır', 'Sorgular birbirinden bağımsızdır', 'İkinci sorgu modele yüklenmez'], a: 2, why: 'Çoğaltılan sorgu kendi adımlarına sahiptir; orijinali değiştirmek onu bozmaz. Bedeli, ortak adımların iki yerde bakım gerektirmesidir.' }
   ]
 },
@@ -369,7 +369,7 @@ W.PBI_CONFUSED = [
   rule: 'Excel’den gelen “her ay bir sütun” tablolarını modele almadan önce özetini kaldır; model uzun (dar) tabloyu sever. Özet sütunu genelde yalnızca anahtar-değer çiftlerini (ör. özellik adı/değer) sütunlara yaymak için kullan.',
   body: '“Diğer sütunların özetini kaldır” seçeneği, seçtiğin kimlik sütunları dışındaki her şeyi çevirir; kaynağa yeni bir ay sütunu eklendiğinde de çalışmaya devam eder. Seçili sütunların özetini kaldırmak ise sütun adlarını koda sabitler.',
   quiz: [
-    { q: 'Hedef dosyasında Kategori sütunu ve 12 ay sütunu var. Modele uygun hale getirmek için?', o: ['Kategori dışındakilerin özetini kaldır', 'Ekle ile ayları alt alta koy', 'Ay sütunlarını seçip Özet sütun uygula, değer olarak Toplam', 'Devrik (Transpose)'], a: 0, why: 'Kategori kimlik sütunu olarak kalır, 12 ay “Ay” ve “Değer” satırlarına dönüşür. “Diğer sütunlar” seçeneği yeni ay sütunları eklendiğinde de çalışır.' },
+    { q: 'Hedef dosyasında Kategori sütunu ve 12 ay sütunu var. Modele uygun hale getirmek için?', o: ['Kategori dışındakilerin özetini kaldır', 'Kategori dışındakileri transpoze et', 'Kategori sütununu özetle, aylar değer olsun', 'Kategori sütununun özetini kaldır'], a: 0, why: 'Kategori kimlik sütunu olarak kalır, 12 ay “Ay” ve “Değer” satırlarına dönüşür. “Diğer sütunlar” seçeneği yeni ay sütunları eklendiğinde de çalışır.' },
     { q: '“Seçili sütunların özetini kaldır” ile “Diğer sütunların özetini kaldır” farkı?', o: ['Sonuç tablosunun şekli farklıdır', 'Biri yalnızca metin sütunlarında çalışır', 'Biri null değerleri siler', 'Koda sabitlenen sütun adları'], a: 3, why: 'İlk anda aynı tabloyu üretirler. Seçili sütunlar seçeneği çevrilen sütunların adlarını, diğerleri seçeneği korunan kimlik sütunlarını koda yazar; kaynağa yeni sütun gelince davranış ayrışır.' },
     { q: 'Özet sütun işleminde aynı satır/sütun kesişimine birden çok değer düşerse?', o: ['Toplama işlevi seçmek gerekir', 'İlk değer alınır', 'İşlem her zaman başarısız olur', 'Değerler virgülle birleştirilir'], a: 0, why: 'Özet sütun bir değer sütunu ve toplama işlevi (Toplam, Say…) ister. “Toplama yapma” seçilirse ve tekrarlar varsa hücre hata verir.' }
   ]
@@ -420,7 +420,7 @@ W.PBI_CONFUSED = [
   body: 'Ölçüye dayalı filtre (ör. “Net Satış > 10.000”) yalnızca görsel düzeyinde eklenebilir. Dilimleyicinin hangi görselleri etkilediğini Biçim sekmesindeki “Etkileşimleri düzenle” ile değiştirirsin.',
   quiz: [
     { q: 'Ölçü tabanlı bir filtreyi (Net Satış > 10.000) hangi düzeyde ekleyebilirsin?', o: ['Görsel', 'Sayfa', 'Tüm sayfalar', 'Detaylandırma'], a: 0, why: 'Ölçüler görselin kırılımına göre hesaplandığı için ölçü filtreleri yalnızca görsel düzeyinde desteklenir.' },
-    { q: 'Yıl dilimleyicisinin üç sayfada aynı seçimi taşıması için?', o: ['Rapor düzeyi filtre', 'Dilimleyicileri eşitle (Sync slicers)', 'Sayfa gezgini', '`Etkileşimleri düzenle`'], a: 1, why: 'Dilimleyicileri eşitle bölmesi, bir dilimleyiciyi başka sayfalarda görünür ya da yalnızca eşitlenmiş yapar. Rapor düzeyi filtre de çalışır ama kullanıcıya tuvalde görünmez.' },
+    { q: 'Yıl dilimleyicisinin üç sayfada aynı seçimi taşıması için?', o: ['Etkileşimleri düzenle', 'Dilimleyicileri eşitle (Sync slicers)', 'Yer işareti ekle', 'Rapor düzeyi filtre koy'], a: 1, why: 'Dilimleyicileri eşitle bölmesi, bir dilimleyiciyi başka sayfalarda görünür ya da yalnızca eşitlenmiş yapar. Rapor düzeyi filtre de çalışır ama kullanıcıya tuvalde görünmez.' },
     { q: 'Kullanıcının filtre bölmesinde bir filtreyi değiştirememesi ama görebilmesi için?', o: ['Filtreyi gizle', 'Filtreyi kilitle', 'Filtreyi sil', 'Görsel düzeyine taşı'], a: 1, why: 'Kilitlenen filtre okuma modunda görünür ama değiştirilemez. Gizlenen filtre ise hiç görünmez, yine de uygulanır.' }
   ]
 },
