@@ -468,7 +468,7 @@ RETURN
       o: ['Üç grafik ve üç yer işareti', 'Ölçülerden bir alan parametresi', 'Üç ayrı rapor sayfası', 'Her ölçü için ayrı detay sayfası'], a: 1,
       why: 'Alan parametresi tek görselde ölçü değiştirir; yer işareti, ek görsel ve sayfa gerektirmez, filtreler doğal olarak korunur.' },
     { t: 'mc', q: 'Tema JSON’unda uygulanmış filtre kartlarını boştaki kartlardan farklı renkte göstermek istiyorsun. Hangi ayar?',
-      o: ['filterCard altında $id: "Available"', 'outspacePane altında $id: "Applied"', 'filterCard altında $id: "Applied"', 'textClasses altında $id: "label"'], a: 2,
+      o: ['filterCard altında $id: "Available"', 'outspacePane altında $id: "Applied"', 'filterCard altında $id: "Applied"', 'outspacePane altında $id: "Available"'], a: 2,
       why: 'Filtre kartları visualStyles → page altındaki filterCard girdisiyle biçimlenir; "Applied" uygulanmış, "Available" boştaki kart içindir.' }
   ]
 });

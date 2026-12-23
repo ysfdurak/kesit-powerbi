@@ -17,9 +17,9 @@ W.PBI_CERTQ = (W.PBI_CERTQ || []).concat([
            {2}
        ) AS BirikimliCiro
 FROM dbo.GunlukMagazaSatis;`,
-  slots:[ { o:['WITHIN GROUP', 'OVER', 'FILTER'], a:1 },
-          { o:['GROUP BY', 'CLUSTER BY', 'PARTITION BY'], a:2 },
-          { o:['ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW', 'ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING', 'ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING'], a:0 } ],
+  slots:[ { o:['WITHIN GROUP', 'OVER', 'FILTER', 'GROUPING SETS'], a:1 },
+          { o:['GROUP BY', 'CLUSTER BY', 'PARTITION BY', 'ORDER BY'], a:2 },
+          { o:['ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW', 'ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING', 'ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING', 'ROWS BETWEEN CURRENT ROW AND CURRENT ROW'], a:0 } ],
   why:'`SUM(...) OVER (PARTITION BY ...)` toplamı satırları gruplamadan her satıra yazar; `PARTITION BY MagazaNo` her mağazada baştan başlatır. `ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW` çerçevesi ilk satırdan geçerli satıra kadar toplar. `GROUP BY` satırları tek satıra indirirdi; `CURRENT ROW AND UNBOUNDED FOLLOWING` kalan toplamı verirdi.' },
 { ex:'dp600', id:'dp-x02', k:VH, s:'dp-qa2', type:'hot',
   q:'Her bölgenin aylık cirosunu ve bir önceki aya göre farkını tek sorguda döndürmek istiyorsun. Önce ayları bir ortak tablo ifadesinde (CTE) topla, sonra farkı pencere fonksiyonuyla hesapla. Boşlukları doldur.',
@@ -33,9 +33,9 @@ FROM dbo.GunlukMagazaSatis;`,
 SELECT Bolge, Ay, Ciro,
        Ciro - {1}(Ciro, 1) OVER ({2} Bolge ORDER BY Ay) AS OncekiAyaFark
 FROM Aylik;`,
-  slots:[ { o:['DECLARE', 'WITH', 'CREATE VIEW'], a:1 },
-          { o:['LEAD', 'FIRST_VALUE', 'LAG'], a:2 },
-          { o:['PARTITION BY', 'GROUP BY', 'ORDER BY'], a:0 } ],
+  slots:[ { o:['DECLARE', 'WITH', 'CREATE VIEW', 'INSERT INTO'], a:1 },
+          { o:['LEAD', 'FIRST_VALUE', 'LAG', 'LAST_VALUE'], a:2 },
+          { o:['PARTITION BY', 'GROUP BY', 'ORDER BY', 'DISTRIBUTE BY'], a:0 } ],
   why:'CTE `WITH ad AS (...)` ile tanımlanır ve hemen ardından gelen sorguda tablo gibi kullanılır. `LAG(Ciro, 1)` aynı bölümdeki bir önceki satırın değerini getirir; `LEAD` bir sonrakini getirirdi. `PARTITION BY Bolge` olmasaydı bir bölgenin ilk ayı başka bölgenin son ayıyla karşılaştırılırdı.' },
 { ex:'dp600', id:'dp-x03', k:VH, s:'dp-qa2', type:'mc',
   q:'`dbo.Satis` tablosunda her siparişin, kendi bölgesinin toplam cirosu içindeki payını hesaplamak istiyorsun. Sipariş satırlarının hepsi sonuçta kalmalı ve tek sorgu yazılmalı. Hangi ifadeyi `SELECT` listesine eklersin?',
@@ -51,15 +51,15 @@ FROM Aylik;`,
        Kar / {1}(Ciro, 0) AS KarOrani
 FROM dbo.Siparis
 WHERE MusteriNo {2};`,
-  slots:[ { o:['NULLIF', 'COALESCE', 'IIF'], a:1 },
-          { o:['NULLIF', 'COALESCE', 'ISNULL'], a:0 },
-          { o:['<> NULL', 'IS NOT NULL', "<> ''"], a:1 } ],
+  slots:[ { o:['NULLIF', 'COALESCE', 'IIF', 'CHOOSE'], a:1 },
+          { o:['NULLIF', 'COALESCE', 'ISNULL', 'IIF'], a:0 },
+          { o:['<> NULL', 'IS NOT NULL', "<> ''", 'IS NOT DISTINCT FROM NULL'], a:1 } ],
   why:'`COALESCE(Indirim, 0)` ilk NULL olmayan değeri döndürür. `NULLIF(Ciro, 0)` ciro 0 ise NULL verir ve NULL’a bölme sonucu NULL olur, hata oluşmaz. NULL hiçbir değere eşit ya da eşit değil sayılmadığı için `<> NULL` hiçbir satır döndürmez; `IS NOT NULL` kullanılmalıdır.' },
 { ex:'dp600', id:'dp-x05', k:VH, s:'dp-tr4', type:'mc',
   q:'Ambarda, sütunları ve türleri elle tanımlamadan tek bir ifadeyle yeni bir `dbo.MusteriOzet` tablosu oluşturup 2026’da en az 3 siparişi olan müşterilerin sipariş sayısı ve toplam tutarıyla doldurmak istiyorsun. Tablo fiziksel olarak saklanmalı. Hangi ifade gereksinimi karşılar?',
   o:['`CREATE VIEW dbo.MusteriOzet AS SELECT MusteriNo, COUNT(*) AS Adet, SUM(Tutar) AS Toplam FROM dbo.Siparis WHERE YEAR(Tarih) = 2026 GROUP BY MusteriNo HAVING COUNT(*) >= 3;`',
-     '`CREATE TABLE dbo.MusteriOzet AS SELECT MusteriNo, COUNT(*) AS Adet, SUM(Tutar) AS Toplam FROM dbo.Siparis WHERE YEAR(Tarih) = 2026 AND COUNT(*) >= 3 GROUP BY MusteriNo;`',
-     '`INSERT INTO dbo.MusteriOzet (MusteriNo, Adet, Toplam) SELECT MusteriNo, COUNT(*) AS Adet, SUM(Tutar) AS Toplam FROM dbo.Siparis WHERE YEAR(Tarih) = 2026 GROUP BY MusteriNo HAVING COUNT(*) >= 3;`',
+     '`CREATE TABLE dbo.MusteriOzet AS SELECT MusteriNo, COUNT(*) AS Adet, SUM(Tutar) AS Toplam FROM dbo.Siparis WHERE YEAR(Tarih) = 2026 GROUP BY MusteriNo HAVING COUNT(*) >= 2;`',
+     '`CREATE VIEW dbo.MusteriOzet AS SELECT MusteriNo, COUNT(*) AS Adet, SUM(Tutar) AS Toplam FROM dbo.Siparis WHERE YEAR(Tarih) = 2026 GROUP BY MusteriNo HAVING COUNT(*) >= 2;`',
      '`CREATE TABLE dbo.MusteriOzet AS SELECT MusteriNo, COUNT(*) AS Adet, SUM(Tutar) AS Toplam FROM dbo.Siparis WHERE YEAR(Tarih) = 2026 GROUP BY MusteriNo HAVING COUNT(*) >= 3;`'], a:3,
   why:'`CREATE TABLE ... AS SELECT` (CTAS) tabloyu sorgunun sonucundan şemasıyla birlikte oluşturur ve doldurur. Toplama koşulu `WHERE`’de değil, gruplamadan sonra `HAVING`’de yazılır. Görünüm veriyi saklamaz; `INSERT INTO` ise tablonun önceden oluşturulmuş olmasını ister.' },
 { ex:'dp600', id:'dp-x06', k:VH, s:'dp-tr3', type:'hot',
@@ -71,9 +71,9 @@ WHEN MATCHED {1} h.Sehir <> k.Sehir THEN
     UPDATE SET h.Sehir = k.Sehir
 WHEN NOT MATCHED {2} THEN
     INSERT (MusteriNo, Sehir) VALUES (k.MusteriNo, k.Sehir);`,
-  slots:[ { o:['WHERE', 'ON', 'USING'], a:1 },
-          { o:['AND', 'OR', 'WHERE'], a:0 },
-          { o:['BY SOURCE', 'BY TARGET', 'AND h.Sehir IS NULL'], a:1 } ],
+  slots:[ { o:['WHERE', 'ON', 'USING', 'HAVING'], a:1 },
+          { o:['AND', 'OR', 'WHERE', 'ON'], a:0 },
+          { o:['BY SOURCE', 'BY TARGET', 'AND h.Sehir IS NULL', 'BY KEY'], a:1 } ],
   why:'`MERGE` eşleşme koşulunu `ON` ile alır; `WHEN MATCHED AND ...` ek koşul ekler, böylece yalnızca şehri değişen satırlar güncellenir. `WHEN NOT MATCHED BY TARGET` kaynakta olup hedefte olmayan satırlar içindir ve `INSERT` burada yapılır. `BY SOURCE` ise hedefte olup kaynakta olmayan satırlar içindir; orada ekleme yapılamaz.' },
 
 /* ================= DP-600: harici araçlar ================= */
@@ -154,8 +154,8 @@ WHEN NOT MATCHED {2} THEN
 { ex:'pl300', id:'pl-x07', k:PM, s:'pl-dx3', type:'hot', dax:true,
   q:'Satırlarında `Tarih[YilAy]` olan bir matriste `CALCULATE([Net Satış], SAMEPERIODLASTYEAR(Satislar[Tarih]))` ölçüsü her ayda boş dönüyor. Tarih tablosu işaretli ve Satislar[Tarih] ile ilişkili. Ölçüyü düzelt.',
   code:'Satış GY Düzeltilmiş =\nCALCULATE([Net Satış], {0}({1}))',
-  slots:[ { o:['SAMEPERIODLASTYEAR', 'PREVIOUSYEAR', 'PARALLELPERIOD'], a:0 },
-          { o:['Satislar[TeslimTarihi]', 'Tarih[Tarih]', 'Satislar[Tarih]'], a:1 } ],
+  slots:[ { o:['SAMEPERIODLASTYEAR', 'PREVIOUSYEAR', 'PARALLELPERIOD', 'DATESYTD'], a:0 },
+          { o:['Satislar[TeslimTarihi]', 'Tarih[Tarih]', 'Satislar[Tarih]', 'Tarih[YilAy]'], a:1 } ],
   grid:[ { t:'Tarih', c:'YilAy' }, { t:'Tarih', c:'Yil' } ],
   why:'Zaman zekâsı fonksiyonuna olgu tablosunun tarih sütunu verilince kaydırılmış tarihler Satislar[Tarih] üzerine konur, ama satırdan gelen Tarih[YilAy] filtresi yerinde kalır; ikisinin kesişimi boştur. İşaretli tarih tablosunun `Tarih[Tarih]` sütunu kullanılınca CALCULATE tarih tablosundaki filtreyi geçen yılın aynı dönemiyle değiştirir. `PREVIOUSYEAR` her ayda bütün önceki yılı verirdi.' }
 ]);
@@ -260,7 +260,7 @@ W.PBI_CASE_ADD = {
     q:'Her gece yalnızca o günün POS CSV dosyaları geliyor; önceki günlerin satırları `PosSatis` tablosunda kalmalı. Not defterindeki yazma satırını tamamla.',
     code:`df = spark.read.option("header", True).csv("Files/pos/gunluk/*.csv")
 df.write.format("{0}").mode("{1}").saveAsTable("PosSatis")`,
-    slots:[ { o:['csv', 'delta', 'parquet'], a:1 }, { o:['overwrite', 'append', 'ignore'], a:1 } ],
+    slots:[ { o:['csv', 'delta', 'parquet', 'json'], a:1 }, { o:['overwrite', 'append', 'ignore', 'errorifexists'], a:1 } ],
     why:'Lakehouse tabloları Delta biçimindedir; `format("delta")` ve `saveAsTable` yönetilen bir Delta tablosu yazar. `append` yeni günün satırlarını ekler; `overwrite` önceki günleri silerdi, `ignore` tablo varsa hiçbir şey yazmazdı.' },
   { k:YON, s:'dp-lc1', type:'mc',
     q:'Rapor geliştiricilerinin değişiklikleri e-postayla .pbix olarak paylaşması yerine, BI ekibinin EP-Rapor’daki model ve raporlar üzerinde değişiklik geçmişiyle birlikte çalışmasını istiyorsun. Çalışma alanı düzeyinde ne yaparsın?',
@@ -309,7 +309,7 @@ W.PBI_CERTQ = (W.PBI_CERTQ || []).concat([
   q('pl300', 'pl-t35', 'Veriyi hazırla', 'pl-tl2', 'Şehir sütununun aslı denetim için kalmalı, ama kırpılmış hâli de gerekli. Hangi sekme?', ['Görünüm', 'Dönüştür', 'Giriş', 'Sütun ekle'], 3, 'Dönüştür yerinde değiştirir, Sütun ekle aslı korur.'),
   q('pl300', 'pl-t36', 'Veriyi hazırla', 'pl-pc1', 'Sütun kalitesi yüzde 100 geçerli, ama yüklemede hata çıkıyor. İlk bakılacak?', ['Durum çubuğundan profili tüm veri kümesine geçirmek', 'Durum çubuğundan yüklenen satır sayısını okumak', 'Sütun profilini kapatıp önizlemeyi yenilemek', 'Sütun kalitesinde boş oranını sıfıra indirmek'], 0, 'Profil varsayılan olarak ilk 1000 satıra bakar.'),
   q('pl300', 'pl-t37', 'Veriyi hazırla', 'pl-pc1', 'Bir sütunda ayrı ve tek değer sayısı satır sayısına eşit. Bu sütun için ne söylenebilir?', ['Yinelenen satırdır', 'Anahtar adayıdır', 'Ölçü adayıdır', 'Gruplama sütunudur'], 1, 'Her değer bir kez geçiyor.'),
-  q('pl300', 'pl-t38', 'Veriyi hazırla', 'pl-gc4', 'Sunucu adını geliştirme ve canlı arasında tek yerden değiştirmek istiyorsun. Hangisi?', ['Value.NativeQuery', 'Sayı parametresi ile Csv.Document çağrısı', 'Metin parametresi ile Sql.Database çağrısı', 'Metin parametresi ile Table.Combine çağrısı'], 2, 'Manage Parameters ile tek nokta; Service’te anlam modeli ayarlarından değişir.'),
+  q('pl300', 'pl-t38', 'Veriyi hazırla', 'pl-gc4', 'Sunucu adını geliştirme ve canlı arasında tek yerden değiştirmek istiyorsun. Hangisi?', ['Metin parametresiyle Csv.Document çağrısı', 'Sayı parametresiyle Sql.Database çağrısı', 'Metin parametresiyle Sql.Database çağrısı', 'Tarih parametresiyle Value.NativeQuery çağrısı'], 2, 'Manage Parameters ile tek nokta; Service’te anlam modeli ayarlarından değişir.'),
   q('pl300', 'pl-t39', 'Veriyi hazırla', 'pl-pc3', 'Metin sütunu sayıya çevrilirken üç hücre Error oldu. Satırı kaybetmeden nedeni görmek için?', ['Keep errors ile o satırları ayrı incelemek', 'Remove errors ile hatalı satırları atmak', 'Replace errors ile hataları 0 yapmak', 'Dönüşüm adımını ve sütunu silmek'], 0, 'Önce neden. Silmek toplamı küçültür, 0 yazmak sorunu gizler.'),
   q('pl300', 'pl-t40', 'Görselleştir ve analiz et', 'pl-pt5', 'Ölçü açıklamaları boş, Copilot’un model özeti yetersiz. Learn’ün önerdiği ilk iyileştirme?', ['Ölçülere örnek soru, önerilen yanıt ve simge eklemek', 'İsteme ölçü adı, formül ve tablo adı eklemek', 'Modele kapasite, bellek ve ek yenileme vermek', 'Ölçülere anlaşılır ad, açıklama ve eşanlamlı eklemek'], 3, 'Copilot dayanağını ad, açıklama ve yapıdan alır.'),
   q('dp600', 'dp-t13', DP1, 'dp-lc2', 'Git’e konacak .pbip projesinde hangi dosya depoya girmemeli?', ['definition.pbir', '.pbi/cache.abf', 'tables/Satislar.tmdl', 'relationships.tmdl'], 1, 'cache.abf yerel veri önbelleğidir; Desktop’ın .gitignore’u dışlar. Diğerleri tanımdır.')
