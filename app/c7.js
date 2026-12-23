@@ -180,7 +180,7 @@ RETURN DIVIDE(Kov, SX * SY)</pre>
 `,
   ex: [
     { t: 'mc', q: 'DAX Studio\'da bir ölçünün 2.000 küçük depolama motoru sorgusu ürettiğini görüyorsun. En olası neden?', o: ['Tarih tablosu işaretli değil', 'Büyük bir tabloda yineleyicinin içinde ölçü çağrısı (her satırda bağlam geçişi)', 'Tema dosyası', 'Çok fazla görsel'], a: 1, why: 'Her satırdaki bağlam geçişi ayrı bir SE sorgusu doğurabilir; boyutun anahtarı üzerinde dolaşmak sayıyı azaltır.' },
-    { t: 'mc', q: 'Hangisi geri çağırma (callback) gerektirmeden depolama motorunda çözülür?', o: ['SUMX(Satislar, IF(Satislar[Indirim] > 0, Satislar[Tutar]))', 'CALCULATE(SUM(Satislar[Tutar]), Satislar[Indirim] > 0)', 'SUMX(Satislar, IFERROR(Satislar[Tutar] / Satislar[Adet], 0))', 'Hiçbiri'], a: 1, why: 'Sütun filtresi ve basit toplama SE\'nin işidir.' },
+    { t: 'mc', q: 'Hangisi geri çağırma (callback) gerektirmeden depolama motorunda çözülür?', o: ['SUMX(Satislar, IF(Satislar[Indirim] > 0, Satislar[Tutar]))', 'CALCULATE(SUM(Satislar[Tutar]), Satislar[Indirim] > 0)', 'SUMX(Satislar, IFERROR(Satislar[Tutar] / Satislar[Adet], 0))', 'SUMX(Satislar, ROUND(Satislar[Tutar], 0))'], a: 1, why: 'Sütun filtresi ve basit toplama SE\'nin işidir.' },
     { t: 'dax', q: '<b>İndirimli Satış (Hızlı)</b>: İndirimli (Indirim > 0) ve iptal edilmemiş satırların tutar toplamı; satır satır IF kullanmadan, CALCULATE filtreleriyle.', name: 'İndirimli Satış (Hızlı)', sol: 'CALCULATE(SUM(Satislar[Tutar]), Satislar[Indirim] > 0, Satislar[Durum] <> "İptal")', grid: [{ t: 'Kategoriler', c: 'Kategori' }, { t: 'Tarih', c: 'Yil' }], explain: 'İki sütun filtresi depolama motorunda uygulanır ve toplam tek taramada bulunur. SUMX(Satislar, IF(…)) aynı sonucu verir ama satır satır formül motoruna geri çağırma gerektirir.' }
   ]
 },

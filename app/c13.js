@@ -169,10 +169,10 @@ RETURN TOPN(10, Riskli, [Ciro], DESC)</pre>
       hint:'CALCULATE([Net Satış], REMOVEFILTERS(Tarih), FILTER(VALUES(Musteriler[MusteriNo]), …180+ koşulu…)). Hiç siparişi olmayan müşteriyi NOT ISBLANK ile dışarıda bırak.',
       grid:[{t:'Musteriler',c:'Segment'},{t:'Musteriler',c:'YasGrubu'}], hidden: [{ slicers: [{ t: 'Tarih', c: 'Yil', values: [2023] }], label: 'dilimleyicide yalnız 2023 seçiliyken', why: 'Veri sonu, seçili yıl değil verinin son tarihidir: ALL(Satislar) gerekir, ALLSELECTED 2023 sonunu alır.' }] },
     { t:'mc', q:'Kayıp ölçüsünde “bugün” olarak neden <code>TODAY()</code> yerine veri sonu tarihini (31.12.2024) kullandık?',
-      o:['TODAY() bu motorda ve Power BI Service’te desteklenmeyen bir fonksiyondur','Sabit bir veri sonu tarihi TODAY() fonksiyonuna göre daha hızlı hesaplanır','TODAY() takvimle ilerler, veri bitse de sessiz gün büyür','TODAY() yalnızca hesaplanmış sütunlarda çalışır, ölçüde sonuç vermez'], a:2,
+      o:['TODAY() yenileme anında donar, veri bitse de sayı hiç değişmez','TODAY() saat dilimini okur, sessiz gün bir eksik çıkar','TODAY() takvimle ilerler, veri bitse de sessiz gün büyür','TODAY() veri sonundan geride kalır, sessiz gün eksi çıkar'], a:2,
       why:'Model 31.12.2024’te biten bir anlık görüntü. TODAY() kullanılırsa sessiz gün sayısı veriden değil takvimden büyür; birkaç ay sonra neredeyse herkes “kayıp” olur. Veri sonu, analizi verinin kendisine bağlar.' },
     { t:'mc', q:'Kampanya bütçesi yalnızca bir grup için yetiyor. Bulgulara göre <b>en mantıklı ilk hedef</b> hangisi?',
-      o:['Risk listesindeki 20 müşteri','Kayıp oranı %40 olan Konya','55 yaş üstü müşteriler','Bir yıldır sipariş vermeyen 14 müşteri'], a:0,
+      o:['Risk listesindeki 20 müşteri','Kaybı en yüksek şehir olan Konya','Harcaması en yüksek 55 yaş üstü grup','Bir yıldır alışveriş yapmayan 14 müşteri'], a:0,
       why:'Risk listesi (90–179 gün) henüz kaybedilmemiş ve geçmişte 122.492 ₺ harcamış müşterilerden oluşuyor; geri kazanmak kaybedilmişe göre daha ucuz. Konya’nın oranı 5 müşteriye dayanıyor; 55+ en düşük kayıp oranına sahip; hiç almamış müşteriler kayıp değil, edinme sorunudur.' }
   ]
 });
@@ -317,7 +317,7 @@ Devir Oranı % = DIVIDE([Ayrılan Çalışan], [Ortalama Kadro])</pre>
       hint:'CALCULATE(COUNTROWS(Calisanlar), TREATAS(VALUES(Tarih[Tarih]), Calisanlar[IseGiris])).',
       grid:[{t:'Tarih',c:'Yil'},{t:'Departmanlar',c:'Departman'}] },
     { t:'mc', q:'Genel müdür “geçen yıl kaç kişi ayrıldı?” diye soruyor. Bu modelle en doğru cevap hangisi?',
-      o:['İşe giriş sayısındaki düşüş kadar kişi ayrıldı','KidemYil’i 0 olanlar kadar kişi ayrıldı','Bu soru için ayrılış tarihi gerekir, model yetmez','İki yılın çalışan sayısı farkı kadar kişi ayrıldı'], a:2,
+      o:['Bu soru için işe giriş sayısındaki düşüş yeter','Bu soru için KidemYil’i 0 olanlar sayılır','Bu soru için ayrılış tarihi gerekir, model yetmez','Bu soru için iki yılın çalışan sayısı farkı alınır'], a:2,
       why:'Calisanlar yalnızca bugün çalışanları içerir; ayrılan kişi tabloda yoktur. İşe giriş sayısı ya da kıdem ayrılışı göstermez. Cevap için AyrilisTarihi/AyrilisTuru ve aylık kadro anlık görüntüsü toplanmalı.' },
     { t:'mc', q:'Satış Temsilcisi unvanında 2024’te giren biri 58.000 ₺, 2022’den beri çalışan biri 52.000 ₺ alıyor. Bu bulgu raporda hangi başlık altında verilmeli?',
       o:['Kıdem grubu dağılımı','Ekip büyüklüğü dengesizliği','Departman maliyet payı','Ücret sıkışması'], a:3,

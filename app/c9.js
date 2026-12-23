@@ -190,7 +190,7 @@ CALCULATE([Ortalama Sepet], Satislar[Durum] &lt;&gt; "İade")</pre>
       sol: 'DIVIDE([Satılan Adet], [Müşteri Sayısı])',
       hint: '[Satılan Adet] ve [Müşteri Sayısı] ikisi de iptalleri dışlar. DIVIDE([Satılan Adet], [Müşteri Sayısı]).' },
     { t: 'mc', q: 'Bir yönetici “Bana bir müşteri raporu lazım” dedi. Görüşmede ilk netleştirmen gereken soru hangisi?',
-      o: ['Hangi alanları görmek istersin?', 'Bu raporla hangi kararı vereceksin?', 'Rapor ne sıklıkta yenilensin?', 'Kaç kişi kullanacak?'], a: 1,
+      o: ['Bu raporda hangi sütunlar olsun?', 'Bu raporla hangi kararı vereceksin?', 'Bu rapor ne sıklıkta yenilensin?', 'Bu raporu kaç kişi açacak?'], a: 1,
       why: 'Karar sorusu raporun amacını, KPI’ları ve ayrıntı düzeyini belirler. Renk, tema ve grafik türü bu cevaptan sonra gelir.' },
     { t: 'mc', q: 'Brifte “Satış” diye bir KPI var ama tanım satırı boş. Bu neden risklidir?',
       o: ['Kart görseli tanım metnini kabul etmez', 'İptal/iade seçimine göre sayı değişir', 'Ölçü adı en az iki kelimeden oluşmalıdır', 'Tanımsız ölçü Power BI’da hata verir'], a: 1,
@@ -315,7 +315,7 @@ CALCULATE(AVERAGE(Satislar[Indirim]), Satislar[Durum] &lt;&gt; "İptal")</pre>
       o: ['Her çubuğa farklı renk ve ayrıntılı gösterge', 'Gri çubuklar, Kitap vurgulu, bulgu başlığı', 'Pasta grafikte Kitap dilimini dışarı çekmek', 'Tüm çubuklar yeşil, Kitap kalın kenarlı'], a: 1,
       why: 'Tek vurgu rengi ön-dikkat özelliği olarak hemen fark edilir; başlık bulguyu söyler. Gökkuşağı renkler her çubuğu eşit önemli gösterir, pasta ise açıyla okutur.' },
     { t: 'mc', q: 'Üç kanalın aylık satış çizgileri üst üste binip okunmuyor. Her kanalın mevsimsel şekli merak ediliyor. Ne yaparsın?',
-      o: ['Çizgileri kalınlaştırıp renkleri koyulaştırırsın', 'Küçük katlar ile her kanala ayrı bir panel', 'Bir kanalı ikincil y eksenine taşırsın', 'Grafiği huni grafiğine dönüştürürsün'], a: 1,
+      o: ['Kalın çizgiler ile her kanala ayrı bir renk', 'Küçük katlar ile her kanala ayrı bir panel', 'İkincil eksen ile bir kanala ayrı bir ölçek', 'Yığılmış alan ile kanalları üst üste'], a: 1,
       why: 'Küçük katlar aynı grafiği her kanal için ayrı panelde, ortak eksenle çizer; şekiller karışmadan karşılaştırılır. İkincil eksen ölçeği bozar.' }
   ]
 });
@@ -462,13 +462,13 @@ RETURN
       o: ['Yer işaretlerinde Veri seçeneğini kapat', 'Panel grubunu çözüp nesneleri tek tek gizle', 'Görünüm menüsünden dilimleyicileri eşitle', 'Paneli ayrı bir rapor sayfasına taşı'], a: 0,
       why: 'Veri seçeneği açık bir yer işareti, kaydedildiği andaki filtreleri geri yükler. Görünürlük için yalnızca Görüntü açık kalmalı; kullanıcının filtreleri korunur.' },
     { t: 'mc', q: 'Bir detaya git düğmesi, kullanıcı seçim yapmadan tıklanamıyor. Kullanıcıya bunu en açık biçimde nasıl anlatırsın?',
-      o: ['Düğmenin üzerine gelince rengini değiştir', 'Sayfanın üstüne uzun bir yardım metni ekle', 'Gri devre dışı durumu ve yönlendiren metin', 'Seçim yapılana kadar düğmeyi sayfadan kaldır'], a: 2,
+      o: ['Renkli etkin durumu ve üzerine gelince büyüyen simge', 'Gri devre dışı durumu ve boş düğme metni', 'Gri devre dışı durumu ve yönlendiren metin', 'Seçim yapılana kadar gizli düğme ve boş alan'], a: 2,
       why: 'Devre dışı durumu ayrıca biçimlendirilir; dinamik metin (“Önce bir kategori seç”) ne yapılması gerektiğini söyler. Hover telefonda görünmez, düğmeyi kaldırmak ise özelliği gizler.' },
     { t: 'mc', q: 'Tek bir çizgi grafikte kullanıcı Net Satış, Brüt Kâr ve Sipariş Sayısı arasında geçiş yapmak istiyor. Bakımı en kolay çözüm?',
       o: ['Üç grafik ve üç yer işareti', 'Ölçülerden bir alan parametresi', 'Üç ayrı rapor sayfası', 'Her ölçü için ayrı detay sayfası'], a: 1,
       why: 'Alan parametresi tek görselde ölçü değiştirir; yer işareti, ek görsel ve sayfa gerektirmez, filtreler doğal olarak korunur.' },
     { t: 'mc', q: 'Tema JSON’unda uygulanmış filtre kartlarını boştaki kartlardan farklı renkte göstermek istiyorsun. Hangi ayar?',
-      o: ['textClasses içinde label', 'dataColors dizisinin ilk rengi', 'filterCard altında $id: "Applied"', 'good / neutral / bad renkleri'], a: 2,
+      o: ['filterCard altında $id: "Available"', 'outspacePane altında $id: "Applied"', 'filterCard altında $id: "Applied"', 'textClasses altında $id: "label"'], a: 2,
       why: 'Filtre kartları visualStyles → page altındaki filterCard girdisiyle biçimlenir; "Applied" uygulanmış, "Available" boştaki kart içindir.' }
   ]
 });
