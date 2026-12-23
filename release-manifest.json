@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "date": "2026-12-19",
+  "date": "2026-12-24",
   "baseCommit": "561b9187e4facf2e818f0018e50c4613468c958d",
   "scope": "Bu iyileştirme paketinde değişen dosyalar; tüm ürün için uzman onayı değildir.",
   "checks": [
@@ -30,14 +30,14 @@
     "tests/newdata.cjs": "3f1b393338743edbf2c8f64a7ded24a0c15673ce9cbcf85028e2e72732fb1aef",
     "tests/recovery.cjs": "8a0d3edc552859a896ed179194caec3cb96218113bc4baf05daa93cf42c683d0",
     "NASIL.md": "8adb272d813833f6d7abcdaf3fdf252cf4e5993861a6ac09c6fb1056993d5d9c",
-    "app/app.js": "0d74d6dbb12d562b3430389cb5f90275af33821d41deb94882fc97b0da12bb06",
-    "app/build/build.sh": "23d283c09546373c498c0c2910514dedb52fcf002a51c28a5d3344731c58e171",
+    "app/app.js": "b69d6588953ef47d854feabf7b34f9869732e1a0c5e1007d57185115fd29cc59",
+    "app/build/build.sh": "4aab87fb3e97f7cdea7518221df08f51e884ba4bd1d8bf5db3739994648dbf7a",
     "app/build/ghpack.sh": "317def178b07cf7bfdef06997a6ab1e49fdf1d07b810be408928c3ccd8deec15",
     "app/build/readme.js": "52341f14ffbed848253ba20dd6bf0f41914c7dba3041824716eef6a7dfa77ed2",
     "app/build/vdpack.js": "0096cf6a54a363e91f8178826b27292fca2434f6f1870883e208b17da3b17303",
     "app/dax.js": "aeb8b6099d8e4576f44abf8dedc28a658d4d391b352441a11fc2639c6fdab725",
     "app/denetim.js": "2242dad255806cd92964a3fb060fad8c863a33389f8ca958db81433499c3148a",
-    "app/index.html": "68bc97a430de91890f71e777ece3dadd1caf15e6860ab58d8269d010b4140cc3",
+    "app/index.html": "72649a6ce26deaccf8ef6814acd87129d29d6bf577b373101d1c259c4a83afc4",
     "app/sync.js": "cf6f57c116c8243b165e52b4c12ff0d47423237324651d90365487d43ebf5307",
     "tests/agentval.js": "06cb7d340545b1c587c343f98c6f89c29ca8a1e07d39f1cacbb58d62dcd666c3",
     "tests/arenaval.js": "b382a60ed7330f1c0b3bd9cf9e9a9f1aaa386c7f74ade0e6247c2571630bb3be",
@@ -71,7 +71,7 @@
     "app/examui.js": "302351f2dfb01481d7d5fc1f66f0b6642154608cd566c968a5642dedaafdf9e3",
     "app/x_ileri3.js": "a5c864545834e67d0a213fd3900faf6028bcc1dfa315d4675d48cad036721fb4",
     "app/yollar.js": "45ff3ef5403378cba4a3f207a15afc961ffb907e0a4992fba4ebd85dca5416dd",
-    "app/app.css": "7557f8395a04ac4ef9286e494c3262b07e8e37fc779d40f7cceeea670fee0b66",
+    "app/app.css": "f230251ff3802244b498e115136d5d490b4a640064a6d1dbccc45fc328d824ed",
     "app/build/style_old.css": "6fb90b3ef6767fb971155787e51f486b3c77af5a67a3f97b1118b7741c505dd0",
     "app/practice.js": "cdf771e322c4fc76b2f1df902857375f1bc498e726f326c5a92f13c45e5852dd",
     "app/pages.js": "fb74402bad7e4f12f85b783f765167982e4c848c665b5c3feb717ac49dcb3354",
@@ -85,7 +85,8 @@
     "app/build/gh/static/vaka/depo/beklenen.json": "491c33107a7dc22aaa897c1b219a012510b2e224e889e257b2be7a6342a426f3",
     "app/build/gh/static/tests/vaka-depo.cjs": "70b57822b845fc2b8583f3c5dd7213b1f1b1eeaaad33590e34a6ed6d309838c1",
     "tests/vaka-depo-kaynak.cjs": "8d23e50973e4ae4ff5d10963881d484dab225e6679e94d7378ab0130ac30f02f",
-    "app/c30.js": "9174da14ec93c360f6285d72e3489cce8e99c5453ccca2039c43a7cfe0fbf5e4"
+    "app/c30.js": "9174da14ec93c360f6285d72e3489cce8e99c5453ccca2039c43a7cfe0fbf5e4",
+    "app/ortak-gezinme.js": "0f51430964d2d4c3db9a02a06dc3404f5f255e8bf95490d99d79e2fa0b10b78b"
   },
   "patches": [
     {
@@ -227,6 +228,17 @@
         "app/build/gh/static/olcum-ders.js"
       ],
       "note": "Anonim kullanım ölçümü (proje kesit-powerbi): yalnız kesit.ysfdurak.com'da olcum-ders.js; CSP'lere olcum.ysfdurak.com; Hakkında › Gizlilik ve ders sayfası alt bilgisi."
+    },
+    {
+      "date": "2026-12-24",
+      "files": [
+        "app/app.js",
+        "app/app.css",
+        "app/build/body.html",
+        "app/build/build.sh",
+        "app/ortak-gezinme.js"
+      ],
+      "note": "Ortak gezinme (kullanıcı kararı, 24 Aralık 2026): sol üstte \"‹ Kesit\", alt menünün ilk adı uygulamanın adı, her dersin sonunda Önceki/Sonraki (ders bitmese de), kaldığın ders `kesit.son.*` anahtarına yazılır ve Kesit ana sayfasındaki kart doğrudan o dersi açar. Uygulamanın ana sayfası da aynı dersi önerir."
     }
   ]
 }

@@ -170,7 +170,7 @@ const NAV = [
 ];
 const NAVFOOT = [['profile', 'İlerlemem', 'user'], ['hakkinda', 'Hakkında', 'bulb']];
 const NAVFLAT = NAV.flatMap(g => g[1]).concat(NAVFOOT);
-const TABNAV = [['home', 'Ana sayfa', 'home'], ['mypath', 'Yolum', 'path'], ['curr', 'Dersler', 'book'], ['pratik', 'Pratik', 'gym'], ['more', 'Menü', 'more']];
+const TABNAV = [['home', 'Power BI', 'home'], ['mypath', 'Yolum', 'path'], ['curr', 'Dersler', 'book'], ['pratik', 'Pratik', 'gym'], ['more', 'Menü', 'more']];
 /* Telefon menüsündeki tek cümlelik amaçlar */
 const NAVSUB = { home: 'Sıradaki dersin ve hedefin', paths: 'Role ya da sınava göre sıralı dersler', curr: 'Bütün dersler, seviyeye göre', review: 'Bugün tekrar edeceğin alıştırmalar', test: 'Bildiğin seviyeyi atla', pratik: 'Dersten bağımsız görevler', arena: 'Puanlı problemler ve oyunlar', sinav: 'PL-300, DP-600 ve seviye denemeleri', studio: 'Ölçü ve sorgu yaz, sonucu gör', pq: 'Kirli tabloyu adım adım temizle', lab: 'Uzun DAX kalıpları, satır satır', dash: 'Çok sayfalı raporlar ve yapılışları', iv: 'Soru bankası ve canlı DAX provası', projeler: 'Portföyüne koyacağın projeler', sertifika: 'Tamamlama belgelerin', veriler: 'CSV paketleri ve bilinen sınırlar', hatalar: 'Sık hatalar, karıştırılanlar, püf noktaları', formulas: 'Söz dizimi ve çalışan örnek', menus: 'Şerit ve bölme komutları, iki dilde', visuals: 'Görselleştirmeler bölmesi benzetimi', model: 'Tablolar, ilişkiler, veri indirme', dict: 'Power BI terimleri', profile: 'İlerleme, yedek ve tema', hakkinda: 'Proje, motor sınırları, gizlilik' };
 
@@ -230,6 +230,13 @@ const firstOpen = list => list.find(l => !P.done[l.id] && !skippedLv(l)) || list
 const goalPath = () => (P.goal && PMAP[P.goal.path] ? P.goal.path : null);
 /* Seviye testi sonucu ve ana sayfa aynı yolu önerir: hedef varsa o yol, yoksa geçilen seviyeye uyan yol */
 const placementPath = () => goalPath() || (!P.testDone ? null : !P.testDone.lv ? 'profesyonel' : P.testDone.lv === 'temel' ? 'analist' : P.testDone.lv === 'orta' ? 'pl300' : 'gelistirici');
+/* Kaldığın ders: yarım kalan son ders; o bittiyse aynı sırada ondan sonraki açık ders. Uygulamanın ana sayfası ve Kesit ana sayfasındaki kart bunu kullanır. */
+function devamDersi(ctxPath) {
+  const l = P.last && LMAP[P.last]; if (!l) return nextLesson(ctxPath);
+  if (!P.done[l.id] && !skippedLv(l)) return l;
+  const list = ctxPath && PMAP[ctxPath] && PMAP[ctxPath].lessons.includes(l.id) ? PMAP[ctxPath].lessons.map(id => LMAP[id]).filter(Boolean) : LESSONS;
+  return list.slice(list.indexOf(l) + 1).find(x => !P.done[x.id] && !skippedLv(x)) || nextLesson(ctxPath);
+}
 function nextLesson(ctxPath) { const list = ctxPath && PMAP[ctxPath] ? PMAP[ctxPath].lessons.map(id => LMAP[id]).filter(Boolean) : LESSONS; return firstOpen(list); }
 /* Dersin yol bağlamı: yolda yoksa bağlam yok; verilmediyse hedefteki yol kullanılır */
 function lessonCtx(id, ctx) { if (ctx && PMAP[ctx] && PMAP[ctx].lessons.includes(id)) return ctx; const g = goalPath(); return g && PMAP[g].lessons.includes(id) ? g : null; }
@@ -243,7 +250,7 @@ view('ekbekle', { render: () => '<div class="wrap"><div class="panel empty" role
 let S = { view: 'home', id: null, step: 0, ctx: null };
 const parentOf = v => ({ lesson: 'curr', path: 'paths', hedef: 'paths', final: 'projeler', karis: 'hatalar', tricks: 'hatalar', pratikSoru: 'pratik' })[v] || v;
 function familyLinks() {
-  const items = [['Ana sayfa', SITE.home], ['Kesit SQL', SITE.sql], ['Kesit Python', SITE.python], ['Kesit İstatistik', SITE.stat], ['Kesit Excel', SITE.excel]];
+  const items = [['Kesit ana sayfası', SITE.home], ['Kesit SQL', SITE.sql], ['Kesit Python', SITE.python], ['Kesit İstatistik', SITE.stat], ['Kesit Excel', SITE.excel]];
   return '<div class="fam"><span class="eyebrow">Kesit</span>' + items.map(([t, u]) => '<a href="' + esc(u) + '">' + t + '</a>').join('') + '</div>';
 }
 function renderNav() {
@@ -423,7 +430,7 @@ function saatAralik(ls) { if (!ls.length) return '0 dk'; const a = ls.reduce((s,
 /* Referans: Sık hatalar, Sık karıştırılanlar, Püf noktaları tek sayfanın sekmeleri */
 const tipsTabs = cur => '<nav class="filters tipstabs" aria-label="Bölümler">' + [['hatalar', 'Sık hatalar'], ['karis', 'Sık karıştırılanlar'], ['tricks', 'Püf noktaları']].map(([v, t]) => '<button data-go="' + v + '" aria-pressed="' + (v === cur) + '">' + t + '</button>').join('') + '</nav>';
 function viewHome() {
-  const st = streak(), td = P.days[today()] || 0, hctx = placementPath(), nx = (P.last && LMAP[P.last] && !P.done[P.last] && !skippedLv(LMAP[P.last])) ? LMAP[P.last] : nextLesson(hctx);
+  const st = streak(), td = P.days[today()] || 0, hctx = placementPath(), nx = devamDersi(hctx);
   const done = Object.keys(P.done).filter(k => LMAP[k]).length, C = counts();
   let h = '<div class="wrap">';
   const GOAL = window.PBI_CAREER && P.goal && PMAP[P.goal.path];
@@ -471,7 +478,7 @@ function viewMore() {
   return '<div class="wrap"><div class="phead"><h1>Menü</h1></div>' +
     '<div class="tools morelist">' + shortcuts.map(v => tool(NAVFLAT.find(item => item[0] === v))).join('') + '</div>' +
     NAV.map(([g, items]) => '<section class="lvl-block"><span class="eyebrow">' + g + '</span><div class="tools morelist">' +
-      items.filter(([v]) => !shortcuts.includes(v)).map(tool).join('') + '</div></section>').join('') + '<section class="lvl-block"><div class="tools morelist">' + NAVFOOT.map(tool).join('') + '</div></section><section class="lvl-block"><span class="eyebrow">Kesit</span><div class="tools morelist"><a class="tool" href="' + esc(SITE.home) + '"><span class="tic">' + ic('home') + '</span><b>Ana sayfa</b><small>Kesit ailesinin ortak sayfası</small></a><a class="tool" href="' + esc(SITE.sql) + '"><span class="tic">' + ic('term') + '</span><b>Kesit SQL</b><small>Aynı şirketin verisiyle SQL öğren</small></a><a class="tool" href="' + esc(SITE.python) + '"><span class="tic">' + ic('term') + '</span><b>Kesit Python</b><small>Veri analizi için Python öğren</small></a><a class="tool" href="' + esc(SITE.stat) + '"><span class="tic">' + ic('term') + '</span><b>Kesit İstatistik</b><small>Aynı verilerle istatistik ve karar</small></a></div></section></div>';
+      items.filter(([v]) => !shortcuts.includes(v)).map(tool).join('') + '</div></section>').join('') + '<section class="lvl-block"><div class="tools morelist">' + NAVFOOT.map(tool).join('') + '</div></section><section class="lvl-block"><span class="eyebrow">Kesit</span><div class="tools morelist"><a class="tool" href="' + esc(SITE.home) + '"><span class="tic">' + ic('home') + '</span><b>Kesit ana sayfası</b><small>Beş uygulama ve kaldığın dersler</small></a><a class="tool" href="' + esc(SITE.sql) + '"><span class="tic">' + ic('term') + '</span><b>Kesit SQL</b><small>Aynı şirketin verisiyle SQL öğren</small></a><a class="tool" href="' + esc(SITE.python) + '"><span class="tic">' + ic('term') + '</span><b>Kesit Python</b><small>Veri analizi için Python öğren</small></a><a class="tool" href="' + esc(SITE.stat) + '"><span class="tic">' + ic('term') + '</span><b>Kesit İstatistik</b><small>Aynı verilerle istatistik ve karar</small></a><a class="tool" href="' + esc(SITE.excel) + '"><span class="tic">' + ic('term') + '</span><b>Kesit Excel</b><small>Aynı verilerle Türkçe Excel öğren</small></a></div></section></div>';
 }
 
 /* ---------- Müfredat ---------- */
@@ -505,13 +512,20 @@ function viewLesson() {
   h += '<div class="row" style="justify-content:space-between;align-items:end"><h1 style="font-size:clamp(1.5rem,3.4vw,2.1rem)">' + esc(l.title) + '</h1><span class="muted" style="font-size:.85rem" title="Tahmin: okuma ve alıştırmalar dahil">' + dkAralik(l) + '</span></div>';
   h += '<div class="steps"><button data-step="0" aria-current="' + (S.step === 0) + '" class="' + (P.seen[l.id] ? 'done' : '') + '">Konu</button>' + ex.map((e, i) => '<button data-step="' + (i + 1) + '" aria-current="' + (S.step === i + 1) + '" class="' + (P.ex[exKey(l, i)] ? 'done' : '') + '" aria-label="Alıştırma ' + (i + 1) + '">' + (i + 1) + (e.t === 'pq' || e.t === 'mcode' ? '<i class="dxdot pq" title="' + (e.t === 'pq' ? 'Power Query' : 'M kodu') + '"></i>' : e.t === 'gorsel' || e.t === 'model' ? '<i class="dxdot gv" title="' + (e.t === 'gorsel' ? 'Görsel kurma' : 'Model kurma') + '"></i>' : e.t !== 'mc' ? '<i class="dxdot" title="DAX"></i>' : '') + '</button>').join('') + '</div></div>';
   if (S.step === 0) {
-    h += '<article class="panel theory">' + l.body + '</article>' + (window.PBI_GOREV ? window.PBI_GOREV.panel(l) : '') + '<div class="pager"><span></span>' + (ex.length ? '<button class="btn pri" data-step="1">Alıştırmalara geç (' + ex.length + ')</button>' : (P.done[l.id] ? nextBtn(l) : '<button class="btn pri" data-act="read-done">Okudum, dersi tamamla</button>')) + '</div>';
+    h += '<article class="panel theory">' + l.body + '</article>' + (window.PBI_GOREV ? window.PBI_GOREV.panel(l) : '') + '<div class="pager"><span></span>' + (ex.length ? '<button class="btn pri" data-step="1">Alıştırmalara geç (' + ex.length + ')</button>' : (P.done[l.id] ? nextBtn(l) : '<button class="btn pri" data-act="read-done">Okudum, dersi tamamla</button>')) + '</div>' + dersGecis(l, !ex.length);
   } else if (S.step <= ex.length) {
     const e = ex[S.step - 1], k = exKey(l, S.step - 1);
     h += e.t === 'mc' ? mcView(e, k) : e.t === 'pq' ? window.PBI_PQUI.lessonView(e, k) : e.t === 'mcode' ? window.PBI_PQUI.mLessonView(e, k) : e.t === 'gorsel' ? window.PBI_GV.gorselView(e, k) : e.t === 'model' ? window.PBI_GV.modelView(e, k) : daxView(e, k);
-    h += '<div class="pager"><button class="btn" data-step="' + (S.step - 1) + '">Geri</button>' + (window.PBI_PRACTICE_UI ? window.PBI_PRACTICE_UI.reportBtn('Ders ' + l.id + ' · alıştırma ' + S.step) : '') + (S.step < ex.length ? '<button class="btn" data-step="' + (S.step + 1) + '">Sonraki alıştırma</button>' : (P.done[l.id] ? nextBtn(l) : '<button class="btn" data-step="0">Konuya dön</button>')) + '</div>';
+    h += '<div class="pager"><button class="btn" data-step="' + (S.step - 1) + '">Geri</button>' + (window.PBI_PRACTICE_UI ? window.PBI_PRACTICE_UI.reportBtn('Ders ' + l.id + ' · alıştırma ' + S.step) : '') + (S.step < ex.length ? '<button class="btn" data-step="' + (S.step + 1) + '">Sonraki alıştırma</button>' : (P.done[l.id] ? nextBtn(l) : '<button class="btn" data-step="0">Konuya dön</button>')) + '</div>' + dersGecis(l, S.step === ex.length);
   }
   return h + '</div>';
+}
+/* Dersler arası geçiş (beş Kesit'te aynı): ders bitmese de görünür. "Sonraki ders" düğmesi zaten aynı derse gidiyorsa ikincisi çizilmez. */
+function dersGecis(l, sonda) {
+  const yol = S.ctx && PMAP[S.ctx] && PMAP[S.ctx].lessons.includes(l.id) ? S.ctx : null, sira = yol ? PMAP[yol].lessons.map(id => LMAP[id]).filter(Boolean) : LESSONS, i = sira.indexOf(l), o = sira[i - 1], s = sira[i + 1];
+  const b = (x, ad, c) => '<button class="btn ' + c + '" data-lesson="' + x.id + '"' + (yol ? ' data-ctx="' + yol + '"' : '') + '><small>' + ad + '</small><span>' + esc(x.title) + '</span></button>';
+  const ayni = sonda && P.done[l.id] && s && nextBtn(l).includes('data-lesson="' + s.id + '"');
+  return '<nav class="ders-gecis" aria-label="Dersler arası geçiş">' + (o ? b(o, '← Önceki', 'geri') : '') + (s && !ayni ? b(s, 'Sonraki →', 'ileri' + (P.done[l.id] ? ' pri' : '')) : '') + '</nav>';
 }
 function nextBtn(l) {
   let nx = null; const ctx = S.ctx && PMAP[S.ctx] && PMAP[S.ctx].lessons.includes(l.id) ? S.ctx : null;
@@ -652,7 +666,7 @@ function trackRv(k) { P.rv = P.rv || {}; if (!P.rv[k]) P.rv[k] = { b: 0, d: addD
 function solved(l, i, k, quiet) {
   if (!P.ex[k]) { P.ex[k] = true; trackRv(k); addXP(l.ex[i].t === 'mc' ? 5 : 10); if (!quiet) toast('+' + (l.ex[i].t === 'mc' ? 5 : 10) + ' XP'); save(); }
   const b = document.querySelector('.steps button[data-step="' + (i + 1) + '"]'); if (b) b.classList.add('done');
-  if (checkLessonDone(l)) { const p = document.querySelector('.pager'); if (p) p.lastElementChild.outerHTML = nextBtn(l); }
+  if (checkLessonDone(l)) { const p = document.querySelector('.pager'); if (p) p.lastElementChild.outerHTML = nextBtn(l); const dg = document.querySelector('.ders-gecis'); if (dg) dg.outerHTML = dersGecis(l, true); }
 }
 function gridHTML(mine, ref, name) {
   const f = fmtOf(name);
@@ -988,6 +1002,7 @@ document.addEventListener('change', ev => {
 });
 document.addEventListener('toggle', e => { const el = e.target; if (el && el.matches && el.matches('details.guide')) { P.gclosed = P.gclosed || {}; P.gclosed[el.dataset.guide] = !el.open; save(); } }, true);
 
+if (window.KESIT_GEZINME) window.KESIT_GEZINME.kur('pbi', () => { if (!hasProgress()) return null; const g = placementPath(), l = devamDersi(g); return l && { ad: l.title, adres: '#ders-' + l.id + (g && PMAP[g] && PMAP[g].lessons.includes(l.id) ? '@' + g : ''), sira: l.id !== P.last }; });
 /* ---------- Başlat ---------- */
 function fromHash() {
   const h = decodeURIComponent((location.hash || '').slice(1));
