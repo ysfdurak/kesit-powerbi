@@ -75,7 +75,7 @@ W.PBI_CONFUSED.push(
     ['HASONEVALUE(Urunler[Kategori])', 'IF(HASONEVALUE(Urunler[Kategori]), "tek değer", "birden çok")']
   ] },
   quiz: [
-    { q: 'Dilimleyici Kategoriler[Kategori] alanında. Başlık ölçün `ISFILTERED(Urunler[Kategori])` ile seçimi kontrol ediyor ve hep “Tüm kategoriler” yazıyor. Neden?', o: ['Dilimleyicide birden çok kategori seçilmiş', 'ISFILTERED başlık ölçülerinde değerlendirilmez', 'Kategoriler ilişkisi pasif olduğu için filtre geçmiyor', 'Filtre dolaylı geliyor, sütun doğrudan süzülmüyor'], a: 3, why: 'Doğrudan filtre Kategoriler tablosunda; Urunler[Kategori] yalnızca çapraz süzülür. Ya dilimleyicideki sütunu sor (Kategoriler[Kategori]) ya da ISCROSSFILTERED kullan.' },
+    { q: 'Dilimleyici Kategoriler[Kategori] alanında. Başlık ölçün `ISFILTERED(Urunler[Kategori])` ile seçimi kontrol ediyor ve hep “Tüm kategoriler” yazıyor. Neden?', o: ['Dilimleyicide birden çok kategori seçilmiş', 'ISFILTERED başlık ölçülerinde değerlendirilmez', 'Kategoriler ilişkisi pasif, filtre geçmiyor', 'Filtre dolaylı geliyor, sütun doğrudan süzülmüyor'], a: 3, why: 'Doğrudan filtre Kategoriler tablosunda; Urunler[Kategori] yalnızca çapraz süzülür. Ya dilimleyicideki sütunu sor (Kategoriler[Kategori]) ya da ISCROSSFILTERED kullan.' },
     { q: 'Matriste her satırda tek bir ürün görünüyorsa birim fiyatı, aksi hâlde boş göstereceksin; filtre nereden gelirse gelsin. Hangisi?', o: ['`ISFILTERED(Urunler[Urun])`', '`HASONEFILTER(Urunler[Urun])`', '`HASONEVALUE(Urunler[Urun])`', '`ISCROSSFILTERED(Urunler)`'], a: 2, why: 'HASONEVALUE görünen değer sayısına bakar; filtrenin satır başlığından, dilimleyiciden ya da başka bir tablodan gelmesi fark etmez. ISFILTERED çoklu seçimde de TRUE olur, HASONEFILTER dolaylı filtreyi görmez.' }
   ]
 },
@@ -149,7 +149,7 @@ W.PBI_CONFUSED.push(
   body: 'En sık görülen hata, “₺ işareti görünsün” diye ölçüyü FORMAT ile sarmaktır. Ölçü metne döner ve “9.500 ₺” değeri “12.000 ₺”den büyük sıralanır, çünkü metin karakter karakter karşılaştırılır. Seçime göre değişen biçim gerekiyorsa (ör. Görünüm tablosu: Cari / YoY %) dinamik biçim dizesi doğru araçtır; hesaplama grubu öğelerinde de aynı mekanizma vardır.',
   quiz: [
     { q: 'Alan parametresiyle ölçü seçiliyor: “Net Satış” seçilince ₺, “YoY %” seçilince yüzde biçimi gerekiyor ve grafik çizilmeye devam etmeli. Ne yaparsın?', o: ['Ölçüye dinamik biçim dizesi yaz', 'Ölçüyü `FORMAT` ile metne çevir', 'İki grafik çiz, yer işaretiyle değiştir', 'Biçimi Genel bırak, birimi başlığa yaz'], a: 0, why: 'Dinamik biçim dizesi değeri sayı olarak bırakır, yalnızca gösterimi seçime göre değiştirir. FORMAT metin üretir ve grafik çizemez.' },
-    { q: 'Tablo Net Satış’a göre sıralanınca “9.500 ₺” en üstte, “120.000 ₺” aşağıda. Ölçüde ne olabilir?', o: ['Biçim dizesinde binlik ayırıcı var', 'Tablo önce Kategori’ye göre sıralanmış', 'Ölçü toplam satırında farklı hesaplanıyor', 'Ölçü metin döndürüyor'], a: 3, why: 'Metin, karakter karakter sıralanır: “9” “1”den büyüktür. Ölçünün sayı döndürmesini sağla, para birimini biçim dizesiyle göster.' }
+    { q: 'Tablo Net Satış’a göre sıralanınca “9.500 ₺” en üstte, “120.000 ₺” aşağıda. Ölçüde ne olabilir?', o: ['Biçim dizesinde binlik ayırıcı var', 'Tablo önce Kategori’ye göre sıralanmış', 'Ölçü toplam satırında farklı hesaplanıyor', 'Ölçü sayı yerine metin döndürüyor'], a: 3, why: 'Metin, karakter karakter sıralanır: “9” “1”den büyüktür. Ölçünün sayı döndürmesini sağla, para birimini biçim dizesiyle göster.' }
   ]
 },
 {
@@ -198,7 +198,7 @@ W.PBI_CONFUSED.push(
   body: 'Görsel hesaplama, görseldeki satırların sırasını bildiği için kümülatif ve fark gibi hesapları çok kısa yazar; ama tanım o görselde hapsolur ve başka rapor ya da Excel kullanıcısı onu göremez. Aynı hesap birden çok yerde gerekiyorsa model ölçüsüne taşı. Hızlı ölçülerin ürettiği kodun adları ve biçimi çoğu zaman ekip standartlarına uymaz; yeniden adlandır ve sadeleştir.',
   quiz: [
     { q: 'Bir analist yalnızca kendi matrisinde “önceki satıra göre fark” sütunu istiyor; bu tanım başka yerde kullanılmayacak. En hızlı doğru yol?', o: ['Hesaplama grubu', 'Model ölçüsü ve OFFSET', 'Görsel hesaplama', 'Hesaplanmış sütun'], a: 2, why: 'Hesap görselin kendi satır düzenine bağlı ve tek yerde kullanılacak; görsel hesaplama bunun için tasarlanmıştır. Model ölçüsü de olur ama gereksiz yere modeli büyütür.' },
-    { q: 'Görsel hesaplamayla yazılan “kümülatif marj” finans ekibinin Excel’e bağlı raporunda da lazım. Ne yapmalısın?', o: ['Görseli Excel’e kopyala', 'Excel’de formülle yeniden yaz', 'Model ölçüsüne taşı', 'Görsel hesaplamayı dışa aktar'], a: 2, why: 'Görsel hesaplama yalnızca o görselde yaşar; Excel ya da başka raporlar onu göremez. Paylaşılacak tanım modele taşınmalıdır.' }
+    { q: 'Görsel hesaplamayla yazılan “kümülatif marj” finans ekibinin Excel’e bağlı raporunda da lazım. Ne yapmalısın?', o: ['Görseli Excel’e kopyala', 'Formülü Excel’de tekrar kur', 'Model ölçüsüne taşı', 'Görsel hesaplamayı dışa aktar'], a: 2, why: 'Görsel hesaplama yalnızca o görselde yaşar; Excel ya da başka raporlar onu göremez. Paylaşılacak tanım modele taşınmalıdır.' }
   ]
 },
 {
@@ -275,8 +275,8 @@ W.PBI_CONFUSED.push(
   rule: 'Kurumsal modelde: kendi Tarih tablon + işaretle + otomatik tarih/saat kapalı. Otomatik tarih/saati yalnızca tek tablolu hızlı keşiflerde kullan.',
   body: 'İşaretli tarih tablosunda, tarih sütununa filtre koyan zaman zekâsı fonksiyonları (SAMEPERIODLASTYEAR gibi) tablonun diğer sütunlarındaki filtreleri de kendiliğinden kaldırır. Otomatik tarih/saat açıkken ise “Tarih” ve “Tarih Hiyerarşisi” diye iki farklı alan görünür ve ekipte hangi yılın kullanıldığı karışır.',
   quiz: [
-    { q: 'Modelde kendi Tarih tablon var; dosya beklenenden büyük ve alan listesinde her tarih sütununun altında hiyerarşi çıkıyor. Ne yaparsın?', o: ['Tarih tablosunu sil', 'Tarihleri metne çevir', 'Otomatik tarihi kapat', 'Hiyerarşileri gizle'], a: 2, why: 'Gizli takvim tabloları otomatik tarih/saat ayarından gelir. Kapatınca tablolar silinir, model küçülür; kendi Tarih tablon tek takvim olur.' },
-    { q: '“Tarih tablosu olarak işaretle” hata veriyor. En olası neden?', o: ['Tarih sütununda tekrar eden gün var', 'Tabloda Yıl sütunu bulunmuyor', 'Tablo DAX ile üretilmiş', 'Tablonun Satışlar ile ilişkisi kurulmamış'], a: 0, why: 'İşaretlenecek sütun benzersiz ve kesintisiz tarih değerleri içermelidir. DAX ile üretilmiş tablo da işaretlenebilir; Yıl sütunu şart değildir.' }
+    { q: 'Modelde kendi Tarih tablon var; dosya beklenenden büyük ve alan listesinde her tarih sütununun altında hiyerarşi çıkıyor. Ne yaparsın?', o: ['Tarih tablosunu sil', 'Tarihleri metne çevir', 'Her tarih sütunu için açılan otomatik tarihi kapat', 'Hiyerarşileri gizle'], a: 2, why: 'Gizli takvim tabloları otomatik tarih/saat ayarından gelir. Kapatınca tablolar silinir, model küçülür; kendi Tarih tablon tek takvim olur.' },
+    { q: '“Tarih tablosu olarak işaretle” hata veriyor. En olası neden?', o: ['Tarih sütununda tekrar eden gün var', 'Tabloda Yıl sütunu bulunmuyor', 'Tablo DAX ile üretilmiş', 'Satışlar ile ilişkisi kurulmamış'], a: 0, why: 'İşaretlenecek sütun benzersiz ve kesintisiz tarih değerleri içermelidir. DAX ile üretilmiş tablo da işaretlenebilir; Yıl sütunu şart değildir.' }
   ]
 },
 {
@@ -348,7 +348,7 @@ W.PBI_CONFUSED.push(
   body: 'Geliştirme ve üretim sunucusu arasındaki fark bir parametredir: sorgu aynı, yalnızca adres değişir. Her ayın Excel dosyasını aynı biçimde temizlemek ise bir fonksiyondur: “Fonksiyon oluştur” ile örnek sorguyu fonksiyona çevirir, sonra Sütun ekle → Özel fonksiyon çağır ile her dosyaya uygularsın. Klasör bağlayıcısının “Birleştir” düğmesi de arka planda tam olarak bunu yapar.',
   quiz: [
     { q: 'Aynı rapor test ve üretim veritabanına yayımlanacak; yalnızca sunucu adı farklı. Ne kullanırsın?', o: ['Özel fonksiyon', 'Başvuru sorgusu', 'Yinelenen sorgu', 'Parametre'], a: 3, why: 'Ortama göre değişen tek değer parametredir; Service’te anlam modeli ayarlarından ya da dağıtım işlem hattı kurallarıyla değiştirilebilir.' },
-    { q: '12 şubenin aynı biçimdeki Excel dosyasına aynı 9 temizlik adımı uygulanacak. En bakımlı yol?', o: ['Her şubeye ayrı sorgu', 'Özel fonksiyon', 'Parametre ve tek sorgu', 'DAX hesaplanmış tablo'], a: 1, why: 'Adımlar bir kez fonksiyonda yazılır, her dosyaya çağrılır. Bir adım değişince 12 sorguyu değil tek fonksiyonu güncellersin.' }
+    { q: '12 şubenin aynı biçimdeki Excel dosyasına aynı 9 temizlik adımı uygulanacak. En bakımlı yol?', o: ['Şube başına bir sorgu', 'Özel fonksiyon', 'Parametre ve tek sorgu', 'DAX hesaplanmış tablo'], a: 1, why: 'Adımlar bir kez fonksiyonda yazılır, her dosyaya çağrılır. Bir adım değişince 12 sorguyu değil tek fonksiyonu güncellersin.' }
   ]
 },
 {
@@ -422,7 +422,7 @@ W.PBI_CONFUSED.push(
   body: 'Yıl seçimi kullanıcı için ana kontroldür ve her sayfada aynı kalmalıdır: eşitlenmiş dilimleyici. “İptal edilen siparişler hariç” ise raporun tanımıdır; rapor düzeyi kilitli filtre olarak durur. Eşitleme grubu (Gelişmiş seçenekler) ile farklı görünümlü iki dilimleyici aynı seçimi paylaşabilir.',
   quiz: [
     { q: 'Kullanıcı ilk sayfada 2024’ü seçiyor, ikinci sayfaya geçince seçim kayboluyor. En doğru çözüm?', o: ['Her sayfaya yeni dilimleyici', 'Dilimleyicileri eşitle', 'Yer işaretiyle seçimi kaydet', 'Sayfa filtresine 2024 yaz'], a: 1, why: 'Dilimleyicileri eşitle, seçimi sayfalar arasında taşır. Sayfa filtresine sabit yıl yazmak kullanıcıdan kontrolü alır.' },
-    { q: 'Rapor yalnızca Türkiye satışlarını göstermeli ve kullanıcı bunu değiştirememeli. Ne yaparsın?', o: ['Tüm sayfalarda kilitli filtre', 'Eşitlenmiş ve gizlenmiş dilimleyici', 'Her görselde görsel düzeyi filtre', 'Varsayılan kişisel yer işareti'], a: 0, why: 'Raporun kapsamı rapor düzeyinde bir kez tanımlanır ve kilitlenir. Görsel düzeyinde tek tek filtre bakım yükü yaratır; yer işareti kullanıcı seçimiyle bozulabilir. Bu bir güvenlik değildir; veri gerçekten gizliyse RLS gerekir.' }
+    { q: 'Rapor yalnızca Türkiye satışlarını göstermeli ve kullanıcı bunu değiştirememeli. Ne yaparsın?', o: ['Rapor için kilitli, tüm sayfa filtresi', 'Eşitlenmiş ve gizlenmiş dilimleyici', 'Her görselde görsel düzeyi filtre', 'Varsayılan kişisel yer işareti'], a: 0, why: 'Raporun kapsamı rapor düzeyinde bir kez tanımlanır ve kilitlenir. Görsel düzeyinde tek tek filtre bakım yükü yaratır; yer işareti kullanıcı seçimiyle bozulabilir. Bu bir güvenlik değildir; veri gerçekten gizliyse RLS gerekir.' }
   ]
 },
 {
@@ -524,7 +524,7 @@ W.PBI_CONFUSED.push(
   body: 'Kişisel mod hızlı kurulur ve bu yüzden cazip görünür. Ancak kurulduğu bilgisayar uyku moduna geçince, kullanıcı şirketten ayrılınca ya da parolasını değiştirince yenileme durur. Standart modda veri kaynakları ağ geçidi üzerinde tanımlanır ve kimin kullanabileceği yönetilir; kümelemeyle bir sunucu düşse bile yenileme devam eder.',
   quiz: [
     { q: 'Şirket içindeki SQL Server’a DirectQuery ile bağlı rapor yayımlanacak. Hangisi gerekir?', o: ['Kişisel mod', 'Standart mod', 'Ağ geçidi gerekmez', 'Veri akışı Gen1'], a: 1, why: 'DirectQuery ve canlı bağlantıyı yalnızca standart mod ağ geçidi destekler. Kişisel mod yalnızca Import yenilemesi yapar.' },
-    { q: 'Ekibin ana raporu her pazartesi yenilenmiyor; ağ geçidi bir analistin dizüstü bilgisayarında kişisel modda. Kalıcı çözüm?', o: ['Sunucuya standart mod ağ geçidi kurmak', 'Dizüstünün uyku modunu kapatmak', 'Kişisel modu BI ekibinin hesabına taşımak', 'Yenilemeyi mesai saatine almak'], a: 0, why: 'Yenileme tek bir kişinin cihazına bağlı olmamalı. Sunucuya kurulan, yönetilen ve gerekirse kümelenen standart mod ağ geçidi sorunu kökünden çözer.' }
+    { q: 'Ekibin ana raporu her pazartesi yenilenmiyor; ağ geçidi bir analistin dizüstü bilgisayarında kişisel modda. Kalıcı çözüm?', o: ['Sunucuya herkes için standart mod ağ geçidi kurmak', 'Dizüstünün uyku modunu kapatmak', 'Kişisel modu BI ekibinin hesabına taşımak', 'Yenilemeyi mesai saatine almak'], a: 0, why: 'Yenileme tek bir kişinin cihazına bağlı olmamalı. Sunucuya kurulan, yönetilen ve gerekirse kümelenen standart mod ağ geçidi sorunu kökünden çözer.' }
   ]
 },
 {
@@ -787,7 +787,7 @@ C.push(
 { id: 'yenileme-turleri', area: 'Service', lesson: 'veri-yenileme', title: 'Veri yenileme / OneDrive yenilemesi / Kutucuk yenileme',
   items: [{ n: 'Veri yenileme', d: 'Kaynaktan Import modele veri alır. Zamanlanır. Günde 8 ya da 48.' }, { n: 'OneDrive yenilemesi', d: 'Modeli dosyayla eşitler; saatlik. Asıl kaynağa gitmez.' }, { n: 'Kutucuk yenileme', d: 'Pano kutucuğunu günceller. DirectQuery’de saatlik; Import’ta veriyle birlikte.' }],
   rule: '“Yenilendi” diyen kişiye hangisi diye sor. Gerçek tazelik için modeldeki son iş tarihine bak.',
-  quiz: [{ q: 'OneDrive’daki .pbix bağlı model her saat eşitleniyor, SQL’deki veri gelmiyor. Neden?', o: ['Eşitleme yalnız raporu günceller, modeli değil', 'Dosyayı eşitler, SQL’e yeniden sormaz', 'SQL kimlik bilgisi OneDrive’a aktarılmamış', 'Eşitleme için dosya önce kapatılmalı'], a: 1, why: 'OneDrive yenilemesi dosyayla eşitler. Dosyadaki veri eskiyse model de eskidir.' }, { q: 'DirectQuery’de pano kutucuğu rapordan 40 dakika eski. Normal mi?', o: ['Normal, saatlik', 'Hata, düzeltilmeli', 'Lisans sorunu', 'Filtre sorunu'], a: 0, why: 'Kutucuklar önbellekten gelir; DirectQuery’de yaklaşık saatte bir yenilenir.' }] },
+  quiz: [{ q: 'OneDrive’daki .pbix bağlı model her saat eşitleniyor, SQL’deki veri gelmiyor. Neden?', o: ['Eşitleme raporu günceller, modeli değil', 'Yalnızca dosyayı eşitler, SQL’e yeniden sormaz', 'SQL kimlik bilgisi OneDrive’a aktarılmamış', 'Eşitleme için dosya önce kapatılmalı'], a: 1, why: 'OneDrive yenilemesi dosyayla eşitler. Dosyadaki veri eskiyse model de eskidir.' }, { q: 'DirectQuery’de pano kutucuğu rapordan 40 dakika eski. Normal mi?', o: ['Normal, saatlik', 'Hata, düzeltilmeli', 'Lisans sorunu', 'Filtre sorunu'], a: 0, why: 'Kutucuklar önbellekten gelir; DirectQuery’de yaklaşık saatte bir yenilenir.' }] },
 { id: 'gateway-turleri', area: 'Service', lesson: 'gateway', title: 'Standart / Kişisel / VNet ağ geçidi',
   items: [{ n: 'Standart', d: 'Sürekli açık sunucu, çok kullanıcı, DirectQuery, canlı bağlantı, küme, Fabric.' }, { n: 'Kişisel', d: 'Tek kullanıcı, kullanıcı makinesi, Import yenileme, yalnız Power BI. Learn kaçınılmasını önerir.' }, { n: 'VNet', d: 'Özel sanal ağdaki kaynaklar için Microsoft yönetir, kurulum yok; kapasite ve ek ücret gerekir.' }],
   rule: 'Şirket içi üretim için standart ve küme; özel ağdaki Azure kaynağı için VNet; kişisel moddan önce dosyayı buluta taşımayı dene.',

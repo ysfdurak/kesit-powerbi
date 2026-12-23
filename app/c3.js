@@ -289,7 +289,7 @@ Yetkiler[Eposta] = USERPRINCIPALNAME()</pre>
 </ul>
 `,
   ex: [
-    { t: 'mc', q: 'Satış raporlarını 300 kişilik satış ekibine menülü ve sürümlü bir şekilde dağıtmanın en iyi yolu?', o: ['Herkese çalışma alanı Üye rolü vermek', 'Uygulama (app) yayımlamak', 'Web\'de yayımla', 'Rapor dosyasını e-postayla göndermek'], a: 1, why: 'Uygulamalar son kullanıcı dağıtımı içindir; düzenleme yetkisi vermez, kitleye göre içerik sunabilir.' },
+    { t: 'mc', q: 'Satış raporlarını 300 kişilik satış ekibine menülü ve sürümlü bir şekilde dağıtmanın en iyi yolu?', o: ['Herkese çalışma alanı Üye rolü vermek', 'Uygulama (app) yayımlamak', 'Rapora kısa bir bağlantı üretip grupla paylaşmak', 'Rapor dosyasını e-postayla göndermek'], a: 1, why: 'Uygulamalar son kullanıcı dağıtımı içindir; düzenleme yetkisi vermez, kitleye göre içerik sunabilir.' },
     { t: 'mc', q: '5 yıllık satış tablosunda her gece yalnızca son 3 günün değişebildiğini biliyorsun. Yenilemeyi hızlandırmak için?', o: ['Artımlı yenileme', 'DirectQuery\'ye geçmek', 'Daha sık tam yenileme', 'Ağ geçidini kaldırmak'], a: 0, why: 'Artımlı yenileme geçmiş bölümleri dokunmadan bırakır, yalnızca son bölümü yeniler.' },
     { t: 'mc', q: 'Hangisi kurumsal veriler için asla kullanılmamalıdır?', o: ['Uygulama', 'Web\'de yayımla', 'Teams\'e ekleme', 'Abonelik'], a: 1, why: 'Web\'de yayımla, bağlantıyı bilen herkesin kimlik doğrulaması olmadan raporu görmesini sağlar.' }
   ]

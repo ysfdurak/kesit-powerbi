@@ -136,8 +136,8 @@ ADDCOLUMNS(
   { t: 'mc',
     q: `Excel'den gelen, satır numarası olmayan bir "kampanya satışları" tablosunda <code>SUMX(Kampanya, [Kampanya Tutarı])</code> kaynak sistemdeki toplamdan %4 fazla çıkıyor. En olası neden ve çözüm hangisi?`,
     o: [
-      `Ölçü toplam satırında yanlış, ISINSCOPE ile toplamı gizlemek gerekir`,
-      `Tabloda ilişki yönü tek taraflı, çift yönlü yapmak gerekir`,
+      `Toplam satırı yanlış, ISINSCOPE ile gizlemek gerekir`,
+      `Kampanya anahtarı metin, sayıya çevirmek gerekir`,
       `Birebir aynı satırlar var, Power Query'de dizin sütunu eklenmeli`,
       `SUMX ondalıkları yuvarlıyor, ROUND ile sarmak gerekir`
     ], a: 2,
@@ -146,7 +146,7 @@ ADDCOLUMNS(
     q: `Kanal satırlı bir matriste <code>AVERAGEX(VALUES(Kategoriler[Kategori]), [Seçime Göre Pay %])</code> her satırda %14,29 yerine çok daha küçük değerler veriyor. Ne yaparsın?`,
     o: [
       `Ölçüyü SUMX ile yazıp sonucu kategori sayısına bölerim`,
-      `Kanalın satışını VAR'a alır, iteratörde ona bölerim`,
+      `Kanalın satışını VAR'a alıp her kategoriyi ona bölerim`,
       `ALLSELECTED() yerine ALL(Kategoriler) yazarım`,
       `Matristeki Kanal alanını dilimleyiciye taşırım`
     ], a: 1,
@@ -301,8 +301,8 @@ FILTER(CROSSJOIN(VALUES(Urunler[Urun]), VALUES(Satislar[Kanal])), ISBLANK([Net S
     q: `Bir ölçü <code>VAR Liste = VALUES(Urunler[Urun])</code> ile başlıyor, sonra <code>CALCULATE(COUNTROWS(Liste), Kategoriler[Kategori] = "Kitap")</code> döndürüyor. Kitap'ta 7 ürün olmasına rağmen 40 çıkıyor. Neden?`,
     o: [
       `CALCULATE içindeki koşul KEEPFILTERS olmadan uygulanmaz`,
-      `Değişken bir kez hesaplandı, sonra hiç değişmedi`,
-      `VALUES boş satırı da saydığı için liste büyümüş`,
+      `Değişken yalnızca bir kez, tanımlandığı yerde hesaplandı`,
+      `VALUES boş satırı da saydı, liste büyüdü`,
       `Kategoriler ile Urunler arasındaki ilişki pasif durumda`
     ], a: 1,
     why: `VAR tanımlandığı bağlamda bir kez hesaplanır; sonraki CALCULATE yalnızca yeni yazılan ifadeleri etkiler, değişkeni değiştirmez. KEEPFILTERS'ın burada etkisi yok. Boş satır en fazla 1 ekler, 33 değil. İlişki pasif olsaydı CALCULATE içinde VALUES yazıldığında da 40 çıkardı; oysa o yazım 7 verir.` },
@@ -310,7 +310,7 @@ FILTER(CROSSJOIN(VALUES(Urunler[Urun]), VALUES(Satislar[Kanal])), ISBLANK([Net S
     q: `"Önceki yıllar" listesini <code>SELECTCOLUMNS(VALUES(Tarih[Yil]), "Y", Tarih[Yil] - 1)</code> ile kurup CALCULATE'e filtre olarak verdin, ama sonuç değişmiyor. Ne yaparsın?`,
     o: [
       `Listeyi ADDCOLUMNS ile yeniden kurarım`,
-      `Listeyi TREATAS(..., Tarih[Yil]) ile sararım`,
+      `Listeyi soy için TREATAS(..., Tarih[Yil]) ile sararım`,
       `Listeyi bir VAR'a alıp sonra filtrede kullanırım`,
       `Listedeki değerleri VALUE ile sayıya çeviririm`
     ], a: 1,
@@ -806,10 +806,10 @@ RETURN COUNTROWS(INTERSECT(EXCEPT(Simdi, Onceki), Eski))`,
   { t: 'mc',
     q: `Pazarlama, Hediye–Kozmetik çifti için sipariş düzeyinde kaldıracı 2023'te 1,21 görüp "birlikte kampanya" planlıyor. Çift yalnızca 9 siparişte birlikte geçiyor. En iyi tavsiye hangisi?`,
     o: [
-      `Kaldıraç 1'den büyük olduğu için kampanyayı başlatmak`,
+      `Kaldıraç 1'i aştı, kampanyayı başlatmak`,
       `Kaldıracı müşteri düzeyine çevirip yeniden hesaplamak`,
-      `Önce destek eşiği koyup yeni veriyle doğrulamak`,
-      `Destek düşük olduğu için güven metriğini tek ölçüt yapmak`
+      `Önce destek eşiği koyup yeni ay verisiyle yeniden bakmak`,
+      `Destek düşük, güven metriğine geçmek`
     ], a: 2,
     why: `9 siparişlik bir çiftte kaldıraç rastgele oynar; nitekim 2024'te 0,87'ye düşüyor. Önce en az destek eşiği koyup sonucu yeni dönemde doğrulamak gerekir. Müşteri düzeyi farklı bir soruyu cevaplar. Güven tek başına, B'nin zaten yaygın olup olmadığını hesaba katmaz.` },
   { t: 'mc',
@@ -1096,7 +1096,7 @@ RETURN ROW("Bahar 2024", B24, "Bahar 2023", B23, "Değişim %", DIVIDE(B24 - B23
     q: `Bir raporda geçen yıl ölçüsü <code>CALCULATE([Net Satış], SAMEPERIODLASTYEAR(Satislar[Tarih]))</code> olarak yazılmış. Ay satırları boş, toplam satırı ise bir sayı gösteriyor. Ne yaparsın?`,
     o: [
       `Ölçüyü Tarih[Tarih] sütunuyla yeniden yazarım`,
-      `Satislar[Tarih] ile Tarih arasındaki ilişkiyi çift yönlü yaparım`,
+      `Satislar[Tarih] sütununu Ay düzeyine yuvarlarım`,
       `Toplam satırını ISINSCOPE ile gizlerim`,
       `SAMEPERIODLASTYEAR yerine DATEADD(..., -12, MONTH) yazarım`
     ], a: 0,
@@ -1261,7 +1261,7 @@ ADDCOLUMNS(
     q: `İK, altı temsilcinin verisiyle "kıdem ile satış arasında r = −0,24; kıdemli temsilciler daha az satıyor" sonucunu sunmak istiyor. Ne dersin?`,
     o: [
       `n = 6 ile bu r anlamlı değil; sonuç çıkarılamaz`,
-      `Negatif r olduğu için kıdemli temsilciler daha az satıyor`,
+      `Negatif r, kıdemlinin daha az sattığını gösterir`,
       `r'nin karesini alıp %6 etki olarak sunmak gerekir`,
       `Korelasyonu STDEV.P yerine STDEV.S ile hesaplamak gerekir`
     ], a: 0,
@@ -1272,7 +1272,7 @@ ADDCOLUMNS(
       `Anlamlı bulunduğu için Mart kampanyası Spor'da tekrarlanmalı`,
       `Matris bir kez daha, bu kez çeyrek bazında taranmalı`,
       `84 hücre taranınca tesadüfen birkaç anlamlı sonuç beklenir`,
-      `Spor'un payı küçük olduğu için sonuç önemsizdir`
+      `Spor'un payı küçük, sonuç önemsizdir`
     ], a: 2,
     why: `%5 düzeyinde 84 karşılaştırmada yalnızca tesadüfen yaklaşık 4 "anlamlı" sonuç beklenir. Hipotez veriye bakmadan önce konmalı ya da sonuç yeni veriyle doğrulanmalı. Çeyrek bazında yeniden taramak aynı hatayı tekrarlar. Payın küçüklüğü anlamlılık sorusuyla ilgili değildir.` }
 ] });
