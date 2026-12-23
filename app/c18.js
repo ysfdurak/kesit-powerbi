@@ -136,7 +136,7 @@ RETURN
       o: ['İade oranı %1,37 azaldı', 'İade oranı 1,37 puan azaldı', 'İade oranı %81,3 seviyesine indi', 'İade sayısı %18,8 azaldı'], a: 1,
       why: 'Fark 1,37 yüzde puandır; göreli değişim −%18,8’dir. “%1,37 azaldı” göreli değişim gibi okunur ve yanlıştır. Oran düştü diye iade sayısının aynı oranda düştüğü de söylenemez, çünkü satır sayısı da değişti.' },
     { t: 'mc', q: 'Bir yönetici “Hediye kategorisi %183 büyüdü, bütçeyi oraya kaydıralım” diyor. Analist olarak ilk ne söylersin?',
-      o: ['Hediye’nin büyümesi hedefin üstünde kaldığı için öneri yerinde', 'Taban küçük: ek satış yalnızca 3.670 ₺', 'Yüzdeler doğru değil, çünkü DIVIDE kullanılmamış', 'Büyüme oranları yalnızca medyanla hesaplanmalıdır'], a: 1,
+      o: ['Hediye’nin büyümesi hedefin üstünde kaldığı için öneri yerinde', 'Taban küçük: ek satış yalnızca 3.670 ₺', 'Yüzdeler doğru değil, çünkü DIVIDE kullanılmamış', 'Büyüme oranları medyanla hesaplanmalıdır'], a: 1,
       why: 'Küçük taban etkisi: Hediye’nin yüzdesi büyük ama ek satışı yalnızca 3.670 ₺; Elektronik’in 2024’teki eki 100.285 ₺. Kararı yüzdeye değil, mutlak katkıya ve potansiyele bakarak ver.' },
     { t: 'mc', q: 'A ekibi her iki müşteri grubunda B’den daha yüksek dönüşüm oranına sahip, ama toplam oranda B önde. En olası açıklama?',
       o: ['Hesapta bir hata var, böyle bir sonuç matematiksel olarak imkânsız', 'İki ekip farklı tarih tablosu kullanıyor', 'Ekiplerin müşteri karışımı farklı (Simpson paradoksu)', 'Toplam satırında DIVIDE yerine / kullanılmış'], a: 2,
@@ -382,7 +382,7 @@ RETURN
       o: ['Kurumsal BI', 'Gölge BI', 'Yönetilen self-servis', 'İş birimi liderliğinde self-servis'], a: 2,
       why: 'Veriyi merkezî ekip, raporu iş birimi sahipleniyor: yönetilen self-servis. Kurumsalda raporu da merkez yazar; iş birimi liderliğinde self-serviste veri de birimdedir.' },
     { t: 'mc', q: 'İki müdür aynı ay için farklı “net satış” rakamı getiriyor; her biri kendi raporundaki modeli kullanıyor. Kalıcı çözüm hangisi?',
-      o: ['Raporlara “rakamlar farklı olabilir” notu eklemek', 'Müdürlere ayrı çalışma alanları açmak', 'Raporları haftalık PDF olarak dağıtmak', 'Tek modeli sertifikalayıp raporları ona bağlamak'], a: 3,
+      o: ['Raporlara “rakamlar farklı olabilir” notu eklemek', 'Müdürlere ayrı çalışma alanları açmak', 'Raporları haftalık PDF olarak dağıtmak', 'Tek modeli sertifikalayıp her raporu ona bağlamak'], a: 3,
       why: 'Tek doğruluk kaynağı, sertifikalı ve paylaşılan bir anlam modelidir. Yol haritası, anlam modeli / rapor oranını bu tekrarın göstergesi olarak izlemeyi önerir.' },
     { t: 'mc', q: 'Bir rapor yazarı çalışma alanında yalnızca <b>Görüntüleyici</b> rolünde. Kullanım ölçümleri raporunu açamıyor. Neden?',
       o: ['En az Katkıda bulunan rolü gerekir', 'Rapor yalnız çalışma alanı yöneticisine açılır', 'Kullanım ölçümleri için kapasite gerekir', 'Raporun sahibi ölçümleri kendisiyle paylaşmalıdır'], a: 0,
@@ -521,10 +521,10 @@ CALCULATE(COUNTROWS(Satislar), ISBLANK(Satislar[KargoGun]), Satislar[Durum] = "T
       o: ['RLS rolleri “Farklı görüntüle” ile test edildi', 'Toplamlar kaynak sistemle mutabık', 'Yenileme hatası bir gruba bildiriliyor', 'Raporda en az on farklı görsel türü var'], a: 3,
       why: 'Görsel çeşitliliği bir kalite ölçütü değildir. Mutabakat, güvenlik testi ve yenileme bildirimi ise her projede olmalıdır.' },
     { t: 'mc', q: 'Satislar[KargoGun] sütununda 131 boş var; 121’i iptal, 10’u kargoda olan satır. Doğru yorum hangisi?',
-      o: ['131 satır hatalıdır, kaynağa düzeltme talebi açılmalı', 'Boşlar iş kuralına uygun, teslim edilenlerde boş yok', 'Boş satırlar silinmeli, yoksa ortalama bozulur', 'KargoGun sütunu güvenilmez, modelden çıkarılmalı'], a: 1,
+      o: ['131 satır hatalı, kaynağa düzeltme talebi açılmalı', 'Boşlar yalnızca iptal ve yoldaki siparişlerde', 'Boş satırlar silinmeli, yoksa ortalama bozulur', 'KargoGun sütunu güvenilmez, modelden çıkarılmalı'], a: 1,
       why: 'İptal edilen sipariş kargoya çıkmaz, kargodaki siparişin teslim süresi henüz bilinmez. Tamlık ölçüsünü iş kuralına göre tanımla: teslim edilmiş satırlarda boş olmamalı.' },
     { t: 'mc', q: 'Yeni pano canlıda. Eski “Bölge Satış v3” raporu 30 gündür açılmadı. İlk adım ne olmalı?',
-      o: ['Raporu ve anlam modelini silmek', 'Raporu yeni bir çalışma alanına taşımak', 'Sahibine ve kullanıcılara haber vermek', 'Raporu yeni panoyla birleştirmek'], a: 2,
+      o: ['Raporu ve anlam modelini silmek', 'Raporu arşiv çalışma alanına taşımak', 'Sahibine ve kullanıcılara haber vermek', 'Raporu yeni panoyla birleştirmek'], a: 2,
       why: 'Önce haber ver, sonra erişimi kaldır, sonra arşivle. Hemen silmek, modeli besleyen başka içerik varsa onları da bozabilir; önce etki analizine bakılır.' }
   ]
 });

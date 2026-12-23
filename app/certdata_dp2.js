@@ -67,7 +67,7 @@ W.PBI_CERTQ = (W.PBI_CERTQ || []).concat([
   o:['Ekibe çalışma alanında Görüntüleyici (Viewer) rolü vermek',
      'Ambarı ek izin seçmeden paylaşmak',
      'Ambarı SQL kullanarak tüm verileri oku (Read all data using SQL) seçeneğiyle paylaşmak',
-     'Ambarı Apache Spark ile tüm verileri oku (Read all data using Apache Spark) seçeneğiyle paylaşmak'], a:2,
+     'Ambarı “Spark ile tüm verileri oku” izniyle paylaşmak'], a:2,
   why:'Paylaşımdaki ReadData izni tüm tablo ve görünümleri salt okunur sorgulatır; `db_datareader` rolüne denktir ve Spark erişimi vermez. Ek izinsiz paylaşım yalnızca bağlanmaya (Read) izin verir. Görüntüleyici rolü çalışma alanındaki tüm öğeleri açar; ReadAll ise Spark ile dosya erişimi verir.' },
 { ex:'dp600', id:'dp-y09', k:YON, s:'dp-sg1', type:'multi',
   q:'Veri mühendisleri Operasyon çalışma alanında not defteri oluşturup lakehouse’a yeni tablolar yazabilmeli, ama çalışma alanına başka kişi ekleyememeli. Analistler ise kendi çalışma alanlarındaki not defterlerinden bu lakehouse’un verisini Spark ile okuyabilmeli; Operasyon’a üye olmamalı ve hiçbir şeyi değiştirememeli. En az ayrıcalık ilkesine göre hangi iki atamayı yaparsın? İki tane seç.',

@@ -90,7 +90,7 @@ add('gorsel-temel', {
       o: ['Uyarı için kartta hedef değeri tanımlanmalı', 'Uyarı yalnızca rapor sahibine açıktır', 'Uyarı için model DirectQuery olmalı', 'Uyarı yalnızca pano kutucuklarında kurulur'], a: 3,
       why: 'Veri uyarıları panodaki kart, KPI ve gösterge kutucuklarında kurulur. Kartı bir panoya sabitledikten sonra kutucuğun menüsünden uyarı eklenir.' },
     { t: 'mc', q: 'Bir rapor, yalnızca Pro lisanslarıyla çalışan paylaşılan bir çalışma alanında. Kullanıcılar Copilot bölmesini göremiyor. En olası sebep?',
-      o: ['Kullanıcılar raporu Okuma görünümünde açıyor olabilir', 'Çalışma alanı Fabric kapasitesinde değil', 'Modelde Soru-Cevap özelliği kapatılmış', 'Raporun dili İngilizceden farklı'], a: 1,
+      o: ['Kullanıcılar raporu Okuma görünümünde açıyor olabilir', 'Copilot için çalışma alanı kapasitede olmalı', 'Modelde Soru-Cevap özelliği kapatılmış', 'Raporun dili İngilizceden farklı'], a: 1,
       why: 'Copilot için çalışma alanının ücretli Fabric (F2+) ya da Premium (P1+) kapasitesinde olması ya da bir Fabric Copilot kapasitesi gerekir. Okuma görünümü engel değildir.' },
     { t: 'mc', q: 'Bir sütun grafiğine tıkladın; sayfadaki diğer grafikler süzülmek yerine soluklaştı ve seçilen kısım koyu kaldı. Bu davranış nedir?',
       o: ['Detaya inme', 'Odak görünümü', 'Çapraz vurgulama', 'Kalıcı filtre'], a: 2,

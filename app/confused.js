@@ -85,7 +85,7 @@ W.PBI_CONFUSED = [
     ['COUNTROWS(ALL(Kategori))', 'COUNTROWS(ALL(Urunler[Kategori]))']
   ] },
   quiz: [
-    { q: 'Görselde kategori listesinde “(Boş)” satırı çıktı. En olası sebep?', o: ['Kategori sütununda yazım farkları var', 'Satışlar’da tarihi boş satırlar var', 'Kategori tablosunda yinelenen satırlar var', 'Olguda, boyutta karşılığı olmayan anahtar var'], a: 3, why: 'Eşleşmeyen olgu satırları için motor boyut tarafına sanal bir boş satır ekler. Çözüm, eksik boyut kayıtlarını eklemek ya da anahtarı Power Query’de düzeltmektir.' },
+    { q: 'Görselde kategori listesinde “(Boş)” satırı çıktı. En olası sebep?', o: ['Kategori sütununda yazım farkları var', 'Satışlar’da tarihi boş satırlar var', 'Kategori tablosunda yinelenen satırlar var', 'Satışta, kategori tablosunda bulunmayan anahtar var'], a: 3, why: 'Eşleşmeyen olgu satırları için motor boyut tarafına sanal bir boş satır ekler. Çözüm, eksik boyut kayıtlarını eklemek ya da anahtarı Power Query’de düzeltmektir.' },
     { q: 'Eşleşmeyen satırlar varken hangisi bu sanal boş satırı içermez?', o: ['`VALUES(Urunler[Kategori])`', '`DISTINCT(Urunler[Kategori])`', '`ALL(Urunler[Kategori])`', '`ALLSELECTED(Urunler[Kategori])`'], a: 1, why: 'DISTINCT yalnızca sütunda gerçekten bulunan değerleri döndürür; VALUES ve ALL ilişkiden gelen sanal boş satırı da ekler.' },
     { q: 'Kategori satırlarının olduğu bir matriste `COUNTROWS(VALUES(Urunler[Kategori]))` her satırda kaç verir?', o: ['1', 'Kategori sayısı', 'O kategorideki ürün sayısı', 'Boş'], a: 0, why: 'VALUES o anki filtre bağlamındaki farklı değerleri döndürür; her satırda yalnızca bir kategori görünür. ALL kullansaydın her satırda tüm kategorilerin sayısı çıkardı.' }
   ]
@@ -251,7 +251,7 @@ W.PBI_CONFUSED = [
   ] },
   quiz: [
     { q: 'Müşterileri “Genç / Orta / Olgun” yaş grubuna ayırıp dilimleyicide kullanmak istiyorsun. Ne yazarsın?', o: ['Ölçü', 'Ölçü + alan parametresi', 'Hızlı ölçü', 'Hesaplanmış sütun'], a: 3, why: 'Dilimleyici ve eksen sabit değerlere ihtiyaç duyar; bunlar sütunlardır. Ölçü sonucu dilimleyiciye konamaz.' },
-    { q: 'Hesaplanmış sütun ne zaman yeniden hesaplanır?', o: ['Her görsel etkileşiminde', 'Dilimleyici değiştiğinde', 'Rapor her açıldığında', 'Yenilemede'], a: 3, why: 'Sütun değerleri yenileme sırasında hesaplanıp saklanır; filtrelere tepki vermez. Ölçüler ise her sorguda yeniden hesaplanır.' },
+    { q: 'Hesaplanmış sütun ne zaman yeniden hesaplanır?', o: ['Görsel etkileşimlerinde', 'Dilimleyici değiştiğinde', 'Rapor her açıldığında', 'Yenilemede'], a: 3, why: 'Sütun değerleri yenileme sırasında hesaplanıp saklanır; filtrelere tepki vermez. Ölçüler ise her sorguda yeniden hesaplanır.' },
     { q: 'Kâr marjı % için en iyi yaklaşım?', o: ['Sütun: satır marjı, görselde Ortalama', 'Ölçü: `[Brüt Kâr] - [Net Satış]`', 'Sütun: satır marjı, görselde Toplam', 'Ölçü: `DIVIDE([Brüt Kâr], [Net Satış])`'], a: 3, why: 'Oran, toplanmış pay ve paydanın oranı olmalıdır; ölçü her bağlamda bunu doğru hesaplar. Satır marjlarının ortalaması küçük satırlara gereğinden fazla ağırlık verir.' }
   ]
 },
@@ -322,7 +322,7 @@ W.PBI_CONFUSED = [
   ],
   rule: 'Varsayılan Import; veri çok büyük ya da gerçek zamana yakın olmalıysa DirectQuery; Fabric lakehouse/warehouse üzerinde büyük veri için Direct Lake. Bileşik modelde DirectQuery olgusuna bağlanan boyutları Çift yap.',
   quiz: [
-    { q: 'Direct Lake yenilemesinde ne olur?', o: ['Tüm veri yeniden kopyalanır', 'Sorgular kaynağa SQL olarak gönderilir', 'Yalnızca meta veri güncellenir', 'Power Query adımları yeniden çalışır'], a: 2, why: 'Direct Lake yenilemesi “framing”dir: modeldeki tablolar en son Delta sürümünün dosyalarına yönlendirilir; veri kopyalanmaz.' },
+    { q: 'Direct Lake yenilemesinde ne olur?', o: ['Tüm veri tekrar kopyalanır', 'Sorgular kaynağa SQL olarak gönderilir', 'Yalnızca meta veri yeniden okunur', 'Power Query adımları yeniden çalışır'], a: 2, why: 'Direct Lake yenilemesi “framing”dir: modeldeki tablolar en son Delta sürümünün dosyalarına yönlendirilir; veri kopyalanmaz.' },
     { q: 'Bileşik modelde Satislar DirectQuery, Urunler Import. Ürün dilimleyicili sorgular yavaş. İlk öneri?', o: ['Satislar’ı Çift yap', 'İlişkiyi çift yönlü yap', 'Urunler’i Çift yap', 'Urunler’i DirectQuery yap'], a: 2, why: 'Boyutu Çift yapınca DirectQuery olguyla birlikte sorgulandığında kaynaktan, tek başına sorgulandığında önbellekten yanıt verebilir; DirectQuery ile Import arasındaki zayıf ilişki sorunu da kalkar.' },
     { q: 'Hangi tablo depolama modu değişikliği Desktop’ta tek yönlüdür?', o: ['Import → DirectQuery', 'DirectQuery → Import', 'Çift → DirectQuery', 'Import → Çift'], a: 1, why: 'Microsoft Learn’e göre depolama modu çoğu tabloda yalnızca DirectQuery (veya OneLake üzerinde Direct Lake) olarak oluşturulanlarda değiştirilebilir ve Import’a geçiş geri alınamaz. Import tablosu sonradan DirectQuery’ye çevrilemez.' }
   ]
@@ -354,7 +354,7 @@ W.PBI_CONFUSED = [
   rule: 'Ortak temizlik adımlarını tek yerde tutup ondan birden çok tablo türeteceksen Başvuru; aynı adımlarla başlayıp tamamen farklı bir yöne gidecek bağımsız bir sorgu istiyorsan Çoğalt.',
   body: 'Tipik kalıp: ham satış sorgusunu temizle, yüklemeyi kapat (Yüklemeyi etkinleştir işaretini kaldır), sonra ondan Başvuru ile olgu ve boyut sorguları türet.',
   quiz: [
-    { q: 'Temel sorguya yeni bir temizlik adımı ekledin; türetilen sorguların hepsinin bunu alması gerekiyor. Türetilenler nasıl oluşturulmalıydı?', o: ['Çoğalt ile', 'Kopyala/yapıştır ile', 'Birleştirme ile', 'Başvuru ile'], a: 3, why: 'Başvuru, orijinalin sonucuna bağlıdır; orijinaldeki her adım türetilen sorgulara da yansır. Çoğaltılan sorgular adımların o anki kopyasıdır.' },
+    { q: 'Temel sorguya yeni bir temizlik adımı ekledin; türetilen sorguların hepsinin bunu alması gerekiyor. Türetilenler nasıl oluşturulmalıydı?', o: ['Çoğalt ile', 'Kopyala/yapıştır ile', 'Birleştirme ile', 'Her türetilen sorgu için başvuru ile'], a: 3, why: 'Başvuru, orijinalin sonucuna bağlıdır; orijinaldeki her adım türetilen sorgulara da yansır. Çoğaltılan sorgular adımların o anki kopyasıdır.' },
     { q: 'Temel sorgunun yüklemesini kapattın (Yüklemeyi etkinleştir işareti kaldırıldı). Ondan Başvuru ile türetilen sorgu ne olur?', o: ['Boş tablo döndürür', 'Hata verir', 'Çalışır', 'Çoğaltılmış sorguya dönüşür'], a: 2, why: 'Yüklemeyi kapatmak yalnızca o sorgunun modele tablo olarak gelmesini engeller; sorgu yine çalışır ve başvuran sorgulara sonucunu verir. Ara sorguları modelden saklamanın standart yolu budur.' },
     { q: 'Çoğalt’ın Başvuru’ya göre avantajı?', o: ['Kaynağa yalnız bir kez gidilir', 'Temizlik adımları tek yerde kalır', 'Sorgular birbirinden bağımsızdır', 'İkinci sorgu modele yüklenmez'], a: 2, why: 'Çoğaltılan sorgu kendi adımlarına sahiptir; orijinali değiştirmek onu bozmaz. Bedeli, ortak adımların iki yerde bakım gerektirmesidir.' }
   ]
@@ -388,7 +388,7 @@ W.PBI_CONFUSED = [
   quiz: [
     { q: 'Müşteri adına sağ tıklayıp o müşterinin sipariş listesini gösteren ayrı sayfaya gitmek için ne kurulur?', o: ['Alt düzeye inme', 'Araç ipucu (tooltip) sayfası', 'Yer işareti', 'Detaylandırma sayfası'], a: 3, why: 'Detaylandırma, hedef sayfanın Detaylandırma alanına konan alanla çalışır; kaynak görselden gelen değer o sayfayı filtreler.' },
     { q: 'Alt düzeye inme hangi koşulda kullanılabilir?', o: ['Görselde hiyerarşi varsa', 'Rapor yayımlandıysa', 'Detaylandırma sayfası varsa', 'Ölçü kullanılıyorsa'], a: 0, why: 'Alt düzeye inme, görselin ekseninde (veya satırlarında) birden çok düzeyli alan olmasını gerektirir; tarih hiyerarşisi bunun tipik örneğidir.' },
-    { q: 'Detaylandırma sayfasında “Tüm filtreleri koru” (Keep all filters) açık olduğunda ne olur?', o: ['Diğer filtreler de gelir', 'Hedef sayfa filtrelenmez', 'Dilimleyiciler eşitlenir', 'Yer işaretleri sıfırlanır'], a: 0, why: 'Bu seçenek açıkken yalnızca tıklanan değer değil, kaynak görseldeki tüm filtre bağlamı da hedef sayfaya aktarılır.' }
+    { q: 'Detaylandırma sayfasında “Tüm filtreleri koru” (Keep all filters) açık olduğunda ne olur?', o: ['Diğer görsellerden gelen filtreler de korunur', 'Hedef sayfa filtrelenmez', 'Dilimleyiciler eşitlenir', 'Yer işaretleri sıfırlanır'], a: 0, why: 'Bu seçenek açıkken yalnızca tıklanan değer değil, kaynak görseldeki tüm filtre bağlamı da hedef sayfaya aktarılır.' }
   ]
 },
 {
