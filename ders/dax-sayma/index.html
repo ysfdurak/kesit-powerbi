@@ -19,15 +19,15 @@ COUNTROWS(Satislar)</pre>
 <p>COUNTROWS bir tablo alır, sütun değil. Excel'den gelenler COUNT(Satislar[SatirNo]) yazmaya alışkındır; sonuç çoğu zaman aynıdır ama niyeti COUNTROWS daha açık söyler ve boş hücreden etkilenmez.</p>
 
 <h2>Benzersiz saymak</h2>
-<p>Bir müşterinin üç siparişi varsa “müşteri sayısı” onu bir kez saymalıdır. <code>DISTINCTCOUNT</code> bunu yapar. Bir görselde kategori satırları ile toplam satırını karşılaştırın: kategori satırlarındaki müşteri sayılarını toplarsanız genel toplamdan büyük çıkar, çünkü aynı müşteri birçok kategoriden almıştır. Bu bir hata değildir; benzersiz sayımlar <b>toplanmaz</b>.</p>
+<p>Bir müşterinin üç siparişi varsa “müşteri sayısı” onu bir kez saymalıdır. <code>DISTINCTCOUNT</code> bunu yapar. Bir görselde kategori satırları ile toplam satırını karşılaştır: kategori satırlarındaki müşteri sayılarını toplarsan genel toplamdan büyük çıkar, çünkü aynı müşteri birçok kategoriden almıştır. Bu bir hata değildir; benzersiz sayımlar <b>toplanmaz</b>.</p>
 <pre class="dax">Alışveriş Yapan Müşteri =
 DISTINCTCOUNT(Satislar[MusteriNo])</pre>
 
 <h2>Boş, sıfır ve COALESCE</h2>
-<p>Bir kategori bir yıl hiç satılmadıysa ölçü <b>BLANK</b> döner ve görsel o satırı gizler. Bu genellikle istenen davranıştır. Ama bir tabloda “0” görmek istiyorsanız <code>COALESCE([Ölçü], 0)</code> kullanırsınız: ilk boş olmayan değeri döndürür. Dikkat: her satıra 0 yazdırmak, hiç ilişkisi olmayan kombinasyonları da (ör. hiç satılmamış ürün × her gün) görünür yapar ve görseli şişirir.</p>
+<p>Bir kategori bir yıl hiç satılmadıysa ölçü <b>BLANK</b> döner ve görsel o satırı gizler. Bu genellikle istenen davranıştır. Ama bir tabloda “0” görmek istiyorsan <code>COALESCE([Ölçü], 0)</code> kullanırsın: ilk boş olmayan değeri döndürür. Dikkat: her satıra 0 yazdırmak, hiç ilişkisi olmayan kombinasyonları da (ör. hiç satılmamış ürün × her gün) görünür yapar ve görseli şişirir.</p>
 <pre class="dax">İade Satırı (0'lı) =
 COALESCE(CALCULATE(COUNTROWS(Satislar), Satislar[Durum] = "İade"), 0)</pre>
-<div class="tip"><b>Ortalama ve DIVIDE</b>Ortalama sepet = net satış / sipariş sayısı. Bölmeyi her zaman <code>DIVIDE</code> ile yapın: sipariş yoksa hata yerine boş döner.</div>
+<div class="tip"><b>Ortalama ve DIVIDE</b>Ortalama sepet = net satış / sipariş sayısı. Bölmeyi her zaman <code>DIVIDE</code> ile yap: sipariş yoksa hata yerine boş döner.</div>
 </article>
 <div class="st-c"><a class="st-p" href="../../#ders-dax-sayma/1">Alıştırmalara geç (8)</a></div>
 <nav class="st-n" aria-label="Ders sırası"><a href="../toplama/">← Toplama fonksiyonları ve DIVIDE</a><a href="../dax-kosul/">Koşullar: IF, AND/OR, SWITCH ve SWITCH(TRUE()) ile sınıflar →</a></nav></main>

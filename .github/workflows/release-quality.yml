@@ -29,6 +29,7 @@ jobs:
       - run: node tools/csp-ozet.mjs index.html # satır içi betik değiştiyse CSP özeti de yenilenmiş mi (eskiyse uygulama açılmaz)
       - run: node tests/newdata.cjs
       - run: node tests/vaka-depo.cjs
+      - run: node tests/govde.cjs # ders metinleri dizinle eşleşiyor mu, İngilizce turdaki sayılar içerikle aynı mı (24 Aralık 2026)
       - run: node tests/ortak-sozluk.cjs # beş Kesit'te aynı düğme ve ileti adları (karar 19 Aralık 2026)
       - name: Verify recovery layer from published bundle
         run: |

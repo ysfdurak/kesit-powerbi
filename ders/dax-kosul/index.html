@@ -11,21 +11,21 @@
 <p><code>IF(koşul, doğruysa, yanlışsa)</code> Excel'deki EĞER ile aynı mantıktadır. Fark: DAX'ta koşul çoğu zaman bir <b>ölçünün</b> sonucudur ve her görsel hücresinde ayrı hesaplanır.</p>
 <pre class="dax">Satış Durumu =
 IF([Net Satış] >= 100000, "Güçlü", "Zayıf")</pre>
-<p>Üçüncü bağımsız değişkeni yazmazsanız yanlış durumda <b>BLANK</b> döner; görselde o satır görünmeyebilir.</p>
+<p>Üçüncü bağımsız değişkeni yazmazsan yanlış durumda <b>BLANK</b> döner; görselde o satır görünmeyebilir.</p>
 
 <h2>Birden çok koşul: && ve ||</h2>
-<p>“Ve” için <code>&&</code>, “veya” için <code>||</code> kullanın. <code>AND(a, b)</code> ve <code>OR(a, b)</code> işlevleri de vardır ama yalnız iki bağımsız değişken alır; üç koşulda iç içe yazmak gerekir. <code>NOT</code> bir koşulu tersine çevirir.</p>
+<p>“Ve” için <code>&&</code>, “veya” için <code>||</code> kullan. <code>AND(a, b)</code> ve <code>OR(a, b)</code> işlevleri de vardır ama yalnız iki bağımsız değişken alır; üç koşulda iç içe yazmak gerekir. <code>NOT</code> bir koşulu tersine çevirir.</p>
 <pre class="dax">Hedefte ve Kârlı =
 IF([Hedef Gerçekleşme %] >= 1 && [Kâr Marjı %] >= 0.3, "Evet", "Hayır")</pre>
 
 <h2>SWITCH: çok yol</h2>
-<p>Bir değeri birçok seçenekle karşılaştırırken iç içe IF yerine <code>SWITCH</code> okunurdur. Aralık (eşik) sınıfları için kalıp <code>SWITCH(TRUE(), koşul1, sonuç1, koşul2, sonuç2, varsayılan)</code>'dır: ilk doğru koşulun sonucu döner. Koşulları <b>büyükten küçüğe</b> sıralayın; yoksa her değer ilk geniş koşula takılır.</p>
+<p>Bir değeri birçok seçenekle karşılaştırırken iç içe IF yerine <code>SWITCH</code> okunurdur. Aralık (eşik) sınıfları için kalıp <code>SWITCH(TRUE(), koşul1, sonuç1, koşul2, sonuç2, varsayılan)</code>'dır: ilk doğru koşulun sonucu döner. Koşulları <b>büyükten küçüğe</b> sırala; yoksa her değer ilk geniş koşula takılır.</p>
 <pre class="dax">Performans Sınıfı =
 SWITCH(TRUE(),
   [Kâr Marjı %] >= 0.40, "A",
   [Kâr Marjı %] >= 0.30, "B",
   "C")</pre>
-<h2>Boş ve sıfır karşılaştırması</h2><p>DAX'ta BLANK bir karşılaştırmada 0 gibi davranır: <code>BLANK() &lt; 1</code> DOĞRU'dur. Bu yüzden hiç satışı olmayan bir satırda <code>IF([Net Satış] &lt; 1000, "Düşük")</code> “Düşük” yazar. Boşu ayrı ele almak istiyorsanız önce <code>ISBLANK([Net Satış])</code> ile sınayın. Koşullu ölçüyü yazdıktan sonra hem dolu hem boş bir satırda deneyin.</p>
+<h2>Boş ve sıfır karşılaştırması</h2><p>DAX'ta BLANK bir karşılaştırmada 0 gibi davranır: <code>BLANK() &lt; 1</code> DOĞRU'dur. Bu yüzden hiç satışı olmayan bir satırda <code>IF([Net Satış] &lt; 1000, "Düşük")</code> “Düşük” yazar. Boşu ayrı ele almak istiyorsan önce <code>ISBLANK([Net Satış])</code> ile sına. Koşullu ölçüyü yazdıktan sonra hem dolu hem boş bir satırda dene.</p>
 <div class="warn"><b>Metin ölçüsü ve toplam</b>Metin döndüren ölçüler toplam satırında da hesaplanır: toplamın sınıfı, satırların sınıflarının “toplamı” değildir. Gerekirse toplamda boş döndürmek için HASONEVALUE kullanılır (Seçime göre çalışan hesaplar dersi).</div>
 </article>
 <div class="st-c"><a class="st-p" href="../../#ders-dax-kosul/1">Alıştırmalara geç (7)</a></div>
