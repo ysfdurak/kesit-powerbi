@@ -171,6 +171,8 @@ const NAV = [
 ];
 const NAVFOOT = [['profile', 'İlerlemem', 'user'], ['hakkinda', 'Hakkında', 'bulb']];
 const NAVFLAT = NAV.flatMap(g => g[1]).concat(NAVFOOT);
+/* Grup kapalıyken de görünen iki araç: en çok kullanılanlar (KPB-04) */
+const SABIT = ['studio', 'pq'];
 const TABNAV = [['home', 'Power BI', 'home'], ['mypath', 'Yolum', 'path'], ['curr', 'Dersler', 'book'], ['pratik', 'Pratik', 'gym'], ['more', 'Menü', 'more']];
 /* Telefon menüsündeki tek cümlelik amaçlar */
 const NAVSUB = { home: 'Sıradaki dersin ve hedefin', paths: 'Role ya da sınava göre sıralı dersler', curr: 'Bütün dersler, seviyeye göre', review: 'Bugün tekrar edeceğin alıştırmalar', test: 'Bildiğin seviyeyi atla', pratik: 'Dersten bağımsız görevler', arena: 'Puanlı problemler ve oyunlar', sinav: 'PL-300, DP-600 ve seviye denemeleri', studio: 'Ölçü ve sorgu yaz, sonucu gör', pq: 'Kirli tabloyu adım adım temizle', lab: 'Uzun DAX kalıpları, satır satır', dash: 'Çok sayfalı raporlar ve yapılışları', iv: 'Soru bankası ve canlı DAX provası', projeler: 'Portföyüne koyacağın projeler', sertifika: 'Tamamlama belgelerin', veriler: 'CSV paketleri ve bilinen sınırlar', hatalar: 'Sık hatalar, karıştırılanlar, püf noktaları', formulas: 'Söz dizimi ve çalışan örnek', menus: 'Şerit ve bölme komutları, iki dilde', visuals: 'Görselleştirmeler bölmesi benzetimi', model: 'Tablolar, ilişkiler, veri indirme', dict: 'Power BI terimleri', profile: 'İlerleme, yedek ve tema', hakkinda: 'Proje, motor sınırları, gizlilik' };
@@ -245,6 +247,18 @@ function checkLessonDone(l) { const ex = l.ex || []; if (ex.length && ex.every((
 
 /* ---------- Kabuk ---------- */
 const VIEWS = {};
+/* Ders metinleri ve alıştırmaları yayın paketinde konu konu iner (govde/<seviye-konu>.js, build/govde.cjs). Dizinde her dersin
+   başlığı, süresi ve alıştırma türleri vardır; l._g inmemiş gövdenin adıdır. Kaynak sürümünde _g yoktur, her şey yüklüdür. */
+const GOVDE_P = {};
+window.PBI_GOVDE = (g, obj) => { Object.keys(obj).forEach(id => { const l = LMAP[id]; if (l) { Object.assign(l, obj[id]); delete l._g; } }); };
+const govdesiz = ls => [...new Set(ls.map(l => l && l._g).filter(Boolean))];
+function govdeYukle(gs) {
+  return Promise.all(gs.map(g => GOVDE_P[g] = GOVDE_P[g] || new Promise((ok, no) => {
+    const s = document.createElement('script'); s.charset = 'utf-8'; s.src = 'govde/' + g + '.js?v=' + ((window.PBI_GOVDE_SURUM || {})[g] || '');
+    const hata = () => { delete GOVDE_P[g]; s.remove(); no(new Error('govde ' + g)); };
+    s.onload = () => LESSONS.some(l => l._g === g) ? hata() : ok(); s.onerror = hata; document.head.appendChild(s);
+  })));
+}
 function view(name, def) { VIEWS[name] = def; }
 /* Yayın paketinde mülakat ve sık hatalar bölümleri açılıştan sonra yüklenir (kesit-ek.js); o sırada bu adres istenirse kısa bir bekleme ekranı. */
 view('ekbekle', { render: () => '<div class="wrap"><div class="panel empty" role="status" style="padding:24px"><p class="muted" style="margin:0">Bölüm yükleniyor…</p></div></div>', hash: 'ekbekle' });
@@ -258,7 +272,7 @@ function renderNav() {
   const cur = S.section === 'cap' ? 'projeler' : parentOf(S.view);
   P.navc = P.navc || {};
   const btn = ([v, t, i]) => '<button data-go="' + v + '" aria-current="' + (cur === v) + '">' + ic(i) + t + '</button>';
-  $('#nav').innerHTML = NAV.map(([g, items]) => { const shut = !items.some(x => x[0] === cur) && (g in P.navc ? P.navc[g] : true); /* bulunduğun grup açık, diğerleri sen açana kadar kapalı */ return '<button class="navgrp" data-navg="' + g + '" aria-expanded="' + !shut + '">' + g + ic('chev', 2.4) + '</button>' + (shut ? '' : items.map(btn).join('')); }).join('') + '<div class="navfoot">' + NAVFOOT.map(btn).join('') + '</div>' + familyLinks();
+  $('#nav').innerHTML = NAV.map(([g, items]) => { const shut = !items.some(x => x[0] === cur) && (g in P.navc ? P.navc[g] : true); /* bulunduğun grup açık, diğerleri sen açana kadar kapalı */ return '<button class="navgrp" data-navg="' + g + '" aria-expanded="' + !shut + '">' + g + ic('chev', 2.4) + '</button>' + (shut ? items.filter(x => SABIT.includes(x[0])) : items).map(btn).join(''); }).join('') + '<div class="navfoot">' + NAVFOOT.map(btn).join('') + '</div>' + familyLinks();
   const goalP = goalPath();
   const onMine = cur === 'paths' && (!goalP || (S.view === 'path' && S.id === goalP));
   const inTab = TABNAV.some(n => n[0] === cur) || onMine;
@@ -360,6 +374,13 @@ function render() {
     let d = VIEWS[S.view];
     if (!d && window.PBI_EK && !window.PBI_EK.hazir) { d = VIEWS.ekbekle; const want = S.view; window.PBI_EK.then(() => { if (S.view === want) render(); }, () => {}); }
     d = d || VIEWS.home;
+    /* Görünümün ihtiyaç duyduğu ders gövdeleri inmediyse önce onlar; inince aynı görünüm yeniden çizilir */
+    const eksik = d.dersler ? govdesiz(d.dersler(S.id)) : [];
+    if (eksik.length) {
+      const ist = S; main.innerHTML = '<div class="wrap" data-govde><div class="panel empty" role="status" style="padding:24px"><p class="muted" style="margin:0">' + (S.view === 'lesson' ? 'Ders' : 'Sorular') + ' yükleniyor…</p></div></div>';
+      govdeYukle(eksik).then(() => { if (S === ist) { render(); revealPathSection(); } }, () => { if (S === ist) main.innerHTML = '<div class="wrap"><div class="panel empty" role="alert" style="padding:24px"><h2>Bu bölüm yüklenemedi</h2><p>Bağlantını kontrol edip yeniden dene. İlerlemen kayıtlı.</p><div class="row"><button class="btn pri" data-act="govde-yeniden">Yeniden dene</button><button class="btn" data-go="home">Ana sayfa</button></div></div></div>'; });
+      return;
+    }
     yerlestir(main, d.render(S.id));
     enhance(main);
     if (d.mount) d.mount(S.id);
@@ -920,7 +941,7 @@ view('home', { render: viewHome, hash: '' });
 view('paths', { render: viewPaths, hash: 'patikalar' });
 view('path', { render: id => viewPath(id), hash: 'patika' });
 view('curr', { render: viewCurr, hash: 'dersler' });
-view('lesson', { render: viewLesson, mount: mountLesson, hash: 'ders' });
+view('lesson', { render: viewLesson, mount: mountLesson, hash: 'ders', dersler: id => [LMAP[id]] });
 view('model', { render: viewModel, mount: mountModel, hash: 'model' });
 view('studio', { render: viewStudio, mount: mountStudio, hash: 'studyo' });
 view('formulas', { render: viewFormulas, hash: 'formuller' });
@@ -982,6 +1003,7 @@ document.addEventListener('click', ev => {
   if (act === 'test-clear') { P.placement = null; save(); toast('Atlama kaldırıldı: dersler yine sırayla önerilir.'); render(); return; }
   if (act === 'reset-ask') { $('#resetBox').innerHTML = '<span class="muted" style="font-size:.85rem">Tüm ilerleme, XP ve kayıtlı ölçüler silinecek.</span><button class="btn sm" data-act="reset-yes">Evet, sıfırla</button><button class="btn sm ghost" data-act="reset-no">Vazgeç</button>'; return; }
   if (act === 'reset-yes') { Object.keys(P).forEach(k => delete P[k]); Object.assign(P, FRESH(), { sifirlandi: Date.now() }); save(); toast('İlerleme sıfırlandı'); render(); return; }
+  if (act === 'govde-yeniden') { render(); return; }
   if (act === 'reset-no') { render(); return; }
 });
 document.addEventListener('keydown', ev => {
@@ -990,7 +1012,12 @@ document.addEventListener('keydown', ev => {
 });
 document.addEventListener('keydown', ev => { if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.matches('[data-tbl]:not(button)')) { ev.preventDefault(); ev.target.dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
 document.addEventListener('input', ev => {
-  if (ev.target.id === 'currQ') { currFilter.q = ev.target.value; $('#currList').innerHTML = currList(); }
+  if (ev.target.id === 'currQ') {
+    currFilter.q = ev.target.value; $('#currList').innerHTML = currList();
+    /* Arama ders metnine de bakar: metinler inmediyse iner ve liste tamamlanır */
+    const eksik = currFilter.q.trim().length > 1 ? govdesiz(LESSONS) : [];
+    if (eksik.length) govdeYukle(eksik).catch(() => {}).then(() => { const k = $('#currList'); if (k && S.view === 'curr') k.innerHTML = currList(); });
+  }
   if (ev.target.id === 'fQ') { fq.q = ev.target.value; fq.all = false; $('#fList').innerHTML = fList(); enhance($('#fList')); }
   if (ev.target.id === 'dQ') { dq = ev.target.value; $('#dList').innerHTML = dList(); }
 });
@@ -1036,6 +1063,9 @@ function start() {
   window.addEventListener('hashchange', followHash);
   let rz = null; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { const d = VIEWS[S.view]; if (d && d.resize) d.resize(); }, 250); });
   fromHash(); writeOzet(); render(); revealPathSection();
+  /* Sıradaki ders, tıklanınca beklemesin diye açılıştan sonra alınır */
+  const onceden = () => setTimeout(() => { const l = P.last && LMAP[P.last] ? LMAP[P.last] : LESSONS[0], n = nextLesson(goalPath()); govdeYukle(govdesiz([l, n])).catch(() => {}); }, 1500);
+  if (document.readyState === 'complete') onceden(); else window.addEventListener('load', onceden);
 }
-window.PBI_CORE = { copyText, mergePilot, pilotSummary, hasProgress, startedIn, tipsTabs, nextOpen: firstOpen, isSkipped, skippedLv, goalPath, SITE, REPO_URL, sureDk, dkAralik, saatAralik, setStep, views: VIEWS, daxErrHTML, sanitize, replaceProgress, KEY, storeOk: () => STORE_OK, lessonRow, PMAP, PATHS, noteWrong, trackRv, RV_GAPS, addDaysYmd, solvedLesson: solved, nextBtn, FRESH, exView, exMount, curX, optOrder, hintsOf, exKey, streak, today, ymd, renderStats, lessonState, pct, myLevel, X, V, MODEL, $, esc, hl, enhance, go, render, view, P, save, toast, addXP, measureSet, fmtOf, guessFmt, LIB, LIBMAP, LEVELS, LVI, lvBadge, lvName, LESSONS, LMAP, ic, head, guide, spanW, mainW, bindMarks, openInStudio, daxBlock, daxDeps, resultTable, parseCol, fmtVal, start, state: () => S };
+window.PBI_CORE = { navflat: NAVFLAT, navsub: NAVSUB, govdesiz, govdeYukle, copyText, mergePilot, pilotSummary, hasProgress, startedIn, tipsTabs, nextOpen: firstOpen, isSkipped, skippedLv, goalPath, SITE, REPO_URL, sureDk, dkAralik, saatAralik, setStep, views: VIEWS, daxErrHTML, sanitize, replaceProgress, KEY, storeOk: () => STORE_OK, lessonRow, PMAP, PATHS, noteWrong, trackRv, RV_GAPS, addDaysYmd, solvedLesson: solved, nextBtn, FRESH, exView, exMount, curX, optOrder, hintsOf, exKey, streak, today, ymd, renderStats, lessonState, pct, myLevel, X, V, MODEL, $, esc, hl, enhance, go, render, view, P, save, toast, addXP, measureSet, fmtOf, guessFmt, LIB, LIBMAP, LEVELS, LVI, lvBadge, lvName, LESSONS, LMAP, ic, head, guide, spanW, mainW, bindMarks, openInStudio, daxBlock, daxDeps, resultTable, parseCol, fmtVal, start, state: () => S };
 })();
