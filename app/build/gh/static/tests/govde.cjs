@@ -4,7 +4,7 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),cryp
 const root=path.resolve(process.argv[2]||path.join(__dirname,'..'));
 function yukle(){
  const W={console};W.window=W;vm.createContext(W);
- const skip=f=>/^(ortak-gezinme|app|pq|gv|gorevkagidi|practice|examui|arena|guides|career|sync|portfolio|bilinen-sinirlar|vdata|ara|pages)\.js$/.test(f);
+ const skip=f=>/^(ortak-gezinme|kesit-kayit|kesit-tekrar|app|pq|gv|gorevkagidi|practice|examui|arena|guides|career|sync|portfolio|bilinen-sinirlar|vdata|ara|pages)\.js$/.test(f);
  const b=fs.readFileSync(root+'/kesit.js','utf8').split(/\/\* ===== ([^\n]+) ===== \*\//);
  for(let i=1;i<b.length;i+=2)if(b[i]!=='recovery.js'&&!skip(b[i]))vm.runInContext(b[i+1],W,{filename:b[i]});
  return W;

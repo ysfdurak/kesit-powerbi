@@ -14,8 +14,8 @@ function panel() {
 const APP_ID = 'kesit-powerbi', APP_VER = 3;
 async function exportProgress() {
   const name = 'kesit-powerbi-ilerleme-' + C.today() + '.json', data = JSON.stringify({ app: APP_ID, v: APP_VER, date: C.today(), data: P }, null, 1);
-  if (window.PBI_CAREER && window.PBI_CAREER.saveFile) return window.PBI_CAREER.saveFile(name, data);
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' })); a.download = name; a.click();
+  if (window.PBI_CAREER && window.PBI_CAREER.saveFile) { if (await window.PBI_CAREER.saveFile(name, data)) C.KAYIT.yedekAlindi(); return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' })); a.download = name; a.click(); C.KAYIT.yedekAlindi();
 }
 /* Önce doğrula: başka uygulamanın ya da bozuk bir dosyanın hiçbir alanı ilerlemeye dokunmaz */
 function parseBackup(text) {
@@ -54,6 +54,8 @@ function merge(a, b) {
     if (Array.isArray(x) && Array.isArray(y)) { const seen = new Set(x.map(v => JSON.stringify(v))); y.forEach(v => { const s = JSON.stringify(v); if (!seen.has(s)) { seen.add(s); x.push(v); } }); return; }
     if (isObj(x) && isObj(y)) { Object.keys(y).forEach(j => { const p = x[j], q = y[j]; if (p === undefined || p === null || p === false || p === '') x[j] = q; else if (typeof p === 'number' && typeof q === 'number') x[j] = Math.max(p, q); else if (isObj(p) && isObj(q)) x[j] = Object.assign({}, q, p); }); } });
   if (pilot) out.pilot = pilot;
+  /* Tekrar: son tekrarı yeni olan kazanır; yoksa açık kalan sekme öbüründe yapılmış tekrarı geri alıyordu */
+  if (isObj((a || {}).rv) && isObj(b.rv)) out.rv = KESIT_TEKRAR.birlestir(a.rv, b.rv);
   out._ts = Date.now(); return out;
 }
 /* ---- bulut ---- */
