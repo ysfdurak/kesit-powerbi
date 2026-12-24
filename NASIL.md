@@ -44,7 +44,8 @@ sh build/ghpack.sh           # GitHub Pages paketi → scratchpad/gh/kesit-power
 ```
 
 - **Yeni bir JS dosyası** eklenirse `build/build.sh` içindeki `for f in …` listesine doğru sıraya yaz. Sıra önemli: veri → motor → içerik → `roles.js` → `yollar.js` → `denetim.js` → `app.js` → modüller → `pages.js`. Ders sırası ve yol içerikleri yalnız `yollar.js`'te değiştirilir.
-- **`ghpack.sh`**: bütün betikleri tek `kesit.js` dosyasında birleştirir, `build/gh/config.js` (dolu yapılandırma), `build/gh/static/` (simgeler, manifest, `sw.js`, `og.png`, yerel yazı tipleri) ve lisans/rehber dosyalarını ekler, `build/ghhead.py` ile Google Fonts yerine yerel yazı tiplerini ve paylaşım etiketlerini koyar, `build/readme.js` ile README'yi sayılardan üretir.
+- **Ders metinleri** pakette `govde/<seviye-konu>.js` dosyalarına ayrılır (`build/govde.cjs`); `build/govde-denetim.cjs` kaynakla aynı mı diye karşılaştırır. `c*.js`, `x_*.js`, `deep.js` dersler ve ders sırası dışında bir şey tanımlayamaz (derleme durur). Ders metnini kullanan yeni görünüm `view(ad, { …, dersler: () => [ders…] })` yazar.
+- **`ghpack.sh`**: kalan betikleri tek `kesit.js` dosyasında birleştirir, `build/gh/config.js` (dolu yapılandırma), `build/gh/static/` (simgeler, manifest, `sw.js`, `og.png`, yerel yazı tipleri) ve lisans/rehber dosyalarını ekler, `build/ghhead.py` ile Google Fonts yerine yerel yazı tiplerini ve paylaşım etiketlerini koyar, `build/readme.js` ile README'yi sayılardan üretir.
 - **Sosyal görsel** (`og.png`) ve simgeler: `scratchpad/og/og.html` + `scratchpad/icons.js` (8799 portunda `scratchpad/og` sunulurken çalıştır).
 
 ### Vaka veri setleri

@@ -41,16 +41,19 @@ const seriesOf = ex => (window.PBI_SERIES || []).filter(s => s.ex === ex).map(s 
 const examPool = ex => certPool(ex).filter(q => q.cls === 'sinav');
 const practicePool = (ex, pid) => certPool(ex).filter(q => q.cls !== 'duzelt').concat(pathMC(pid || ex));
 const CP = window.PBI_CODEPOOL || [], IV = window.PBI_INTERVIEW || [];
+/* Ders sorularını da alan havuzlar istenince kurulur: ders gövdeleri açılışta inmemiştir (start önce onları ister) */
+const HAVUZ = {};
+function havuz(id, kur) { if (HAVUZ[id]) return HAVUZ[id]; const q = kur(); if (!C.govdesiz(C.LESSONS).length) HAVUZ[id] = q; return q; }
 const EXAMS = [
-  { id: 'sv-a', fam: 'seviye', short: 'Temel', name: 'Seviye bitirme sınavı: Temel', desc: 'Arayüz, veri alma, Power Query temelleri, model ve ilk ölçüler.', qs: lessonMC(['temel']).concat(testMC(['temel'])), n: 20, min: 25, pass: 70 },
-  { id: 'sv-b', fam: 'seviye', short: 'Orta', name: 'Seviye bitirme sınavı: Orta', desc: 'Bağlam, CALCULATE, zaman zekâsı, pay ve sıralama, etkileşim ve hikâye.', qs: lessonMC(['orta']).concat(testMC(['orta'])), n: 20, min: 25, pass: 70 },
-  { id: 'sv-c', fam: 'seviye', short: 'İleri', name: 'Seviye bitirme sınavı: İleri', desc: 'Bağlam geçişi, tablo ve pencere fonksiyonları, performans, güvenlik, kurumsal model.', qs: lessonMC(['ileri']).concat(testMC(['ileri'])), n: 20, min: 30, pass: 70 },
+  { id: 'sv-a', fam: 'seviye', short: 'Temel', name: 'Seviye bitirme sınavı: Temel', desc: 'Arayüz, veri alma, Power Query temelleri, model ve ilk ölçüler.', get qs() { return havuz(this.id, () => lessonMC(['temel']).concat(testMC(['temel']))); }, n: 20, min: 25, pass: 70 },
+  { id: 'sv-b', fam: 'seviye', short: 'Orta', name: 'Seviye bitirme sınavı: Orta', desc: 'Bağlam, CALCULATE, zaman zekâsı, pay ve sıralama, etkileşim ve hikâye.', get qs() { return havuz(this.id, () => lessonMC(['orta']).concat(testMC(['orta']))); }, n: 20, min: 25, pass: 70 },
+  { id: 'sv-c', fam: 'seviye', short: 'İleri', name: 'Seviye bitirme sınavı: İleri', desc: 'Bağlam geçişi, tablo ve pencere fonksiyonları, performans, güvenlik, kurumsal model.', get qs() { return havuz(this.id, () => lessonMC(['ileri']).concat(testMC(['ileri']))); }, n: 20, min: 30, pass: 70 },
   { id: 'pl300', fam: 'sertifika', cert: 'pl300', short: 'PL-300', name: 'PL-300 tam deneme', desc: 'Sınava girenlerin anlattığı düzende 50 soru, 100 dakika: ana bölüm, “aynı senaryo, farklı çözüm” evet/hayır serisi ve sonda vaka çalışması. Bölüm bitince geri dönülmez. Yalnızca sınav tarzındaki sorular.', qs: examPool('pl300'), n: 50, min: 100, pass: 70, layout: ['main', 'series', 'case'], path: 'pl300' },
   { id: 'pl300k', fam: 'sertifika', cert: 'pl300', short: 'PL-300', name: 'PL-300 kısa deneme', desc: 'Sınav tarzındaki sorulardan 20 soru, 40 dakika; vaka ve seri yok. Hızlı durum tespiti.', qs: examPool('pl300'), n: 20, min: 40, pass: 70, path: 'pl300' },
   { id: 'dp600', fam: 'sertifika', cert: 'dp600', short: 'DP-600', name: 'DP-600 tam deneme', desc: 'Sınava girenlerin anlattığı düzende: başta geri dönülemeyen vaka, ana bölüm (T-SQL ağırlıklı, KQL ve DAX okuma), sonda evet/hayır serisi. 50 soru, 100 dakika. Alan dağılımı soru havuzuna göre yaklaşık uygulanır.', qs: examPool('dp600'), n: 50, min: 100, pass: 70, layout: ['case', 'main', 'series'], path: 'dp600' },
   { id: 'dp600k', fam: 'sertifika', cert: 'dp600', short: 'DP-600', name: 'DP-600 kısa deneme', desc: 'Sınav tarzındaki sorulardan 20 soru, 40 dakika; vaka ve seri yok.', qs: examPool('dp600'), n: 20, min: 40, pass: 70, path: 'dp600' },
-  { id: 'pl300a', fam: 'certprac', cert: 'pl300', practice: true, short: 'PL-300', name: 'PL-300 konu alıştırması', desc: 'Süresiz; her sorudan sonra doğru cevap ve açıklama. Sınav tarzında olmayan ama öğretici sertifika soruları ve PL-300 yolundaki ders soruları da burada.', qs: practicePool('pl300'), n: 20, min: 0, pass: 70 },
-  { id: 'dp600a', fam: 'certprac', cert: 'dp600', practice: true, short: 'DP-600', name: 'DP-600 konu alıştırması', desc: 'Süresiz; her sorudan sonra açıklama. Sınav tarzında olmayan sertifika soruları ve DP-600 yolundaki ders soruları dahil.', qs: practicePool('dp600'), n: 20, min: 0, pass: 70 },
+  { id: 'pl300a', fam: 'certprac', cert: 'pl300', practice: true, short: 'PL-300', name: 'PL-300 konu alıştırması', desc: 'Süresiz; her sorudan sonra doğru cevap ve açıklama. Sınav tarzında olmayan ama öğretici sertifika soruları ve PL-300 yolundaki ders soruları da burada.', get qs() { return havuz(this.id, () => practicePool('pl300')); }, n: 20, min: 0, pass: 70 },
+  { id: 'dp600a', fam: 'certprac', cert: 'dp600', practice: true, short: 'DP-600', name: 'DP-600 konu alıştırması', desc: 'Süresiz; her sorudan sonra açıklama. Sınav tarzında olmayan sertifika soruları ve DP-600 yolundaki ders soruları dahil.', get qs() { return havuz(this.id, () => practicePool('dp600')); }, n: 20, min: 0, pass: 70 },
   { id: 'kod-a', fam: 'kod', kind: 'code', short: 'Kodlama: Temel', name: 'DAX kodlama sınavı: temel', desc: '4 ölçü, 25 dakika. Toplama, CALCULATE ile basit filtre, DIVIDE.', tasks: CP.filter(t => t.L === 'temel'), n: 4, min: 25, pass: 75 },
   { id: 'kod-b', fam: 'kod', kind: 'code', short: 'Kodlama: Orta', name: 'DAX kodlama sınavı: orta', desc: '4 ölçü, 35 dakika. Pay, sıralama, zaman zekâsı, metin döndüren ölçüler.', tasks: CP.filter(t => t.L === 'orta'), n: 4, min: 35, pass: 75 },
   { id: 'kod-c', fam: 'kod', kind: 'code', short: 'Kodlama: İleri', name: 'DAX kodlama sınavı: ileri', desc: '3 ölçü ya da sorgu, 45 dakika. Bağlam geçişi, tablo değişkenleri, kümeler.', tasks: CP.filter(t => t.L === 'ileri'), n: 3, min: 45, pass: 66 },
@@ -94,6 +97,9 @@ function pickCert(e) {
 function start(id) {
   const e = EXMAP[id] || (id.startsWith('mad:') ? skillExam(id.slice(4)) : null); if (!e) return;
   if (e.kind !== 'code' && !e.qs.length) { C.toast('Bu madde için henüz soru yok'); return; }
+  /* Ders soruları karışan sınavda önce ders gövdeleri iner; soru havuzu boş metinle kurulmaz */
+  const eksik = e.kind !== 'code' && (e.fam === 'seviye' || EXMAP[id] && isPrac(e)) ? C.govdesiz(C.LESSONS) : [];
+  if (eksik.length) { C.toast('Sorular yükleniyor…'); C.govdeYukle(eksik).then(() => start(id), () => C.toast('Sorular yüklenemedi; bağlantını kontrol edip yeniden dene.')); return; }
   const now = Date.now();
   if (e.kind === 'code') { const tasks = shuffle(e.tasks).slice(0, Math.min(e.n, e.tasks.length)); EX = { id, def: e, kind: 'code', tasks, ok: tasks.map(() => false), tries: tasks.map(() => 0), cur: 0, run: now.toString(36), start: now, end: now + e.min * 60000, done: false }; }
   else {

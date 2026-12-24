@@ -44,7 +44,7 @@ flowchart LR
     GK[gorevkagidi.js] --> A
   end
   A -->|build.sh| IX[index.html]
-  IX -->|ghpack.sh| GH[main dalı<br/>kesit.js + kesit-ek.js]
+  IX -->|ghpack.sh| GH[main dalı<br/>kesit.js + govde/ + kesit-ek.js]
   GH --> CF[Cloudflare Workers<br/>kesit.ysfdurak.com/powerbi]
   D -->|calisma.js| ZIP[veri/anadolu-market-calisma.zip<br/>PBIP]
 ```
@@ -164,7 +164,7 @@ Uygulama sunucusu yok. İki dal, iki iş:
 |---|---|---|
 | Düzeltme `kaynak`'ta var, sitede yok | Yayın kopyası PR'ı açılmamış | `ghpack.sh`, sonra `main`'e PR |
 | CI "test edilen dosyadan farklı" diyor | Dosya değişti, mühür yenilenmedi | `release-manifest.json` › `files` özetini güncelle |
-| `ghpack.sh` "JS paketi … aşıyor" deyip duruyor | Açılış paketi 5,1 MB ya da sıkıştırılmış 1,56 MB sınırını geçti | Bağımsız bir bölümü `EK=` listesine al (§14.3) |
+| `ghpack.sh` "JS paketi … aşıyor" deyip duruyor | Açılış paketi 3,1 MB ya da sıkıştırılmış 0,92 MB sınırını geçti | Bağımsız bir bölümü `EK=` listesine al (§14.3) |
 | Uygulama bomboş, konsolda CSP uyarısı | Satır içi betik değişti, özeti eski | `main`'de `node tools/csp-ozet.mjs index.html` |
 | Yeni ders hiçbir yolda görünmüyor | `yollar.js` aşaması o dersi kapsamıyor | `node tests/yolval.js` |
 | Bir sorgu saniyeler sürüyor | Büyük tabloda satır satır bağlam geçişi (Pedal İzmir) | Ölçüyü değişkenle (`VAR`) yeniden yaz |
@@ -185,7 +185,7 @@ Node doğrulayıcıları `tests/` klasöründedir (NASIL.md › Testler). 24 Ara
 
 CI her PR'da bunların bir bölümünü, tarayıcı ön testini ve ekran testini koşar (`progress-quality.yml`).
 
-**Ölçülmüş sayılar.** Açılış paketi 4,67 MB, sıkıştırılmış 1,43 MB (sınır 5,1 / 1,56 MB); açılıştan sonra gelen bölüm 0,5 MB. Desktop karşılaştırması 6 tur: 1.112 ölçü ve 237 sorgu, 187 vaka ölçüsü, 207 Power Query sorgusu. Yük testi yok: hesap tarayıcıda, sunucu yalnız dosya veriyor.
+**Ölçülmüş sayılar.** Açılış paketi 2,58 MB, sıkıştırılmış 0,79 MB (24 Aralık 2026 öncesi 4,67 / 1,43 MB; sınır 3,1 / 0,92 MB); ders metinleri 30 ayrı dosyada (§14.5), açılıştan sonra gelen bölüm 0,5 MB. Desktop karşılaştırması 6 tur: 1.112 ölçü ve 237 sorgu, 187 vaka ölçüsü, 207 Power Query sorgusu. Yük testi yok: hesap tarayıcıda, sunucu yalnız dosya veriyor.
 
 Kasım turunun örneklem testi:
 
@@ -206,7 +206,7 @@ Kasım turunun örneklem testi:
 - Görsel alıştırması grafik biçimlendirmesini (renk, başlık, eksen) denetlemez; yalnız görselin taşıdığı veriyi denetler.
 - 17 derste 3'ten az uygulamalı görev kaldı: tarayıcıda gerçeği yapılamayan Service konuları (çalışma alanı, paylaşım, yorum, kullanım izleme) ve iki görevli Fabric dersleri. Bunlara arayüz taklidi eklenmedi.
 - Çalışma paketinde ham tablolar yok; Power Query temizliği için vaka paketleri kullanılır.
-- **İngilizce turda eski sayı:** `en-tour.js` hâlâ "158 lessons, 1,438 exercises" diyor; içerikte 161 ve 1.459 var. README içerikten üretiliyor, bu dosya elle yazılmış. Düzeltilecek; sayı testi de eklenmeli.
+- **Arama yalnız Türkçe:** kutu başlık, özet, DAX fonksiyonu ve sözlük terimi arar; ders metninin içi Dersler sayfasındaki kutudan aranır. Örnek raporlar ve pratik görevleri genel aramada yok.
 - Sınır değeri: sorudaki "500 ve üstü" gibi koşulda `>` yazan ölçünün yakalanıp yakalanmadığı ayrıca ölçülmedi. **Burada bir test daha yapalım:** Kesit Excel'de aynı deneme 8 görevde açık buldu.
 - **Şöyle daha iyi olur:** görev kâğıdı .md yerine doğrudan PBIP içine bir "Görevler" sayfası (metin kutularıyla) olarak da gömülebilir; Desktop'ta tek dosyadan çalışılır.
 
@@ -270,6 +270,7 @@ Kasım turunun örneklem testi:
 
 | Tarih | Değişiklik |
 |---|---|
+| 2026-12-24 | Kalan bulgular: ders metinleri ayrı dosyalarda (§14.5), Ctrl+K araması ve menüde açık duran iki araç (KPB-04), İngilizce turdaki sayılar içerikten, rapor grafiklerinde kesilen eksen etiketi (24 raporun 11'i), `c29.js`'te "siz" kipi |
 | 2026-12-24 | Belge `docs/PROJE.md` oldu ve bugünkü koda göre güncellendi: sayılar, veri modeli dersi, filtre bağlamı turu, denetim kademeleri, değiştirme haritası, sorun giderme, zor sorular, sözlük. Aynı gün: ortak gezinme |
 | 2026-12-22 / 23 | Şıklar yedi turda yeniden yazıldı, kör çözücü denetimi CI'da; dolu depoda yedek uyarısı |
 | 2026-12-18 / 19 | İki sekmede ilerleme kaybı, geri alınamaz "Baştan başla", toplamsız alıştırmada yanlış gizli test düzeldi; Fabric Apps dersi |
@@ -332,6 +333,30 @@ Ders: bunları teknik testler değil, görevle gezinti buldu (gvval ve tarayıc�
 - Fabric: yük sonrası mutabakat, artımlı yük filigranı, gümüş katman kalite kuralı, PySpark/T-SQL sonucunu anlam modelinde doğrulama, gider tablolarını yıldız şemaya bağlama.
 - Kariyer: Projeler (geciken proje, bütçe kullanımı) ve Talepler (ilk yanıt süresi) üzerinde ölçü.
 - İlk taslakta sonucu 0 ya da boş çıkan üç görev (eşleşmeyen satır, tekrar eden anahtar, tekrar eden olay) değiştirildi: sabit cevabı tahmin edilebilen görev öğretmez. Teslim tarihi kuralında boş tarihin karşılaştırmada en küçük sayılması tuzağı görev metnine yazıldı.
+
+### 14.5 Ders metinleri ayrı dosyalarda (`app/build/govde.cjs`, 24 Aralık 2026)
+
+**Sorun.** Uygulama açılırken 161 dersin bütün metni ve alıştırması iniyordu; kullanıcı ise bir ders açıyor. Bir harf değişince de 4,7 MB yeniden iniyordu.
+
+**Depodaki karşılığı.** Siparişte tek ürün var ama bütün raf rampaya taşınıyor. Artık rampada yalnız raf listesi duruyor; ürün istendiğinde gidip alınıyor.
+
+| Parça | İçinde ne var | Ne zaman iner |
+|---|---|---|
+| `kesit.js` | motor, veri, arayüz, araçlar ve **ders dizini** (başlık, özet, süre, alıştırma türleri) | açılışta |
+| `govde/orta-dax-kaliplari.js` gibi 30 dosya | o seviye ve konudaki derslerin metni ve alıştırmaları | ders açılınca; sıradaki ders önceden |
+| `kesit-ek.js` | mülakat, sık hatalar | açılıştan sonra |
+
+**İçeride ne oluyor?** Derleme bütün ders dosyalarını çalıştırır, son hâllerini konu konu yazar ve yerlerine dizini koyar. Ekranda `render()` görünümün `dersler` işlevine sorar: "hangi derslerin metni lazım?" Eksik varsa "Ders yükleniyor…" yazar, indirir, aynı ekranı yeniden çizer. İnmezse nedeni ve "Yeniden dene" düğmesi çıkar.
+
+**Neden kaynak dosyalar değişmedi?** Ders yazan kişi `c12.js`'i eskisi gibi düzenler; bölme yalnız pakette olur. Kaynak sürümünde (`app/index.html`) her şey açılışta yüklüdür.
+
+**Yanlış / doğru.** Yanlış: dosyayı bölüp "çalışıyor gibi" demek. Doğru: `build/govde-denetim.cjs` parçaları birleştirip 161 dersi kaynakla alan alan karşılaştırır, fark varsa paket çıkmaz. `main` dalında `tests/govde.cjs` eksik ya da eski dosyayı yakalar.
+
+**Bedeli.** İlk kez açılan konuda kısa bir bekleme var. Yeni bir ekran ders metnini kullanacaksa `view(...)` tanımına `dersler: () => […]` yazılmalı; yazılmazsa soru metni boş görünür. Çevrimdışı kullanım bozulmasın diye metinler açılıştan sonra arka planda da alınır; telefonda veri tasarrufu açıksa alınmaz.
+
+**Mülakat sorusu:** "Açılışı nasıl hızlandırdın?" Önce ölçtüm: paketin sıkıştırılmış hâlinin yarısına yakını ders metniydi ve ilk ekranda hiçbiri kullanılmıyordu. Metni ayırdım, 1,43 MB 0,79 MB'a indi; eşdeğerliği denetimle kanıtladım.
+
+<details><summary>Kendin dene: hatayı bilerek yap</summary>Paket klasöründe `govde/temel-baslangic.js` içinde bir harf değiştir ve `node tests/govde.cjs` çalıştır. "sürüm eski" demeli. Geri al.</details>
 
 ## Ortak gezinme (24 Aralık 2026)
 

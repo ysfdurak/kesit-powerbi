@@ -22,15 +22,15 @@ COUNTROWS(Satislar)</pre>
 <p>COUNTROWS bir tablo alır, sütun değil. Excel'den gelenler COUNT(Satislar[SatirNo]) yazmaya alışkındır; sonuç çoğu zaman aynıdır ama niyeti COUNTROWS daha açık söyler ve boş hücreden etkilenmez.</p>
 
 <h2>Benzersiz saymak</h2>
-<p>Bir müşterinin üç siparişi varsa “müşteri sayısı” onu bir kez saymalıdır. <code>DISTINCTCOUNT</code> bunu yapar. Bir görselde kategori satırları ile toplam satırını karşılaştırın: kategori satırlarındaki müşteri sayılarını toplarsanız genel toplamdan büyük çıkar, çünkü aynı müşteri birçok kategoriden almıştır. Bu bir hata değildir; benzersiz sayımlar <b>toplanmaz</b>.</p>
+<p>Bir müşterinin üç siparişi varsa “müşteri sayısı” onu bir kez saymalıdır. <code>DISTINCTCOUNT</code> bunu yapar. Bir görselde kategori satırları ile toplam satırını karşılaştır: kategori satırlarındaki müşteri sayılarını toplarsan genel toplamdan büyük çıkar, çünkü aynı müşteri birçok kategoriden almıştır. Bu bir hata değildir; benzersiz sayımlar <b>toplanmaz</b>.</p>
 <pre class="dax">Alışveriş Yapan Müşteri =
 DISTINCTCOUNT(Satislar[MusteriNo])</pre>
 
 <h2>Boş, sıfır ve COALESCE</h2>
-<p>Bir kategori bir yıl hiç satılmadıysa ölçü <b>BLANK</b> döner ve görsel o satırı gizler. Bu genellikle istenen davranıştır. Ama bir tabloda “0” görmek istiyorsanız <code>COALESCE([Ölçü], 0)</code> kullanırsınız: ilk boş olmayan değeri döndürür. Dikkat: her satıra 0 yazdırmak, hiç ilişkisi olmayan kombinasyonları da (ör. hiç satılmamış ürün × her gün) görünür yapar ve görseli şişirir.</p>
+<p>Bir kategori bir yıl hiç satılmadıysa ölçü <b>BLANK</b> döner ve görsel o satırı gizler. Bu genellikle istenen davranıştır. Ama bir tabloda “0” görmek istiyorsan <code>COALESCE([Ölçü], 0)</code> kullanırsın: ilk boş olmayan değeri döndürür. Dikkat: her satıra 0 yazdırmak, hiç ilişkisi olmayan kombinasyonları da (ör. hiç satılmamış ürün × her gün) görünür yapar ve görseli şişirir.</p>
 <pre class="dax">İade Satırı (0'lı) =
 COALESCE(CALCULATE(COUNTROWS(Satislar), Satislar[Durum] = "İade"), 0)</pre>
-<div class="tip"><b>Ortalama ve DIVIDE</b>Ortalama sepet = net satış / sipariş sayısı. Bölmeyi her zaman <code>DIVIDE</code> ile yapın: sipariş yoksa hata yerine boş döner.</div>
+<div class="tip"><b>Ortalama ve DIVIDE</b>Ortalama sepet = net satış / sipariş sayısı. Bölmeyi her zaman <code>DIVIDE</code> ile yap: sipariş yoksa hata yerine boş döner.</div>
 `,
   ex: [
     { t: 'dax', name: 'Satır Sayısı', q: '<b>Satır Sayısı</b>: Satislar tablosundaki satır (sipariş kalemi) sayısı.', sol: 'COUNTROWS(Satislar)', hint: 'COUNTROWS bir tablo alır.' },
@@ -40,7 +40,7 @@ COALESCE(CALCULATE(COUNTROWS(Satislar), Satislar[Durum] = "İade"), 0)</pre>
     { t: 'dax', name: 'İade Satırı (0lı)', q: '<b>İade Satırı (0lı)</b>: durumu "İade" olan satır sayısı; hiç iade yoksa boş yerine 0 dönsün.', sol: 'COALESCE(CALCULATE(COUNTROWS(Satislar), Satislar[Durum] = "İade"), 0)', hint: 'CALCULATE ile Durum = "İade" filtresi, dışında COALESCE(…, 0).' },
     { t: 'dax', name: 'Sepet Ortalaması', q: '<b>Sepet Ortalaması</b>: [Net Satış] bölü [Sipariş Sayısı]; sıfıra bölme hatası vermesin.', sol: 'DIVIDE([Net Satış], [Sipariş Sayısı])', hint: 'DIVIDE(pay, payda)' },
     { t: 'dax', name: 'Sipariş Başına Kalem', q: '<b>Sipariş Başına Kalem</b>: iptal edilmemiş satırların sayısı bölü [Sipariş Sayısı] (bir siparişte ortalama kaç ürün satırı var?).', sol: 'DIVIDE(CALCULATE(COUNTROWS(Satislar), Satislar[Durum] <> "İptal"), [Sipariş Sayısı])', hint: '[Sipariş Sayısı] iptalleri dışarıda bırakır; payda da aynı kuralla saymalı.' },
-    { t: 'mc', q: 'Kategori satırlarındaki <b>müşteri sayılarını</b> elle topladınız; sonuç genel toplamdan büyük. Neden?', o: ['Aynı sipariş birden çok müşteri için sayılır', 'Aynı müşteri genel toplamda iki kez sayılır', 'Aynı müşteri birden çok kategori için sayılır', 'Bazı müşteriler genel toplamda hiç sayılmaz'], a: 2, why: 'DISTINCTCOUNT her satırda kendi bağlamında benzersiz sayar; aynı müşteri birçok satırda sayılır, genel toplamda bir kez.' },
+    { t: 'mc', q: 'Kategori satırlarındaki <b>müşteri sayılarını</b> elle topladın; sonuç genel toplamdan büyük. Neden?', o: ['Aynı sipariş birden çok müşteri için sayılır', 'Aynı müşteri genel toplamda iki kez sayılır', 'Aynı müşteri birden çok kategori için sayılır', 'Bazı müşteriler genel toplamda hiç sayılmaz'], a: 2, why: 'DISTINCTCOUNT her satırda kendi bağlamında benzersiz sayar; aynı müşteri birçok satırda sayılır, genel toplamda bir kez.' },
   ],
 });
 
@@ -54,21 +54,21 @@ add('dax-sayma', {
 <p><code>IF(koşul, doğruysa, yanlışsa)</code> Excel'deki EĞER ile aynı mantıktadır. Fark: DAX'ta koşul çoğu zaman bir <b>ölçünün</b> sonucudur ve her görsel hücresinde ayrı hesaplanır.</p>
 <pre class="dax">Satış Durumu =
 IF([Net Satış] >= 100000, "Güçlü", "Zayıf")</pre>
-<p>Üçüncü bağımsız değişkeni yazmazsanız yanlış durumda <b>BLANK</b> döner; görselde o satır görünmeyebilir.</p>
+<p>Üçüncü bağımsız değişkeni yazmazsan yanlış durumda <b>BLANK</b> döner; görselde o satır görünmeyebilir.</p>
 
 <h2>Birden çok koşul: && ve ||</h2>
-<p>“Ve” için <code>&&</code>, “veya” için <code>||</code> kullanın. <code>AND(a, b)</code> ve <code>OR(a, b)</code> işlevleri de vardır ama yalnız iki bağımsız değişken alır; üç koşulda iç içe yazmak gerekir. <code>NOT</code> bir koşulu tersine çevirir.</p>
+<p>“Ve” için <code>&&</code>, “veya” için <code>||</code> kullan. <code>AND(a, b)</code> ve <code>OR(a, b)</code> işlevleri de vardır ama yalnız iki bağımsız değişken alır; üç koşulda iç içe yazmak gerekir. <code>NOT</code> bir koşulu tersine çevirir.</p>
 <pre class="dax">Hedefte ve Kârlı =
 IF([Hedef Gerçekleşme %] >= 1 && [Kâr Marjı %] >= 0.3, "Evet", "Hayır")</pre>
 
 <h2>SWITCH: çok yol</h2>
-<p>Bir değeri birçok seçenekle karşılaştırırken iç içe IF yerine <code>SWITCH</code> okunurdur. Aralık (eşik) sınıfları için kalıp <code>SWITCH(TRUE(), koşul1, sonuç1, koşul2, sonuç2, varsayılan)</code>'dır: ilk doğru koşulun sonucu döner. Koşulları <b>büyükten küçüğe</b> sıralayın; yoksa her değer ilk geniş koşula takılır.</p>
+<p>Bir değeri birçok seçenekle karşılaştırırken iç içe IF yerine <code>SWITCH</code> okunurdur. Aralık (eşik) sınıfları için kalıp <code>SWITCH(TRUE(), koşul1, sonuç1, koşul2, sonuç2, varsayılan)</code>'dır: ilk doğru koşulun sonucu döner. Koşulları <b>büyükten küçüğe</b> sırala; yoksa her değer ilk geniş koşula takılır.</p>
 <pre class="dax">Performans Sınıfı =
 SWITCH(TRUE(),
   [Kâr Marjı %] >= 0.40, "A",
   [Kâr Marjı %] >= 0.30, "B",
   "C")</pre>
-<h2>Boş ve sıfır karşılaştırması</h2><p>DAX'ta BLANK bir karşılaştırmada 0 gibi davranır: <code>BLANK() &lt; 1</code> DOĞRU'dur. Bu yüzden hiç satışı olmayan bir satırda <code>IF([Net Satış] &lt; 1000, "Düşük")</code> “Düşük” yazar. Boşu ayrı ele almak istiyorsanız önce <code>ISBLANK([Net Satış])</code> ile sınayın. Koşullu ölçüyü yazdıktan sonra hem dolu hem boş bir satırda deneyin.</p>
+<h2>Boş ve sıfır karşılaştırması</h2><p>DAX'ta BLANK bir karşılaştırmada 0 gibi davranır: <code>BLANK() &lt; 1</code> DOĞRU'dur. Bu yüzden hiç satışı olmayan bir satırda <code>IF([Net Satış] &lt; 1000, "Düşük")</code> “Düşük” yazar. Boşu ayrı ele almak istiyorsan önce <code>ISBLANK([Net Satış])</code> ile sına. Koşullu ölçüyü yazdıktan sonra hem dolu hem boş bir satırda dene.</p>
 <div class="warn"><b>Metin ölçüsü ve toplam</b>Metin döndüren ölçüler toplam satırında da hesaplanır: toplamın sınıfı, satırların sınıflarının “toplamı” değildir. Gerekirse toplamda boş döndürmek için HASONEVALUE kullanılır (Seçime göre çalışan hesaplar dersi).</div>
 `,
   ex: [
@@ -106,7 +106,7 @@ CALCULATE([Net Satış], KEEPFILTERS(Urunler[Kategori] = "Kitap"))</pre>
 <p>REMOVEFILTERS ile ALL'ın CALCULATE içindeki etkisi aynıdır; REMOVEFILTERS niyeti daha açık söyler. ALL ayrıca tablo döndüren bir işlev olarak da kullanılır (ör. COUNTROWS(ALL(Urunler))).</p>
 <pre class="dax">Kategori Payı =
 DIVIDE([Net Satış], CALCULATE([Net Satış], REMOVEFILTERS(Urunler[Kategori])))</pre>
-<div class="warn"><b>Ölçünün kendi filtresi</b>[Net Satış] içinde <code>Satislar[Durum] &lt;&gt; "İptal"</code> filtresi var. Bu yüzden görselde Durum dilimleyicisiyle "İptal" seçerseniz [Net Satış] yine iptal dışını gösterir: CALCULATE aynı sütundaki filtreyi değiştirir. Ölçünün içindeki filtreyi bilmeden dilimleyici sonucu şaşırtır.</div>
+<div class="warn"><b>Ölçünün kendi filtresi</b>[Net Satış] içinde <code>Satislar[Durum] &lt;&gt; "İptal"</code> filtresi var. Bu yüzden görselde Durum dilimleyicisiyle "İptal" seçersen [Net Satış] yine iptal dışını gösterir: CALCULATE aynı sütundaki filtreyi değiştirir. Ölçünün içindeki filtreyi bilmeden dilimleyici sonucu şaşırtır.</div>
 `,
   ex: [
     { t: 'dax', name: 'Kitap Satışı', q: '<b>Kitap Satışı</b>: her satırda Kitap kategorisinin [Net Satış] değerini göster (mevcut kategori filtresini değiştirerek).', sol: 'CALCULATE([Net Satış], Urunler[Kategori] = "Kitap")', hint: 'CALCULATE([Net Satış], Urunler[Kategori] = "Kitap")' },
@@ -139,8 +139,8 @@ SUMX(VALUES(Urunler[Kategori]), IF([Net Satış] > 200000, [Net Satış]))</pre>
 
 <h2>Toplamda göstermemek</h2>
 <p>Bazı ölçülerin toplamı anlamsızdır (ör. “en çok satan ürünün adı”, sıra numarası). <code>HASONEVALUE(Urunler[Kategori])</code> satırda tek kategori varsa DOĞRU döner; toplamda YANLIŞ. <code>IF(HASONEVALUE(…), [Ölçü])</code> toplamı boş bırakır.</p>
-<h2>Matrisin ara toplamları</h2><p>Aynı kural matrisin ara toplamlarında da geçerlidir: kategori ara toplamı, o kategorideki ürün satırlarının toplamı değil, ölçünün o kategori bağlamındaki hesabıdır. Ürün düzeyinde eşik uygulayan bir ölçü, ara toplamda yeniden “kategori” için sınanır. Bu yüzden eşik ve ortalama ölçülerinde SUMX(VALUES(Urunler[Urun]), …) ile hangi düzeyde topladığınızı açıkça yazın.</p>
-<div class="tip"><b>Kural</b>Toplam satırını gördüğünüzde kendinize sorun: “Bu sayı, satırların toplamı mı olmalı, yoksa tüm veri üzerinden aynı hesap mı?” Cevaba göre SUMX(VALUES(…)) ya da HASONEVALUE kullanın.</div>
+<h2>Matrisin ara toplamları</h2><p>Aynı kural matrisin ara toplamlarında da geçerlidir: kategori ara toplamı, o kategorideki ürün satırlarının toplamı değil, ölçünün o kategori bağlamındaki hesabıdır. Ürün düzeyinde eşik uygulayan bir ölçü, ara toplamda yeniden “kategori” için sınanır. Bu yüzden eşik ve ortalama ölçülerinde SUMX(VALUES(Urunler[Urun]), …) ile hangi düzeyde topladığını açıkça yaz.</p>
+<div class="tip"><b>Kural</b>Toplam satırını gördüğünde kendine sor: “Bu sayı, satırların toplamı mı olmalı, yoksa tüm veri üzerinden aynı hesap mı?” Cevaba göre SUMX(VALUES(…)) ya da HASONEVALUE kullan.</div>
 `,
   ex: [
     { t: 'dax', name: 'Marj (Satır Ortalaması)', q: '<b>Marj (Satır Ortalaması)</b>: kategori marjlarının ([Kâr Marjı %]) basit ortalaması: toplamda da kategorilerin ortalaması çıksın.', sol: 'AVERAGEX(VALUES(Urunler[Kategori]), [Kâr Marjı %])', grid: [{ t: 'Urunler', c: 'Kategori' }, { t: 'Tarih', c: 'Yil' }], hint: 'AVERAGEX(VALUES(Urunler[Kategori]), …)' },
@@ -174,7 +174,7 @@ COUNTROWS(FILTER(Urunler, COUNTROWS(RELATEDTABLE(Satislar)) > 0))</pre>
 LOOKUPVALUE(Urunler[Fiyat], Urunler[Urun], "Kablosuz Kulaklık")</pre>
 
 <h2>USERELATIONSHIP: pasif ilişkiyi açmak</h2>
-<p>Satislar[TeslimTarihi] Tarih tablosuna <b>pasif</b> bir ilişkiyle bağlı. Teslim tarihine göre satış için ölçünün içinde bu ilişkiyi açarsınız. Açılan ilişki, o ölçü hesaplanırken etkin ilişkinin yerini alır.</p>
+<p>Satislar[TeslimTarihi] Tarih tablosuna <b>pasif</b> bir ilişkiyle bağlı. Teslim tarihine göre satış için ölçünün içinde bu ilişkiyi açarsın. Açılan ilişki, o ölçü hesaplanırken etkin ilişkinin yerini alır.</p>
 <pre class="dax">Teslim Tarihine Göre Satış =
 CALCULATE([Net Satış], USERELATIONSHIP(Satislar[TeslimTarihi], Tarih[Tarih]))</pre>
 <div class="note"><b>TREATAS</b>Fiziksel ilişki olmayan iki tablo arasında filtreyi aktarmak için <code>TREATAS(VALUES(Kaynak[Sütun]), Hedef[Sütun])</code> kullanılır (Seçime göre çalışan hesaplar dersi).</div>
@@ -213,8 +213,8 @@ CALCULATE([Net Satış], DATESINPERIOD(Tarih[Tarih], MAX(Tarih[Tarih]), -3, MONT
 
 <h2>Eksik dönem tuzağı</h2>
 <p>Veri ayın ortasında bitiyorsa son ay “düşmüş” görünür; gerçekte yarım aydır. Yıl başından bugüne (YTD) karşılaştırmada bu yıl 10 ay, geçen yıl 12 ay toplanırsa büyüme yanlış çıkar. Çözüm: geçen yılı da aynı güne kadar kesmek ya da yalnız tamamlanmış ayları karşılaştırmak.</p>
-<h2>Tarih tablosu olmadan olmaz</h2><p>Zaman işlevleri kesintisiz bir tarih sütunu ister: her gün bir satır, boşluk yok. Satislar[Tarih] sütununu doğrudan kullanırsanız satış olmayan günler eksik olduğu için DATEADD ve SAMEPERIODLASTYEAR beklenmedik sonuç verir. Modeldeki Tarih tablosu “tarih tablosu olarak işaretli” olduğu için bu derste her zaman Tarih[Tarih] kullanılır.</p>
-<div class="tip"><b>Kural</b>Her zaman ölçüsünün yanına “hangi tarih aralığını topladım?” sorusunu soran bir kontrol koyun: <code>MIN(Tarih[Tarih])</code> ve <code>MAX(Tarih[Tarih])</code> kartları.</div>
+<h2>Tarih tablosu olmadan olmaz</h2><p>Zaman işlevleri kesintisiz bir tarih sütunu ister: her gün bir satır, boşluk yok. Satislar[Tarih] sütununu doğrudan kullanırsan satış olmayan günler eksik olduğu için DATEADD ve SAMEPERIODLASTYEAR beklenmedik sonuç verir. Modeldeki Tarih tablosu “tarih tablosu olarak işaretli” olduğu için bu derste her zaman Tarih[Tarih] kullanılır.</p>
+<div class="tip"><b>Kural</b>Her zaman ölçüsünün yanına “hangi tarih aralığını topladım?” sorusunu soran bir kontrol koy: <code>MIN(Tarih[Tarih])</code> ve <code>MAX(Tarih[Tarih])</code> kartları.</div>
 `,
   ex: [
     { t: 'dax', name: 'Önceki Ay Satışı', q: '<b>Önceki Ay Satışı</b>: [Net Satış] değerini bir ay geri kaydırılmış tarihlerle hesapla (DATEADD).', sol: 'CALCULATE([Net Satış], DATEADD(Tarih[Tarih], -1, MONTH))', grid: [{ t: 'Tarih', c: 'YilAy' }], hint: 'DATEADD(Tarih[Tarih], -1, MONTH)' },
@@ -224,7 +224,7 @@ CALCULATE([Net Satış], DATESINPERIOD(Tarih[Tarih], MAX(Tarih[Tarih]), -3, MONT
     { t: 'dax', name: 'Son 3 Ay Satışı', q: '<b>Son 3 Ay Satışı</b>: görseldeki son tarihten geriye 3 aylık [Net Satış] toplamı.', sol: 'CALCULATE([Net Satış], DATESINPERIOD(Tarih[Tarih], MAX(Tarih[Tarih]), -3, MONTH))', grid: [{ t: 'Tarih', c: 'YilAy' }], hint: 'DATESINPERIOD(Tarih[Tarih], MAX(Tarih[Tarih]), -3, MONTH)' },
     { t: 'dax', name: 'Çeyrek Başından Satış', q: '<b>Çeyrek Başından Satış</b>: çeyrek başından görseldeki tarihe kadar [Net Satış] (DATESQTD).', sol: 'CALCULATE([Net Satış], DATESQTD(Tarih[Tarih]))', grid: [{ t: 'Tarih', c: 'YilAy' }], hint: 'DATESQTD(Tarih[Tarih])' },
     { t: 'dax', name: 'Yıl Başından Satış', q: '<b>Yıl Başından Satış</b>: TOTALYTD ile yıl başından bugüne [Net Satış].', sol: 'TOTALYTD([Net Satış], Tarih[Tarih])', grid: [{ t: 'Tarih', c: 'YilAy' }], hint: 'TOTALYTD([Net Satış], Tarih[Tarih])' },
-    { t: 'mc', q: 'Veri 15 Ekim\'de bitiyor. Ekim satışı geçen yılın Ekim\'ine göre %48 düşük görünüyor. İlk ne yaparsınız?', o: ['İki yıl için de Ekim’in tamamını karşılaştırmak', 'Ekim’in kalanını eylül ortalamasıyla doldurmak', 'İki yıl için de 1–15 Ekim’i karşılaştırmak', 'Ekim’i geçen yılın 1–15 Kasım’ıyla karşılaştırmak'], a: 2, why: 'Yarım ay tam ayla karşılaştırılmış olabilir. Geçen yılı da 15 Ekim\'e kadar kesin ya da yalnız tamamlanmış ayları karşılaştırın.' },
+    { t: 'mc', q: 'Veri 15 Ekim\'de bitiyor. Ekim satışı geçen yılın Ekim\'ine göre %48 düşük görünüyor. İlk ne yaparsın?', o: ['İki yıl için de Ekim’in tamamını karşılaştırmak', 'Ekim’in kalanını eylül ortalamasıyla doldurmak', 'İki yıl için de 1–15 Ekim’i karşılaştırmak', 'Ekim’i geçen yılın 1–15 Kasım’ıyla karşılaştırmak'], a: 2, why: 'Yarım ay tam ayla karşılaştırılmış olabilir. Geçen yılı da 15 Ekim\'e kadar kesin ya da yalnız tamamlanmış ayları karşılaştır.' },
   ],
 });
 
@@ -235,24 +235,24 @@ add('siralama', {
   sum: 'RANKX ile eşitlik ve seçime göre sıra, TOPN ile en iyi ürünlerin payı, birikimli pay ile Pareto ve eşiklerle ABC sınıfı.',
   body: `
 <h2>RANKX ve eşitlik</h2>
-<p><code>RANKX(ALL(Urunler[Urun]), [Net Satış])</code> her ürünün tüm ürünler içindeki sırasını verir. Eşit değerler aynı sırayı alır; sonraki sıra atlanır (1, 2, 2, 4). Atlamasız sıra için beşinci bağımsız değişken <code>DENSE</code> yazılır. <code>ALL</code> yerine <code>ALLSELECTED</code> kullanırsanız sıra yalnız dilimleyicide seçilen ürünler arasında yapılır.</p>
+<p><code>RANKX(ALL(Urunler[Urun]), [Net Satış])</code> her ürünün tüm ürünler içindeki sırasını verir. Eşit değerler aynı sırayı alır; sonraki sıra atlanır (1, 2, 2, 4). Atlamasız sıra için beşinci bağımsız değişken <code>DENSE</code> yazılır. <code>ALL</code> yerine <code>ALLSELECTED</code> kullanırsan sıra yalnız dilimleyicide seçilen ürünler arasında yapılır.</p>
 <pre class="dax">Ürün Sırası (Seçili) =
 RANKX(ALLSELECTED(Urunler[Urun]), [Net Satış])</pre>
 
 <h2>TOPN ve katkı</h2>
-<p><code>TOPN(5, ALL(Urunler[Urun]), [Net Satış])</code> en çok satan 5 ürünün tablosunu döndürür. Bu tabloyu CALCULATE'e filtre olarak verirseniz “ilk 5 ürünün satışı”, bunu toplama bölerseniz “ilk 5'in payı” çıkar.</p>
+<p><code>TOPN(5, ALL(Urunler[Urun]), [Net Satış])</code> en çok satan 5 ürünün tablosunu döndürür. Bu tabloyu CALCULATE'e filtre olarak verirsen “ilk 5 ürünün satışı”, bunu toplama bölersen “ilk 5'in payı” çıkar.</p>
 <pre class="dax">İlk 5 Ürün Payı =
 DIVIDE(CALCULATE([Net Satış], TOPN(5, ALL(Urunler[Urun]), [Net Satış])), CALCULATE([Net Satış], ALL(Urunler)))</pre>
 
 <h2>Pareto ve ABC</h2>
-<p>Pareto: ürünleri büyükten küçüğe sıraladığınızda, bu ürüne kadar olanların toplam içindeki birikimli payı. Bir ürünün birikimli satışı = satışı kendisininkinden büyük ya da eşit olan ürünlerin satışı. ABC sınıfı bu paya göre verilir: ilk %80 A, sonraki %15 B, kalan C. Kategorinin kendi satışına göre değil, birikimli paya göre sınıflandırmak gerekir.</p>
+<p>Pareto: ürünleri büyükten küçüğe sıraladığında, bu ürüne kadar olanların toplam içindeki birikimli payı. Bir ürünün birikimli satışı = satışı kendisininkinden büyük ya da eşit olan ürünlerin satışı. ABC sınıfı bu paya göre verilir: ilk %80 A, sonraki %15 B, kalan C. Kategorinin kendi satışına göre değil, birikimli paya göre sınıflandırmak gerekir.</p>
 <pre class="dax">Birikimli Pay =
 VAR s = [Net Satış]
 RETURN DIVIDE(
   SUMX(FILTER(ALL(Urunler[Urun]), [Net Satış] >= s), [Net Satış]),
   CALCULATE([Net Satış], ALL(Urunler)))</pre>
-<h2>Hangisini ne zaman?</h2><p>Sıra numarası bir listeyi okumayı kolaylaştırır ama tek başına karar vermez: 1. ile 2. arasında büyük fark olabilir. Katkı payı ve birikimli pay ise “ilk 5 ürün satışın ne kadarını yapıyor?”, “stokta hangi ürünlere öncelik vermeliyim?” gibi soruları cevaplar. ABC sınıfını stok ve tedarik kararlarında, Pareto'yu sorunların önceliklendirilmesinde kullanın.</p>
-<div class="tip"><b>Görsel hesaplama ile</b>Aynı Pareto'yu bir tablo görselinde <code>RUNNINGSUM</code> ile de kurabilirsiniz (Görsel hesaplamalar dersi). Model ölçüsü ise her görselde ve dışa aktarmada çalışır.</div>
+<h2>Hangisini ne zaman?</h2><p>Sıra numarası bir listeyi okumayı kolaylaştırır ama tek başına karar vermez: 1. ile 2. arasında büyük fark olabilir. Katkı payı ve birikimli pay ise “ilk 5 ürün satışın ne kadarını yapıyor?”, “stokta hangi ürünlere öncelik vermeliyim?” gibi soruları cevaplar. ABC sınıfını stok ve tedarik kararlarında, Pareto'yu sorunların önceliklendirilmesinde kullan.</p>
+<div class="tip"><b>Görsel hesaplama ile</b>Aynı Pareto'yu bir tablo görselinde <code>RUNNINGSUM</code> ile de kurabilirsin (Görsel hesaplamalar dersi). Model ölçüsü ise her görselde ve dışa aktarmada çalışır.</div>
 `,
   ex: [
     { t: 'dax', name: 'Ürün Sırası (Tüm)', q: '<b>Ürün Sırası (Tüm)</b>: her ürünün tüm ürünler içindeki [Net Satış] sırası (1 en büyük).', sol: 'RANKX(ALL(Urunler[Urun]), [Net Satış])', grid: [{ t: 'Urunler', c: 'Urun' }], noTotal: true, hint: 'RANKX(ALL(Urunler[Urun]), [Net Satış])' },
@@ -302,7 +302,7 @@ SWITCH(SELECTEDVALUE(OlcuSecimi[Olcu], "Net Satış"),
     { t: 'dax', name: 'Seçilen Gösterge', q: '<b>Seçilen Gösterge</b>: OlcuSecimi[Olcu] seçimine göre [Net Satış], [Brüt Kâr], [Sipariş Sayısı] ya da [Müşteri Sayısı]; seçim yoksa [Net Satış].', sol: 'SWITCH(SELECTEDVALUE(OlcuSecimi[Olcu], "Net Satış"), "Net Satış", [Net Satış], "Brüt Kâr", [Brüt Kâr], "Sipariş Sayısı", [Sipariş Sayısı], "Müşteri Sayısı", [Müşteri Sayısı])', grid: [{ t: 'OlcuSecimi', c: 'Olcu' }], hint: 'SWITCH(SELECTEDVALUE(OlcuSecimi[Olcu], "Net Satış"), …)' },
     { t: 'dax', name: 'Başlık Metni', q: '<b>Başlık Metni</b>: "Net satış: " + [Net Satış] binlik ayırıcılı tam sayı (FORMAT "#,0") + " · " + seçili kategori (yoksa "Tüm kategoriler").', sol: '"Net satış: " & FORMAT([Net Satış], "#,0") & " · " & SELECTEDVALUE(Urunler[Kategori], "Tüm kategoriler")', grid: [{ t: 'Urunler', c: 'Kategori' }], hint: 'Metinleri & ile birleştir.' },
     { t: 'dax', name: 'Kategori Satışı (Seçim Varsa)', q: '<b>Kategori Satışı (Seçim Varsa)</b>: tek bir kategori seçiliyse [Net Satış], değilse boş (HASONEVALUE).', sol: 'IF(HASONEVALUE(Urunler[Kategori]), [Net Satış])', grid: [{ t: 'Urunler', c: 'Kategori' }], hint: 'IF(HASONEVALUE(Urunler[Kategori]), [Net Satış])' },
-    { t: 'mc', q: 'Ölçü seçici için OlcuSecimi tablosunu Satislar ile ilişkilendirdiniz. Ne olur?', o: ['Gerekli, seçim ölçüye bu ilişkiyle gider', 'Gerekli ama ilişki pasif olmalı', 'Gereksiz, SWITCH ilişkiyi kendi kurar', 'Gereksiz, tablo yalnız seçenek gösterir'], a: 3, why: 'Bağlantısız (disconnected) tablo yalnız dilimleyicide değer seçtirir; ölçü SELECTEDVALUE ile bu seçimi okur.' },
+    { t: 'mc', q: 'Ölçü seçici için OlcuSecimi tablosunu Satislar ile ilişkilendirdin. Ne olur?', o: ['Gerekli, seçim ölçüye bu ilişkiyle gider', 'Gerekli ama ilişki pasif olmalı', 'Gereksiz, SWITCH ilişkiyi kendi kurar', 'Gereksiz, tablo yalnız seçenek gösterir'], a: 3, why: 'Bağlantısız (disconnected) tablo yalnız dilimleyicide değer seçtirir; ölçü SELECTEDVALUE ile bu seçimi okur.' },
   ],
 });
 })(typeof window !== 'undefined' ? window : globalThis);

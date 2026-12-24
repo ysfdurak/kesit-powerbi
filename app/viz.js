@@ -32,6 +32,8 @@
   }
   const tip = (label, rows, extra) => ' data-tip="' + esc(JSON.stringify({ h: label, r: rows, x: extra || null })) + '"';
   const svgOpen = (W, H, label) => '<svg class="viz" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" role="img" aria-label="' + esc(label || 'Grafik') + '" preserveAspectRatio="xMidYMid meet">';
+  /* Dikey eksenin sol payı en uzun etikete göre: sabit 52 px'te "200,0 B ₺" soldan kesiliyordu ("00,0 B ₺") */
+  const solPay = (en, etiketler) => Math.max(en, Math.ceil(Math.max(0, ...etiketler.map(t => [...String(t)].reduce((a, h) => a + (/[\s.,:]/.test(h) ? 3.6 : 7.5), 0)))) + 8);
   const txt = (x, y, s, cls, anchor, extra) => '<text x="' + (+x).toFixed(1) + '" y="' + (+y).toFixed(1) + '" class="' + (cls || 'vt') + '"' + (anchor ? ' text-anchor="' + anchor + '"' : '') + (extra || '') + '>' + esc(s) + '</text>';
   const trunc = (s, n) => { s = String(s); return s.length > n ? s.slice(0, Math.max(1, n - 1)) + '…' : s; };
   function legendHTML(series, o) { const pos = o && o.legend; if (pos === 'none') return ''; if (series.length < 2 && pos !== 'top' && pos !== 'bottom') return ''; return '<div class="vlegend' + (pos === 'top' ? ' top' : '') + '">' + series.map((s, i) => '<span><i style="background:' + (s.color || S(s.ci != null ? s.ci : i)) + (s.dash ? ';background:repeating-linear-gradient(90deg,' + (s.color || S(i)) + ' 0 3px,transparent 3px 5px)' : '') + '"></i>' + esc(s.name) + '</span>').join('') + '</div>'; }
@@ -67,7 +69,7 @@
   /* ---------- Sütun (dikey) — kümelenmiş / yığılmış / %100; çizgi serileri (kombo) ---------- */
   function column(d, o) {
     o = Object.assign({ grid: true, legend: 'auto' }, o || {}); o.fmt = d.fmt;
-    const W = o.W || 420, H = o.H || 250, padL = o.padL || (o.noAxis ? 6 : 52), padR = 12, padT = (o.labels ? 20 : 14), padB = 38;
+    const W = o.W || 420, H = o.H || 250, padR = 12, padT = (o.labels ? 20 : 14), padB = 38; let padL = o.padL || (o.noAxis ? 6 : 52);
     const cats = d.cats; const bars = d.series.filter(s => s.type !== 'line'); const lines = d.series.filter(s => s.type === 'line');
     const stacked = o.stacked || o.pct; let vals = [];
     const totals = cats.map((c, i) => bars.reduce((a, s) => a + (isNum(s.vals[i]) && s.vals[i] > 0 ? s.vals[i] : 0), 0));
@@ -79,6 +81,7 @@
     let mn = o.yMin === 'auto' && !stacked ? Math.min(...vals.filter(isNum)) * 0.95 : Math.min(0, ...vals.filter(isNum)), mx = Math.max(o.yMin === 'auto' ? -Infinity : 0, ...vals.filter(isNum));
     if (!isFinite(mn)) mn = 0; if (!isFinite(mx)) mx = 1; if (mx === mn) mx = mn + 1;
     const ticks = o.pct ? [0, .25, .5, .75, 1] : niceTicks(mn, mx, 4); mn = ticks[0]; mx = ticks[ticks.length - 1];
+    if (!o.noAxis && !o.pct) padL = solPay(padL, ticks.map(t => fmt(t, d.fmt, true, o.units)));
     const iw = W - padL - padR, ih = H - padT - padB; const y = v => padT + ih - (Math.max(mn, Math.min(mx, v)) - mn) / (mx - mn) * ih;
     const bw = iw / Math.max(1, cats.length); const gw = Math.max(2, bw * (o.gap != null ? 1 - o.gap : cats.length > 12 ? 0.78 : 0.66)); const sw = stacked ? gw : (gw - 2 * (bars.length - 1)) / Math.max(1, bars.length);
     let h = svgOpen(W, H, o.label);
@@ -133,14 +136,14 @@
   /* ---------- Çizgi / alan (+ tahmin, eğilim, referans çizgileri) ---------- */
   function line(d, o) {
     o = Object.assign({ grid: true, legend: 'auto', yMin: 'zero', width: 2, interp: 'linear' }, o || {}); o.fmt = d.fmt;
-    const fc = o.forecast || 0; const W = o.W || 420, H = o.H || 240, padL = o.padL || 54, padR = 16, padT = 14, padB = 34;
+    const fc = o.forecast || 0; const W = o.W || 420, H = o.H || 240, padR = 16, padT = 14, padB = 34; let padL = o.padL || 54;
     const cats = d.cats.concat(Array.from({ length: fc }, (_, k) => '+' + (k + 1)));
     const all = d.series.flatMap(s => s.vals.filter(isNum)); const s0 = d.series[0] ? d.series[0].vals : [];
     const fit = (fc || hasTrend(o)) ? linfit(s0) : null; const rl = refLines(o, s0);
     let extra = rl.map(r => r.v); if (fit && fc) for (let k = 0; k < fc; k++) { const xi = s0.length + k; extra.push(fit.a + fit.b * xi + 1.96 * fit.se, fit.a + fit.b * xi - 1.96 * fit.se); }
     let mn = Math.min(...all, ...extra), mx = Math.max(...all, ...extra, 0);
     if (!isFinite(mn)) mn = 0; if (o.yMin === 'zero' || o.area) mn = Math.min(0, mn); if (mx === mn) mx = mn + 1;
-    const ticks = niceTicks(mn, mx, 4); mn = ticks[0]; mx = ticks[ticks.length - 1];
+    const ticks = niceTicks(mn, mx, 4); mn = ticks[0]; mx = ticks[ticks.length - 1]; padL = solPay(padL, ticks.map(t => fmt(t, d.fmt, true, o.units)));
     const iw = W - padL - padR, ih = H - padT - padB; const step = cats.length > 1 ? iw / (cats.length - 1) : 0;
     const X = i => padL + (cats.length > 1 ? i * step : iw / 2), Y = v => padT + ih - (v - mn) / (mx - mn) * ih;
     let h = svgOpen(W, H, o.label);
@@ -219,10 +222,10 @@
   /* ---------- Şelale ---------- */
   function waterfall(d, o) {
     o = Object.assign({ showTotal: true }, o || {}); const vals = d.series[0].vals.map(v => isNum(v) ? v : 0);
-    let cats = d.cats.slice(); const W = o.W || 420, H = o.H || 250, padL = 54, padR = 10, padT = 18, padB = 40; let acc = o.start != null ? o.start : 0;
+    let cats = d.cats.slice(); const W = o.W || 420, H = o.H || 250, padR = 10, padT = 18, padB = 40; let padL = 54, acc = o.start != null ? o.start : 0;
     const segs = []; if (o.start != null) { segs.push({ a: 0, b: o.start, v: o.start, total: true }); cats.unshift(o.startLabel || 'Başlangıç'); }
     vals.forEach(v => { segs.push({ a: acc, b: acc + v, v }); acc += v; }); if (o.showTotal) { segs.push({ a: 0, b: acc, v: acc, total: true }); cats.push(o.endLabel || 'Toplam'); }
-    const all = segs.flatMap(s => [s.a, s.b]); let mn = Math.min(0, ...all), mx = Math.max(...all); const ticks = niceTicks(mn, mx, 4); mn = ticks[0]; mx = ticks[ticks.length - 1];
+    const all = segs.flatMap(s => [s.a, s.b]); let mn = Math.min(0, ...all), mx = Math.max(...all); const ticks = niceTicks(mn, mx, 4); mn = ticks[0]; mx = ticks[ticks.length - 1]; padL = solPay(padL, ticks.map(t => fmt(t, d.fmt, true)));
     const iw = W - padL - padR, ih = H - padT - padB; const Y = v => padT + ih - (v - mn) / (mx - mn) * ih; const bw = iw / segs.length;
     let h = svgOpen(W, H, o.label);
     ticks.forEach(t => { h += '<line x1="' + padL + '" x2="' + (W - padR) + '" y1="' + Y(t) + '" y2="' + Y(t) + '" class="' + (t === 0 ? 'vbase' : 'vgrid') + '"/>' + txt(padL - 6, Y(t) + 3.5, fmt(t, d.fmt, true), 'vt vax', 'end'); });
@@ -252,9 +255,10 @@
   }
   /* ---------- Dağılım / kabarcık ---------- */
   function scatter(pts, o) {
-    o = o || {}; const W = o.W || 420, H = o.H || 260, padL = 54, padR = 16, padT = o.ylabel ? 26 : 12, padB = 40;
+    o = o || {}; const W = o.W || 420, H = o.H || 260, padR = 16, padT = o.ylabel ? 26 : 12, padB = 40;
     const xs = pts.map(p => p.x).filter(isNum), ys = pts.map(p => p.y).filter(isNum); if (!xs.length) return '<div class="empty">Veri yok</div>';
     const tx = niceTicks(Math.min(0, ...xs), Math.max(...xs), 4), ty = niceTicks(o.yMin === 'auto' ? Math.min(...ys) - (Math.max(...ys) - Math.min(...ys)) * .08 : Math.min(0, ...ys), Math.max(...ys), 4);
+    const padL = solPay(54, ty.map(t => fmt(t, o.yfmt, true)));
     const X = v => padL + (v - tx[0]) / (tx[tx.length - 1] - tx[0]) * (W - padL - padR), Y = v => padT + (H - padT - padB) - (v - ty[0]) / (ty[ty.length - 1] - ty[0]) * (H - padT - padB);
     const sz = pts.map(p => p.s).filter(isNum); const smax = sz.length ? Math.max(...sz) : 1;
     let h = svgOpen(W, H, o.label);
@@ -349,10 +353,10 @@
   /* ---------- Yığılmış alan ---------- */
   function area(d, o) {
     o = Object.assign({ grid: true, legend: 'top' }, o || {}); o.fmt = d.fmt;
-    const W = o.W || 420, H = o.H || 240, padL = o.padL || 54, padR = 14, padT = 14, padB = 34; const cats = d.cats, n = cats.length;
+    const W = o.W || 420, H = o.H || 240, padR = 14, padT = 14, padB = 34; const cats = d.cats, n = cats.length;
     const cum = []; let acc = cats.map(() => 0); d.series.forEach(s => { const lo = acc.slice(); acc = acc.map((a, i) => a + (isNum(s.vals[i]) ? s.vals[i] : 0)); cum.push([lo, acc.slice()]); });
     if (o.pct) { const tot = acc.slice(); cum.forEach(c => { c[0] = c[0].map((v, i) => tot[i] ? v / tot[i] : 0); c[1] = c[1].map((v, i) => tot[i] ? v / tot[i] : 0); }); }
-    const mx0 = o.pct ? 1 : Math.max(...acc, 1); const ticks = niceTicks(0, mx0, 4); const mx = ticks[ticks.length - 1];
+    const mx0 = o.pct ? 1 : Math.max(...acc, 1); const ticks = niceTicks(0, mx0, 4); const mx = ticks[ticks.length - 1], padL = solPay(o.padL || 54, o.pct ? [] : ticks.map(t => fmt(t, d.fmt, true)));
     const iw = W - padL - padR, ih = H - padT - padB; const X = i => padL + (n > 1 ? i * iw / (n - 1) : iw / 2), Y = v => padT + ih - v / mx * ih;
     let h = svgOpen(W, H, o.label);
     ticks.forEach(t => { h += '<line x1="' + padL + '" x2="' + (W - padR) + '" y1="' + Y(t).toFixed(1) + '" y2="' + Y(t).toFixed(1) + '" class="' + (t === 0 ? 'vbase' : 'vgrid') + '"/>' + txt(padL - 6, Y(t) + 3.5, o.pct ? Math.round(t * 100) + '%' : fmt(t, d.fmt, true), 'vt vax', 'end'); });

@@ -134,7 +134,7 @@ function mountPQ() {
   const id = PQS.src; E = fresh({ src: Q.SOURCES[id], steps: (P.pqFree[id] || []).map(s => Object.assign({}, s)), store: st => { P.pqFree[id] = st; C.save(); } });
   paint(); mountFree();
 }
-C.view('pq', { render: viewPQ, mount: mountPQ, hash: 'pq' });
+C.view('pq', { render: viewPQ, mount: mountPQ, hash: 'pq', dersler: () => C.LESSONS.filter(l => (l.ex || []).some(e => e.t === 'pq' || e.t === 'mcode')) });
 
 /* ---------- Olaylar ---------- */
 function addStep(op, vals) {

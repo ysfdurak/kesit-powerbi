@@ -85,7 +85,7 @@ function rvAnswer(ok) {
   if (!RVS.wrong) r.b = Math.min(r.b + 1, C.RV_GAPS.length - 1);
   r.d = C.addDaysYmd(RVS.wrong ? 1 : C.RV_GAPS[r.b]); r.last = today(); P.rvc = (P.rvc || 0) + 1; C.addXP(3); C.save(); C.toast(RVS.wrong ? 'Yarın tekrar sorulacak' : 'Sonraki tekrar: ' + C.RV_GAPS[r.b] + ' gün sonra (+3 XP)');
 }
-C.view('review', { render: viewReview, mount: () => C.exMount(), hash: 'tekrar' });
+C.view('review', { render: viewReview, mount: () => C.exMount(), hash: 'tekrar', dersler: () => Object.keys(P.rv || {}).map(k => C.LMAP[k.slice(0, k.lastIndexOf(':'))]) });
 
 /* ---------- Profil ---------- */
 const BADGES = [

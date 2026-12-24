@@ -98,6 +98,48 @@ def main():
         z.wait_for_timeout(1500); ileti = z.evaluate("(document.querySelector('#live')?.textContent || '') + ' ' + (document.querySelector('#ioMsg')?.textContent || '')")
         if 'birleştirildi' in ileti or 'kaydedilemedi' not in ileti:
             sorun.append('dolu depo: yedek "birleştirildi" deyip kaydetmiyor: ' + ileti[:80])
+        # Kısayollu arama ve açıkta duran iki araç (KPB-04, denetim 24 Aralık 2026)
+        n = tarayici.new_context(service_workers='block', viewport={'width': 1280, 'height': 860}).new_page(); n.on('pageerror', lambda e: hatalar.append(str(e)))
+        n.goto(adres); n.wait_for_selector('#nav button', timeout=120000); n.wait_for_timeout(800)
+        for ad in ('DAX Playground', 'Power Query Lab'):
+            if not n.locator('#nav button', has_text=ad).count(): sorun.append(f'menü: "{ad}" grup kapalıyken görünmüyor')
+        acik = lambda: n.evaluate("!!document.querySelector('.ara-kutu[open]')")
+        for kisayol in ('Control+k', '/'):
+            n.keyboard.press(kisayol); n.wait_for_timeout(200)
+            if not acik(): sorun.append(f'arama {kisayol} ile açılmıyor')
+            n.keyboard.press('Escape'); n.wait_for_timeout(100)
+        n.keyboard.press('Control+k'); n.wait_for_timeout(200); n.keyboard.type('bağlam geçişi'); n.wait_for_timeout(200); n.keyboard.press('Enter'); n.wait_for_timeout(1200)
+        if '#ders-baglam-gecisi' not in n.url: sorun.append('arama: "bağlam geçişi" dersi açmadı: ' + n.url)
+        n.goto(adres + '#ders-ilk-olcu/1'); n.wait_for_selector('#daxEditor', timeout=60000); n.focus('#daxEditor'); n.keyboard.press('/'); n.wait_for_timeout(150)
+        if acik() or '/' not in n.input_value('#daxEditor'): sorun.append('"/" formül yazarken aramayı açıyor')
+        # Ders metinleri yayın paketinde sonradan iner (KPB-03); kaynak sürümünde hepsi açılışta yüklüdür
+        paket = os.path.isdir(KOK + '/govde')
+        if paket:
+            g = tarayici.new_context(service_workers='block').new_page(); g.on('pageerror', lambda e: hatalar.append(str(e)))
+            g.route('**/govde/**', lambda r: r.abort()); g.goto(adres + '#ders-rol-oynayan/2'); g.wait_for_timeout(2500)
+            if 'yüklenemedi' not in g.inner_text('#main'): sorun.append('ders metni inmeyince söylenmiyor: ' + g.inner_text('#main')[:80])
+            g.unroute('**/govde/**')
+            if g.locator('[data-act="govde-yeniden"]').count(): g.click('[data-act="govde-yeniden"]')
+            g.wait_for_timeout(2500)
+            if not g.locator('#daxEditor').count(): sorun.append('"Yeniden dene" dersi açmadı')
+            # Ders soruları karışan sınav: sorular boş metinle kurulmaz
+            g.goto(adres + '#sinavlar'); g.wait_for_timeout(800); g.evaluate("document.querySelector('[data-exstart=\"sv-a\"]').click()"); g.wait_for_timeout(3000)
+            boslar = g.evaluate("""() => { const b = [...document.querySelectorAll('.exgrid [data-exq]')]; let bos = 0; for (let i = 0; i < b.length; i++) { document.querySelector('.exgrid [data-exq="' + i + '"]').click();
+              if (![...document.querySelectorAll('#main [data-exa]')].some(x => x.innerText.trim().length > 3)) bos++; } return [b.length, bos]; }""")
+            if boslar[0] < 20 or boslar[1]: sorun.append(f'seviye sınavı: {boslar[0]} soru, seçeneği boş olan {boslar[1]}')
+        # İpucu çözümü yazmaz (KPB-02): her tür alıştırmada, ekranda gösterilen ilk ipucuna bakılır
+        n.evaluate("PBI_CORE.govdeYukle(PBI_CORE.govdesiz(PBI_CORE.LESSONS))")
+        ipucu = n.evaluate("""() => { const d = document.createElement('div'), sade = s => { d.innerHTML = s; return d.textContent.replace(/[\\s`]/g, '').toUpperCase(); }, duz = s => String(s).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/[\\s`]/g, '').toUpperCase(); let bakilan = 0; const kotu = [];
+          const bak = (k, e) => { if (typeof e.sol !== 'string' || e.t === 'mc') return; bakilan++; const c = duz(e.sol); if (c.length > 11 && sade(PBI_CORE.hintsOf(e)[0] || '').includes(c)) kotu.push(k); };
+          PBI_LESSONS.forEach(l => (l.ex || []).forEach((e, i) => bak(l.id + '#' + i, e))); PBI_PRACTICE.forEach(e => bak(e.id, e)); PBI_AR_CH.forEach(e => bak(e.id, e)); return [bakilan, kotu]; }""")
+        if ipucu[0] < 700 or ipucu[1]: sorun.append(f'ipucu çözümün aynısı: {ipucu[0]} alıştırmada {ipucu[1][:5]}')
+        # Örnek raporlarda eksen etiketi soldan kesilmez ("100,0 B ₺" yerine "00,0 B ₺" görünüyordu; 24 raporun 11'inde)
+        kesik = []
+        for rapor in n.evaluate("PBI_DASHES.map(d => d.id)"):
+            n.evaluate("i => PBI_CORE.go('dash', i)", rapor); n.wait_for_timeout(120)
+            k = n.evaluate("[...document.querySelectorAll('svg text.vax')].filter(t => { const b = t.getBBox(); return !t.hasAttribute('transform') && b.width && b.x < t.ownerSVGElement.viewBox.baseVal.x - .5; }).map(t => t.textContent)")
+            if k: kesik.append(f'{rapor}: {k[0]}')
+        if kesik: sorun.append(f'eksen etiketi kesik {len(kesik)} rapor: ' + ', '.join(kesik[:4]))
         tarayici.close()
     srv.shutdown()
     if hatalar:
