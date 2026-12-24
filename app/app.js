@@ -66,16 +66,19 @@ function mergePilot(a, b) {
 const P = sanitize(load());
 if (P.placement) { P.placement = TIER(P.placement); if (LVI(P.placement) < 0) P.placement = null; }
 let saveT = null, RESET_ESKI = null;
-let STORE_OK = true, storeWarned = false;
+let STORE_OK = true;
 /* Ana sayfanın (kesit.ysfdurak.com) okuduğu özet: yalnız geçerli ders kimlikleri sayılır */
 function writeOzet() { try { KESIT_STORAGE.setItem('kesit.ozet.pbi', JSON.stringify({ bitti: Object.keys(P.done || {}).filter(k => LMAP[k]).length, toplam: LESSONS.length, alistirma: Object.keys(P.ex || {}).filter(k => P.ex[k]).length })); } catch (e) {} }
 /* Tur 2 (19 Aralık 2026): MB'larca yapıştırılan taslak depolamayı doldurup sonraki bütün kayıtları düşürüyordu (başka alıştırmaya
    geçilse de, çünkü taslak bellekte kalıyordu). TASLAK_SINIR'ı aşan metin kayda yazılmaz, ekranda durur. */
 const TASLAK_SINIR = 100000; let taslakUyarildi = false;
-function kayitMetni() { return JSON.stringify(P, (k, v) => { if (typeof v === 'string' && v.length > TASLAK_SINIR) { if (!taslakUyarildi) { taslakUyarildi = true; try { toast('Bu metin çok uzun (' + v.length.toLocaleString('tr-TR') + ' karakter), kaydedilmiyor. İlerlemen kaydedilmeye devam ediyor.'); } catch (er) { /* */ } } return undefined; } return v; }); }
-const KAYIT_YAZILAMADI = 'İlerleme bu tarayıcıya kaydedilemedi: depolama dolu ya da kapalı (gizli pencere). Kaybetmemek için İlerlemem sayfasından yedeği indir.';
-function save() { if (KESIT_STORAGE.isBlocked()) return; clearTimeout(saveT); saveT = setTimeout(() => { P._ts = Date.now(); writeOzet(); try { KESIT_STORAGE.setItem(KEY, kayitMetni()); STORE_OK = true; } catch (e) { STORE_OK = false; if (!storeWarned) { storeWarned = true; toast(KAYIT_YAZILAMADI); } } try { window.dispatchEvent(new CustomEvent('pbi-saved')); } catch (e) {} }, 150); }
-function flushSave() { if (KESIT_STORAGE.isBlocked()) return; clearTimeout(saveT); P._ts = Date.now(); writeOzet(); try { KESIT_STORAGE.setItem(KEY, kayitMetni()); STORE_OK = true; } catch (e) { STORE_OK = false; } }
+function kayitMetni(o) { return JSON.stringify(o, (k, v) => { if (typeof v === 'string' && v.length > TASLAK_SINIR) { if (!taslakUyarildi) { taslakUyarildi = true; try { toast('Bu metin çok uzun (' + v.length.toLocaleString('tr-TR') + ' karakter), kaydedilmiyor. İlerlemen kaydedilmeye devam ediyor.'); } catch (er) { /* */ } } return undefined; } return v; }); }
+/* Yazma, "kaydedilemedi" uyarısı, yer dolunca önce taslakların bırakılması, kalıcı saklama ve yedek hatırlatması beş Kesit'in ortak
+   parçasındadır (kesit-kayit.js, KGH-01). Burada kalan: alan listesi, bekletme süresi, kurtarma katmanı (KESIT_STORAGE), birleştirme. */
+const KAYIT = KESIT_KAYIT.kur({ uygulama: 'powerbi', anahtar: KEY, depo: KESIT_STORAGE, uyar: m => toast(m) });
+function yazKayit() { const s = KAYIT.yaz(() => kayitMetni(P), () => kayitMetni(Object.assign({}, P, { drafts: {} }))); STORE_OK = s.tamam; return s.tamam; }
+function save() { if (KESIT_STORAGE.isBlocked()) return; clearTimeout(saveT); saveT = setTimeout(() => { P._ts = Date.now(); writeOzet(); yazKayit(); try { window.dispatchEvent(new CustomEvent('pbi-saved')); } catch (e) {} }, 150); }
+function flushSave() { if (KESIT_STORAGE.isBlocked()) return; clearTimeout(saveT); P._ts = Date.now(); writeOzet(); yazKayit(); }
 /* Aktif süre: sayfa görünür ve son 60 saniyede etkileşim varken dakika sayılır */
 let actAt = Date.now(), actSn = 0;
 ['pointerdown', 'pointermove', 'keydown', 'scroll', 'touchstart'].forEach(n => window.addEventListener(n, () => { actAt = Date.now(); }, { passive: true, capture: true }));
@@ -85,16 +88,15 @@ window.addEventListener('pagehide', flushSave); document.addEventListener('visib
 /* Aynı tarayıcıda iki sekme: öbür sekmenin kaydı bu sekmenin belleğine birleştirilir (PBI_SYNC.merge: hiçbir şey silinmez).
    Yoksa son yazan sekme (sekme gizlenirken flushSave de yazar) öbüründe çözülen alıştırmaları silerdi. Birleştirme kendi başına
    yazmaz; öbür sekmede ilerleme sıfırlandıysa (sifirlandi daha yeni) sıfırlama benimsenir. Ön test 18 Aralık 2026. */
-window.addEventListener('storage', ev => {
-  if (ev.key !== KEY || !ev.newValue || KESIT_STORAGE.isBlocked() || !window.PBI_SYNC) return;
-  let o; try { o = JSON.parse(ev.newValue); } catch (x) { return; } if (kindOf(o) !== 'object') return;
+KAYIT.dinle(o => {
+  if (KESIT_STORAGE.isBlocked() || !window.PBI_SYNC) return;
   const sifir = (+o.sifirlandi || 0) > (+P.sifirlandi || 0);
   const n = sanitize(sifir ? o : window.PBI_SYNC.merge(P, o)); if (!sifir && (+o.sifirlandi || 0) > 0) n.sifirlandi = Math.max(+P.sifirlandi || 0, +o.sifirlandi);
   Object.keys(P).forEach(k => { delete P[k]; }); Object.assign(P, n); writeOzet();
   if (sifir) render(); else try { renderStats(); } catch (x) { /* yan çubuk yoksa geç */ }
 });
 /* Dışarıdan gelen ilerlemeyi (dosya ya da bulut) yerine koy; yazılamadıysa false döner (KPB-01: "birleştirildi" deyip kaydetmiyordu) */
-function replaceProgress(o) { const n = sanitize(o); Object.keys(P).forEach(k => { delete P[k]; }); Object.assign(P, n); writeOzet(); try { KESIT_STORAGE.setItem(KEY, kayitMetni()); STORE_OK = true; } catch (e) { STORE_OK = false; } render(); return STORE_OK; }
+function replaceProgress(o) { const n = sanitize(o); Object.keys(P).forEach(k => { delete P[k]; }); Object.assign(P, n); writeOzet(); yazKayit(); render(); return STORE_OK; }
 const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 const today = () => ymd(new Date());
 function streak() { let n = 0; const d = new Date(); if (!P.days[today()]) d.setDate(d.getDate() - 1); for (;;) { if (P.days[ymd(d)]) { n++; d.setDate(d.getDate() - 1); } else break; } return n; }
@@ -682,9 +684,10 @@ function daxErrHTML(er, src) {
   return '<div class="msg err"><b>DAX hatası</b><span class="vend">' + esc(msg) + '</span>' + tips.map(x => '<p class="errtip"><b>İpucu:</b> ' + esc(x) + '</p>').join('') + '</div>';
 }
 /* Aralıklı tekrar: ilk kez çözülen alıştırma 1, 3, 7, 16, 35 gün sonra yeniden sorulur */
-const RV_GAPS = [1, 3, 7, 16, 35];
-const addDaysYmd = n => { const d = new Date(); d.setDate(d.getDate() + n); return ymd(d); };
-function trackRv(k) { P.rv = P.rv || {}; if (!P.rv[k]) P.rv[k] = { b: 0, d: addDaysYmd(RV_GAPS[0]) }; }
+/* Aralıklar ve gün hesabı beş Kesit'in ortak kuralından (kesit-tekrar.js); davranış değişmedi */
+const RV_GAPS = KESIT_TEKRAR.ARALIK;
+const addDaysYmd = n => KESIT_TEKRAR.ekle(today(), n);
+function trackRv(k) { P.rv = P.rv || {}; KESIT_TEKRAR.ilk(P.rv, k); }
 function solved(l, i, k, quiet) {
   if (!P.ex[k]) { P.ex[k] = true; trackRv(k); addXP(l.ex[i].t === 'mc' ? 5 : 10); if (!quiet) toast('+' + (l.ex[i].t === 'mc' ? 5 : 10) + ' XP'); save(); }
   const b = document.querySelector('.steps button[data-step="' + (i + 1) + '"]'); if (b) b.classList.add('done');
@@ -1063,9 +1066,10 @@ function start() {
   window.addEventListener('hashchange', followHash);
   let rz = null; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { const d = VIEWS[S.view]; if (d && d.resize) d.resize(); }, 250); });
   fromHash(); writeOzet(); render(); revealPathSection();
+  if (!KESIT_STORAGE.isBlocked()) KAYIT.hatirlat({ ilerlemeVar: () => !window.claude && hasProgress(), indir: () => window.PBI_SYNC && window.PBI_SYNC.exportProgress() });
   /* Sıradaki ders, tıklanınca beklemesin diye açılıştan sonra alınır */
   const onceden = () => setTimeout(() => { const l = P.last && LMAP[P.last] ? LMAP[P.last] : LESSONS[0], n = nextLesson(goalPath()); govdeYukle(govdesiz([l, n])).catch(() => {}); }, 1500);
   if (document.readyState === 'complete') onceden(); else window.addEventListener('load', onceden);
 }
-window.PBI_CORE = { navflat: NAVFLAT, navsub: NAVSUB, govdesiz, govdeYukle, copyText, mergePilot, pilotSummary, hasProgress, startedIn, tipsTabs, nextOpen: firstOpen, isSkipped, skippedLv, goalPath, SITE, REPO_URL, sureDk, dkAralik, saatAralik, setStep, views: VIEWS, daxErrHTML, sanitize, replaceProgress, KEY, storeOk: () => STORE_OK, lessonRow, PMAP, PATHS, noteWrong, trackRv, RV_GAPS, addDaysYmd, solvedLesson: solved, nextBtn, FRESH, exView, exMount, curX, optOrder, hintsOf, exKey, streak, today, ymd, renderStats, lessonState, pct, myLevel, X, V, MODEL, $, esc, hl, enhance, go, render, view, P, save, toast, addXP, measureSet, fmtOf, guessFmt, LIB, LIBMAP, LEVELS, LVI, lvBadge, lvName, LESSONS, LMAP, ic, head, guide, spanW, mainW, bindMarks, openInStudio, daxBlock, daxDeps, resultTable, parseCol, fmtVal, start, state: () => S };
+window.PBI_CORE = { KAYIT, navflat: NAVFLAT, navsub: NAVSUB, govdesiz, govdeYukle, copyText, mergePilot, pilotSummary, hasProgress, startedIn, tipsTabs, nextOpen: firstOpen, isSkipped, skippedLv, goalPath, SITE, REPO_URL, sureDk, dkAralik, saatAralik, setStep, views: VIEWS, daxErrHTML, sanitize, replaceProgress, KEY, storeOk: () => STORE_OK, lessonRow, PMAP, PATHS, noteWrong, trackRv, RV_GAPS, addDaysYmd, solvedLesson: solved, nextBtn, FRESH, exView, exMount, curX, optOrder, hintsOf, exKey, streak, today, ymd, renderStats, lessonState, pct, myLevel, X, V, MODEL, $, esc, hl, enhance, go, render, view, P, save, toast, addXP, measureSet, fmtOf, guessFmt, LIB, LIBMAP, LEVELS, LVI, lvBadge, lvName, LESSONS, LMAP, ic, head, guide, spanW, mainW, bindMarks, openInStudio, daxBlock, daxDeps, resultTable, parseCol, fmtVal, start, state: () => S };
 })();

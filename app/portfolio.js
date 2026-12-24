@@ -47,11 +47,6 @@ document.addEventListener('pbi-rendered', ev => {
 document.addEventListener('pbi-lesson-done', ev => gcEvent('ders-bitti/' + ev.detail.id, 'Ders bitti: ' + ev.detail.title));
 document.addEventListener('pbi-placement', ev => gcEvent('seviye-testi/' + ev.detail.lv, 'Seviye testi: ' + ev.detail.lv));
 
-/* ---------- Kalıcı depolama: tarayıcıdan bu sitenin verisini kendiliğinden silmemesini iste ---------- */
-let persistAsked = false;
-function askPersist() { if (persistAsked) return; persistAsked = true; try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(ok => ok || navigator.storage.persist()).catch(() => {}); } catch (e) {} }
-window.addEventListener('pbi-saved', askPersist);
-
 /* ---------- Ana sayfa: karşılama kapıları ve yedekleme hatırlatması ---------- */
 const doneCount = () => Object.keys(P.done || {}).filter(k => C.LMAP[k]).length;
 function welcomeHTML() {
@@ -63,6 +58,7 @@ function welcomeHTML() {
     '</div></section>';
 }
 function backupHTML() {
+  if (C.KAYIT.gecikme()) return '';   // sayfanın üstünde 30 günlük hatırlatma şeridi varken ikinci kart çıkmaz
   if (window.claude) return '';
   const d = doneCount(); if (d < 10 || d - (P.bkDone || 0) < 10) return '';
   return '<section class="panel bkcard"><div class="grow"><b>İlerlemeni yedekle</b><span class="muted" style="font-size:.88rem">' + d + ' ders bitirdin. İlerlemen bu tarayıcıda saklanıyor; küçük bir dosyaya kaydedersen kaybolmaz, başka cihazda da devam edersin.</span></div><button class="btn sm pri" data-act="prog-export" data-kbk="1">Dosyaya kaydet</button></section>';

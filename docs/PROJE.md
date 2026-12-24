@@ -70,6 +70,11 @@ Dersler tek bir yıldız şema üzerinde çalışır. Ortada olay tablosu, çevr
 
 **İlerleme kaydı:** Tarayıcıda `pbipatika.v1` anahtarında durur. Eski ad bilerek korunuyor; değişseydi eski kullanıcıların ilerlemesi kaybolurdu.
 
+- **Kim yazıyor?** `app/kesit-kayit.js`. Bu dosya beş Kesit'te aynıdır, kaynağı ysfdurak.com deposunda `sablonlar/kesit-cekirdek/`. Beş mağazanın aynı kasayı kullanması gibi: kasa bir yerde onarılır, hepsinde düzelir. Kopyayı elle değiştirirsen `tests/kesit-cekirdek.cjs` durdurur. Power BI'da ortak parça ince bir katmandır: bozuk kaydı koruyan `recovery.js`, birleştirme ve alan listesi yerinde duruyor.
+- **Yer dolarsa:** Önce yarım taslaklar kayıttan çıkar, ilerleme yazılır ve ekranda söylenir. Beş Kesit aynı adresteki tek depoyu paylaşır (yaklaşık 5 milyon karakter).
+- **Yedek hatırlatması:** 30 gündür yedek almayan kişiye sayfanın üstünde şerit çıkar; o sırada ana sayfadaki "İlerlemeni yedekle" kartı gösterilmez.
+- **Tekrar:** 1, 3, 7, 16, 35 gün kuralı `app/kesit-tekrar.js` dosyasında. Davranış değişmedi. İki sekme açıkken bir sekmenin öbüründe yapılmış tekrarı geri alması düzeldi.
+
 ## 4. Teknoloji seçimleri
 
 | Seçim | Neden | Elenen alternatif |
@@ -270,6 +275,7 @@ Kasım turunun örneklem testi:
 
 | Tarih | Değişiklik |
 |---|---|
+| 2026-12-24 | Ortak kayıt ve tekrar parçası (KGH-01, KGH-05), yer dolunca önce taslakların bırakılması, 30 günlük yedek hatırlatması, iki sekmede tekrar kaybı düzeldi. **Ders:** kayıt kodunu değiştirmeden önce yayındaki sürümün kendi koduyla dolu bir kayıt üretildi (882 alıştırma) ve yeni sürümde alan alan karşılaştırıldı (`tests/kayit_test.py`) |
 | 2026-12-24 | Kalan bulgular: ders metinleri ayrı dosyalarda (§14.5), Ctrl+K araması ve menüde açık duran iki araç (KPB-04), İngilizce turdaki sayılar içerikten, rapor grafiklerinde kesilen eksen etiketi (24 raporun 11'i), `c29.js`'te "siz" kipi |
 | 2026-12-24 | Belge `docs/PROJE.md` oldu ve bugünkü koda göre güncellendi: sayılar, veri modeli dersi, filtre bağlamı turu, denetim kademeleri, değiştirme haritası, sorun giderme, zor sorular, sözlük. Aynı gün: ortak gezinme |
 | 2026-12-22 / 23 | Şıklar yedi turda yeniden yazıldı, kör çözücü denetimi CI'da; dolu depoda yedek uyarısı |

@@ -6,7 +6,7 @@
    Standart çıktıya çekirdek dosya listesini yazar. Ders dosyası dersler dışında bir şey tanımlarsa derleme durur. */
 const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = require('crypto'), assert = require('assert/strict');
 const [MIN, CIKTI, ...dosyalar] = process.argv.slice(2);
-const dersMi = f => /^(c\d+|x_\w+|deep)\.js$/.test(f), arayuz = f => /^(ortak-gezinme|app|pq|gv|gorevkagidi|practice|examui|arena|guides|career|sync|portfolio|bilinen-sinirlar|vdata|ara|pages)\.js$/.test(f);
+const dersMi = f => /^(c\d+|x_\w+|deep)\.js$/.test(f), arayuz = f => /^(ortak-gezinme|kesit-kayit|kesit-tekrar|app|pq|gv|gorevkagidi|practice|examui|arena|guides|career|sync|portfolio|bilinen-sinirlar|vdata|ara|pages)\.js$/.test(f);
 const W = { console }; W.window = W; vm.createContext(W);
 const calistir = f => vm.runInContext(fs.readFileSync(path.join(MIN, f), 'utf8'), W, { filename: f });
 const IZIN = new Set(['PBI_LESSONS', 'PBI_ORDER', 'PBI_LEVEL_OF', 'PBI_EXT']);

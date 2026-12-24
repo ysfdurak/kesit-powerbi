@@ -55,7 +55,7 @@ C.view('pratikSoru', { render: viewPratikSoru, mount: () => C.exMount(), hash: '
 
 /* ---------- Aralıklı tekrar ---------- */
 const today = () => C.today();
-function dueList() { return Object.keys(P.rv || {}).filter(k => exByKey(k) && P.rv[k].d <= today()).sort((a, b) => P.rv[a].d < P.rv[b].d ? -1 : 1); }
+function dueList() { return KESIT_TEKRAR.bekleyen(P.rv, exByKey, today()); }
 function rvCard(k, extra) { const x = exByKey(k); return '<div class="rcard"><span style="min-width:0">' + C.lvBadge(x.lv) + ' <small>' + esc(x.title) + '</small><span class="qt">' + esc(plain(x.e.q).slice(0, 140)) + '</span></span>' + (extra || '') + '</div>'; }
 const RVS = { k: null, wrong: false, done: 0 };
 function viewReview(id) {
@@ -80,10 +80,10 @@ function reviewItem(k) {
 }
 function rvAnswer(ok) {
   const k = RVS.k; const r = P.rv[k]; if (!r) return;
-  if (!ok) { if (!RVS.wrong) { RVS.wrong = true; r.b = 0; r.d = C.addDaysYmd(1); C.save(); } return; }
+  if (!ok) { if (!RVS.wrong) { RVS.wrong = true; r.b = 0; r.d = C.addDaysYmd(1); r.s = Date.now(); C.save(); } return; }
   if (r.d > today() && r.last === today()) return; // aynı gün ikinci kez sayma
   if (!RVS.wrong) r.b = Math.min(r.b + 1, C.RV_GAPS.length - 1);
-  r.d = C.addDaysYmd(RVS.wrong ? 1 : C.RV_GAPS[r.b]); r.last = today(); P.rvc = (P.rvc || 0) + 1; C.addXP(3); C.save(); C.toast(RVS.wrong ? 'Yarın tekrar sorulacak' : 'Sonraki tekrar: ' + C.RV_GAPS[r.b] + ' gün sonra (+3 XP)');
+  r.d = C.addDaysYmd(RVS.wrong ? 1 : C.RV_GAPS[r.b]); r.last = today(); r.s = Date.now(); P.rvc = (P.rvc || 0) + 1; C.addXP(3); C.save(); C.toast(RVS.wrong ? 'Yarın tekrar sorulacak' : 'Sonraki tekrar: ' + C.RV_GAPS[r.b] + ' gün sonra (+3 XP)');
 }
 C.view('review', { render: viewReview, mount: () => C.exMount(), hash: 'tekrar', dersler: () => Object.keys(P.rv || {}).map(k => C.LMAP[k.slice(0, k.lastIndexOf(':'))]) });
 

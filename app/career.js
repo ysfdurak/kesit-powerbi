@@ -321,8 +321,8 @@ async function downloadData() {
 }
 async function saveFile(filename, data) {
   try { const dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null;
-    if (dl) { await dl.save({ filename, data }); C.toast('İndirildi: ' + filename); return; } } catch (e) { if (e && e.code === 'declined') return; }
-  try { const url = URL.createObjectURL(data instanceof Blob ? data : new Blob([data])); const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000); }
+    if (dl) { await dl.save({ filename, data }); C.toast('İndirildi: ' + filename); return true; } } catch (e) { if (e && e.code === 'declined') return; }
+  try { const url = URL.createObjectURL(data instanceof Blob ? data : new Blob([data])); const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000); return true; }
   catch (e) { C.toast('Bu görünümde indirme yapılamıyor.'); }
 }
 function certHtml(id) {

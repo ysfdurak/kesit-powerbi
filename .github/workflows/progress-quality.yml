@@ -28,6 +28,7 @@ jobs:
       - run: node tests/artifact.cjs
       - run: node tests/hiddenval.js # her çözüm kendi gizli testlerini geçer, ALL/ALLSELECTED mutasyonları yakalanır
       - run: node tests/yolval.js # doğrulayıcıların ders listesi derleme listesiyle aynı (hata defteri korumasıydı ama CI'da koşmuyordu)
+      - run: node tests/kesit-cekirdek.cjs # ortak kayıt ve tekrar parçası kaynakla aynı (ysfdurak.com/sablonlar/kesit-cekirdek)
       - run: node tests/ortak-sozluk.cjs # beş Kesit'te aynı düğme ve ileti adları (karar 19 Aralık 2026)
       - run: node tests/soru-denetimi.cjs # konuyu bilmeyen çözücü şıkların biçiminden cevabı bulamasın (22 Aralık 2026)
   tarayici-on-test:
@@ -35,6 +36,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install playwright==1.* && python3 -m playwright install --with-deps chromium
+      - run: python3 tests/kayit_test.py # yayındaki sürümün dolu kaydı ve yedeği eksiksiz açılsın, tekrar kuralı, dolu depo (24 Aralık 2026)
       - run: python3 tests/tarayici_on_test.py # iki sekme, Baştan başla geri al, toplamsız alıştırmada gizli test (ön test 18 Aralık 2026)
   ekran:
     # Ortak ekran testi (ysfdurak.com/sablonlar/ekran-testleri), karar 19 Aralık 2026

@@ -2,7 +2,7 @@
    karşılaştırır. ghpack.sh her derlemede çağırır; fark varsa paket çıkmaz. */
 const fs = require('fs'), path = require('path'), vm = require('vm'), assert = require('assert/strict');
 const paket = path.resolve(process.argv[2]), app = path.resolve(__dirname, '..');
-const arayuz = f => /^(config|recovery|ortak-gezinme|app|pq|gv|gorevkagidi|practice|examui|arena|guides|career|sync|portfolio|bilinen-sinirlar|vdata|ara|pages)\.js$/.test(f);
+const arayuz = f => /^(config|recovery|ortak-gezinme|kesit-kayit|kesit-tekrar|app|pq|gv|gorevkagidi|practice|examui|arena|guides|career|sync|portfolio|bilinen-sinirlar|vdata|ara|pages)\.js$/.test(f);
 const K = { console }; K.window = K; vm.createContext(K);
 for (const m of fs.readFileSync(app + '/index.html', 'utf8').matchAll(/src="([^"]+\.js)"/g)) if (!arayuz(m[1])) vm.runInContext(fs.readFileSync(app + '/' + m[1], 'utf8'), K, { filename: m[1] });
 const P = { console }; P.window = P; vm.createContext(P);
