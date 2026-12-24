@@ -1,8 +1,9 @@
 {
   "schema": 1,
   "date": "2026-12-24",
-  "sourceCommit": "30856242a6684594b8c15a6e877270fe9fb02fa9",
+  "sourceCommit": "57ce24f42eed0e6b1dad94293b871c2c1006c62e",
   "checks": [
+    "Ortak kayıt ve tekrar parçası: önceki yayının dolu kaydı (882 alıştırma) ve yedeği alan alan aynı açılıyor; yer dolunca önce taslaklar bırakılıyor; 30 günlük yedek hatırlatması",
     "Kalan bulgular: ders metinleri govde/ altında 30 dosya (161 ders kaynakla alan alan aynı), açılış paketi gzip 1,43 → 0,79 MB; Ctrl+K araması; İngilizce tur sayıları içerikten; eksen etiketi kesilmiyor",
     "Makale önerisi Ö-017: yeni ders olay-kpi (Olay günlüğünden KPI: hacim, süre, oran); 3 DAX + 3 senaryo sorusu; lessonval, exval (497), snip (427), longest, yolval SORUN 0; doğrulayıcı listelerine c29–c31 eklendi (c29–c30 alıştırmaları da artık denetleniyor)",
     "6 kurtarma kontrolü",
@@ -29,9 +30,9 @@
   ],
   "files": {
     "index.html": "9293e76ac374525d4b13032bb6257551e2e94647bb16e3c79d23569e841989f3",
-    "kesit.js": "d5ff3da4880f48af37effee9b62a968688b8b39392a4c37aec721951ff33027d",
+    "kesit.js": "09532da9a6569612926cc500dc124f98c6ede3f09f8d3ce9d006bb2a1a5d9775",
     "config.js": "52eec5e4a5b9bd6ef42b41f004d985ada5a70b9e4761858da57f76e1228b0ddf",
-    "sw.js": "e929df54c9eeb59f104f8c7af0aa972e7e60c5797b44cc2856f90728ac721100",
+    "sw.js": "633c01ff30e8f96e5fa082476a10c9ca4c44148b1abcf1b7cfc21ed9031cc9bd",
     "veri/wms-sevkiyat/sevkiyat.csv": "01e1d34773073f013b630a031abb992d5b8b2387e79a77c14caad4733020444a",
     "veri/wms-sevkiyat/BRIF-UAT.md": "6c20ca28f337328b0f2db26ef4b261bd895f9ab16d9926f17dfcc07876d14664",
     "ders/dp600/index.html": "155368d4f4e44b44d4ca9ed972798710ca32b73704c2890ca248a5f52a77a064",
@@ -44,7 +45,7 @@
     "vaka/depo/dax.js": "223ce136219959b10083bd07f8355345fa9f785069bbb6006af0a78f38a19599",
     "tests/vaka-depo.cjs": "70b57822b845fc2b8583f3c5dd7213b1f1b1eeaaad33590e34a6ed6d309838c1",
     "sitemap.xml": "6e75db5abd61393104cc45d1dbcf222d92d9e39646a01a84c888409bb1d706e6",
-    ".github/workflows/release-quality.yml": "cd83103911e8e7cc650c2931ac968de3a2a8c86af8f848c4ca679451f21d27bf",
+    ".github/workflows/release-quality.yml": "eddd80cfee1eaba0847e51a012dc2ba9b4ab289a7d01b909d6998d74fb1535bc",
     "ders/hesap-tablolar/index.html": "e2d88a183372e99e7a98e40f648232b7d52eaaa8cfdd2cec6fb0e5a1b55f7adc",
     "KALAN-GOREVLER.md": "1e7a93a83bc729a1407068b19b0ede2576380099abd9687aa7ddf1ba856a5b83",
     "referans-rapor/README.md": "465b6672cb6dae4cab51488c96f4bb869600d1bac20af715236761b306f46486",
