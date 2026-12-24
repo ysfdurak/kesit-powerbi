@@ -163,7 +163,7 @@ Sayfa ve beklenen sonuçlar `app/build/gh/static/vaka/depo/` içindedir (ürete�
 
 ## Görsel kurma, model kurma ve Desktop çalışma paketi (Kasım 2026, 4 aşama)
 
-Kesit Power BI'ı Kesit Excel'in uygulamalı düzeyine çıkarma turu. Ayrıntı ve gerekçe `docs/PROJE_REHBERI.md` › 13.
+Kesit Power BI'ı Kesit Excel'in uygulamalı düzeyine çıkarma turu. Ayrıntı ve gerekçe `docs/PROJE.md` › 13.
 
 - **`gv.js`** iki yeni alıştırma türü: `t: 'gorsel'` (görsel türü, eksen, gösterge, değerler, görsel filtresi, sıralama, İlk N, görsel hesaplama) ve `t: 'model'` (ilişki uçları, kardinalite, yön, etkin/pasif). Çözüm `sol`, denetim kuralı `kural` alanındadır; veri `X.query` ile aynı motordan gelir. Görsel hesaplama mini dili `vcParse`/`vcEval`.
 - **`x_gorsel.js`** var olan derslere görsel/model alıştırmaları ekler (`ext(id, ex)`), **`c29.js`** sekiz yeni uygulamalı DAX dersi (`add(after, ders)` ile PBI_ORDER'a girer; `yollar.js` grupları da güncellenmeli), **`x_ek.js`** finans, istatistik, yarı toplanabilir, DAX sorgusu, artımlı yenileme alıştırmaları.

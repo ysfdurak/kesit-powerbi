@@ -1,6 +1,8 @@
-# Kesit Power BI · proje rehberi
+# Kesit Power BI · Proje dokümanı
 
 Yaşayan hâkimiyet dokümanı. Amaç: kodu Claude yazmış olsa da projeyi açıp anlatabilmen, bir mülakatta kararları savunabilmen. Geliştirme ayrıntısı (komutlar, yollar, doğrulayıcı listesi) `NASIL.md` içindedir; bu doküman "ne, neden, nasıl çalışıyor" sorularına cevap verir. Doğrulanamayan bilgi **[doğrulanacak]** diye işaretlidir.
+
+**Nasıl okunur:** 15 dakikan varsa §1, §2 ve §9. Bir saatin varsa §3 ve §5'i ekle; DAX motorunun mantığı orada. Sonra §10'u kapalı cevapla dene.
 
 ## 1. Bir bakışta
 
@@ -8,21 +10,25 @@ Yaşayan hâkimiyet dokümanı. Amaç: kodu Claude yazmış olsa da projeyi aç�
 |---|---|
 | Ne | Tarayıcıda çalışan Türkçe Power BI ve DAX öğrenme uygulaması. Ders, alıştırma, örnek rapor, Power Query Lab, vaka veri setleri, sınav ve mülakat hazırlığı. |
 | Kimin için | Power BI'a yeni başlayan analistten PL-300 / DP-600 hazırlığı yapana kadar. Power BI Desktop olmayan (Mac, telefon) öğrenci de dersleri çözebilir. |
-| Canlı | https://ysfdurak.github.io/kesit-powerbi/ |
+| Canlı | https://kesit.ysfdurak.com/powerbi/ (15 Aralık 2026'dan beri; eski GitHub Pages adresi yönlendirir) |
 | Depo | `ysfdurak/kesit-powerbi`. `kaynak` dalı = kaynak kod ve testler, `main` dalı = derlenmiş site (elle düzenlenmez). |
-| Sayılar (Kasım 2026 sonu) | 158 ders, 1.438 alıştırma (710 çoktan seçmeli, 411 DAX ölçüsü, 142 DAX sorgusu, 50 görsel kurma, 9 model kurma, 78 M kodu, 38 Power Query Lab), DAX motorunda 260 işlev |
-| Sunucu | Yok. GitHub Pages'te statik site; ilerleme tarayıcıda (`localStorage`, anahtar `pbipatika.v1`). Kalıcı hesap ya da sınıf takibi istenirse VPS gerekir. |
-| Lisans | Kod PolyForm Shield 1.0.0, içerik ve veri CC BY-NC 4.0 |
+| Sayılar (24 Aralık 2026) | 161 ders, 1.459 ders içi alıştırma (727 çoktan seçmeli, 414 DAX ölçüsü, 143 DAX sorgusu, 50 görsel kurma, 9 model kurma, 78 M kodu, 38 Power Query Lab), 117 pratik görevi, 12 öğrenme yolu, 24 örnek rapor (104 sayfa), 262 sınav sorusu, 185 mülakat sorusu; DAX motorunda 260 işlev |
+| Sunucu | Yok. Cloudflare Workers üzerinde statik site; ilerleme tarayıcıda (`localStorage`, anahtar `pbipatika.v1`). Kalıcı hesap ya da sınıf takibi istenirse VPS gerekir. |
+| Lisans | Kod, ders içeriği ve veri: PolyForm Shield 1.0.0 |
 
 ## 2. Sorun ve kararlar
 
 **Sorun:** Power BI öğrenmek için Windows ve Desktop gerekir; Türkçe kaynaklar video ağırlıklıdır ve öğrencinin yazdığı ölçünün doğru olup olmadığını kimse denetlemez.
 
-**Senin kararların:**
+**Kararlar ve bedelleri:**
 - Desktop'u taklit etmek yerine **DAX'ı tarayıcıda hesaplayan bir motor** yazmak. Öğrenci ölçüyü yazar, motor bir tablo görselindeki gibi her satırda hesaplar, doğru çözümle hücre hücre karşılaştırır.
 - Tek bir hayali şirket (**Anadolu Market**) üzerinde bütün dersler; Kesit SQL ile aynı siparişler. Vaka paketleri (Ilgaz Bank, Kanat Havayolları, Lezzet Kurye, Pusula İK, Pedal İzmir) ayrı.
 - Motorun bilmediği her şeyi açıkça söylemek (`data-notry`, `bilinen-sinirlar.js`, NASIL.md › Bilinen motor sınırları) ve Desktop'la 6 tur karşılaştırma yapmak.
-- Kasım 2026: Kesit Power BI'ı Kesit Excel'in uygulamalı düzeyine çıkarmak (bkz. 13).
+- Kasım 2026: Kesit Power BI'ı Kesit Excel'in uygulamalı düzeyine çıkarmak (kullanıcı kararı, bkz. 13).
+- 19 Aralık 2026: beş Kesit'te aynı düğme ve ileti aynı adı taşır (kullanıcı kararı; `tests/ortak-sozluk.cjs`).
+- Aralık 2026: şıklar konuyu bilmeyene cevabı vermesin. Şıklar yedi turda yeniden yazıldı.
+
+**Bedeli:** Motor Microsoft'un değildir. Her yeni DAX işlevi elle yazılır ve gerçek Power BI ile karşılaştırılır. Service, Fabric ve grafik biçimlendirmesi tarayıcıda gerçekten yapılamaz; bu konularda karar sorusu sorulur.
 
 ## 3. Mimari ve veri akışı
 
@@ -38,7 +44,8 @@ flowchart LR
     GK[gorevkagidi.js] --> A
   end
   A -->|build.sh| IX[index.html]
-  IX -->|ghpack.sh| GH[main dalı<br/>kesit.js tek dosya]
+  IX -->|ghpack.sh| GH[main dalı<br/>kesit.js + kesit-ek.js]
+  GH --> CF[Cloudflare Workers<br/>kesit.ysfdurak.com/powerbi]
   D -->|calisma.js| ZIP[veri/anadolu-market-calisma.zip<br/>PBIP]
 ```
 
@@ -46,14 +53,31 @@ flowchart LR
 - **Motor:** `X.query({rows, measures, values, slicers, totals})` bir tablo görselinin hücrelerini, `X.runQuery` bir `EVALUATE` sorgusunu, `X.evalMeasure` tek değeri hesaplar. Filtre bağlamı satır satır kurulur; ilişkiler yön ve etkinlik kurallarıyla yayılır.
 - **Alıştırma denetimi:** çözüm ve öğrenci ölçüsü aynı ızgarada (varsayılan `Kategoriler[Kategori] × Tarih[Yil]`, toplam satırıyla) hesaplanır; gizli dilimleyici testleri sabit sonuç yazan ölçüleri yakalar.
 
+### 3a. Veri modeli dersi: Anadolu Market
+
+Dersler tek bir yıldız şema üzerinde çalışır. Ortada olay tablosu, çevresinde "kim, ne, ne zaman" tabloları vardır:
+
+| Tablo | Satır | Rolü |
+|---|---|---|
+| Satislar | 1.620 | Olay (fact): her satır bir satış kalemi |
+| Tarih | 1.096 | Boyut: üç yılın her günü |
+| Musteriler · Urunler · Kategoriler | 150 · 40 · 7 | Boyut: kim aldı, ne aldı |
+| Hedefler | 252 | İkinci olay tablosu: satışla aynı boyutlara bağlanır |
+| StokGorunum | 1.440 | Anlık fotoğraf: stok günden güne toplanmaz, yarı toplanabilir ölçü dersi için |
+| Talepler · Projeler · Giderler | 270 · 14 · 186 | Başka bölümlerin verisi |
+
+**Depodan benzetme:** Satislar hareket fişleridir, Urunler ürün kartıdır. Ürünün adını her fişe yazmazsın; fişte kod durur, ad karttan okunur. İlişki o koddur. Filtre karttan fişe doğru akar: "Kitap" kartlarını seçersen yalnız onların fişleri kalır.
+
+**İlerleme kaydı:** Tarayıcıda `pbipatika.v1` anahtarında durur. Eski ad bilerek korunuyor; değişseydi eski kullanıcıların ilerlemesi kaybolurdu.
+
 ## 4. Teknoloji seçimleri
 
 | Seçim | Neden | Elenen alternatif |
 |---|---|---|
-| Saf JavaScript, derleyicisiz | Paket tek dosya, sunucu yok, claude.ai önizlemesinde de çalışır | React/Vite: bu ölçekte fayda getirmeden derleme zinciri ekler |
+| Saf JavaScript; derleme yalnız birleştirme ve küçültme | Çatı yok, sunucu yok; `ghpack.sh` dosyaları birleştirip esbuild ile küçültür | React/Vite: bu ölçekte fayda getirmeden derleme zinciri ekler |
 | Kendi DAX motoru | Öğrencinin yazdığı DAX'ı çalıştırmak için başka yol yok (Analysis Services tarayıcıda çalışmaz) | Ezber cevap karşılaştırma: farklı ama doğru çözümü reddeder |
 | PBIP + gömülü CSV (çalışma paketi) | Dosya yolu ve ağ geçidi gerekmez; Desktop'ta açıp yenilemek yeter; metin dosyası olduğu için üretilebilir ve git'te okunur | .pbix: ikili ve belgelenmemiş biçim, kodla üretilemez |
-| Görev kâğıdı tarayıcıda üretilir | Beklenen sonuçlar her zaman motorla aynı; 158 ayrı dosya depolamaya gerek yok | Önceden üretilmiş dosyalar: içerik değişince eskir |
+| Görev kâğıdı tarayıcıda üretilir | Beklenen sonuçlar her zaman motorla aynı; 161 ayrı dosya depolamaya gerek yok | Önceden üretilmiş dosyalar: içerik değişince eskir |
 
 ## 5. Kod turu
 
@@ -63,13 +87,107 @@ flowchart LR
 - `app/gorevkagidi.js` — `kagit(ders)` Markdown üretir: her DAX görevinin beklenen tablosu (ızgaranın her sütunu ayrı), görsel görevin kategori/değer tablosu, model görevinin ilişki listesi; çözümler en sonda.
 - `app/build/calisma.js` — Node'da modeli yükler, her tabloyu CSV'ye çevirir, deflate + base64 ile M ifadesine gömer, `model.bim` (compatibilityLevel 1600, tr-TR), boş bir PBIR raporu, `DOGRULAMA.md` (motorun kontrol değerleri) yazar ve zip'ler. Ölçüler yalnız paketteki tablolara dayananlardan ve motorda hatasız çalışanlardan seçilir.
 
+### 5a. Bir ölçünün yolculuğu: filtre bağlamı
+
+**Neden var?** DAX'ta aynı ölçü tablonun her hücresinde başka sayı verir. Bunu anlamadan yazılan ölçü tesadüfen doğru olur. Motor bu davranışı gerçekten hesaplar, taklit etmez.
+
+Öğrenci `SUM(Satislar[Tutar])` yazdı; ekranda satırlar Kategori. "Kitap" hücresi için:
+
+1. Motor filtre bağlamını kurar: Kategoriler[Kategori] = Kitap.
+2. `visible(ctx, 'Satislar')` hangi satış satırlarının kaldığını bulur. Kısaltılmış hâli:
+
+```js
+const own = ctx.filters.filter(f => f.t === t);          // tablonun kendi filtreleri
+for (const r of rels(ctx, t)) {                          // bu tabloya filtre taşıyan ilişkiler
+  if (!tableFiltered(ctx, r.to)) continue;               // boyut süzülmemişse atla
+  const vis = visible(ctx, r.to);                        // önce boyutta kalan satırlar (kendini çağırır)
+  const ks = new Set(vis.map(i => tk[i]));               // kalan anahtarlar
+  idx = idx.filter(i => ks.has(fk[i]));                  // olay tablosunda yalnız o anahtarlar
+}
+```
+
+3. Kategoriler → Urunler → Satislar zinciri böyle yürür: işlev kendini çağırdığı için iki basamaklı yol da çalışır.
+4. Kalan satırların Tutar'ı toplanır.
+
+`CALCULATE` ise yeni bir bağlam kurup ifadeyi onun içinde hesaplar:
+
+```js
+FN.CALCULATE = (eng, a, st) => { … const ctx = calcCtx(eng, a.slice(1), st, 'CALCULATE');
+  return evS(eng, a[0], { ctx, frames: [], vars: st.vars }); };
+```
+
+`frames: []` satırı önemlidir: satır bağlamı boşalır, çünkü filtreye çevrilmiştir. Mülakatta "bağlam geçişi" diye sorulan şey budur.
+
+### 5b. Cevap nasıl denetleniyor?
+
+Cevap metni karşılaştırılmaz; sonuç üç kademede karşılaştırılır:
+
+| Kademe | Neyi yakalar |
+|---|---|
+| Görünen tablo, toplam satırıyla | Yanlış hesap |
+| İki yeni veri senaryosu (`dataIssue`) | Sonucu tek tek elle yazmak |
+| Gizli dilimleyici (`autoHidden`, `denetim.js`) | `ALL` ile `ALLSELECTED`, `HASONEVALUE` ile `ISINSCOPE` farkı |
+
+- **Yanlış yol:** çözüm metniyle öğrencinin metnini karşılaştırmak. `SUMX(Satislar, Satislar[Tutar])` doğru olduğu hâlde kalırdı. `tests/newdata.cjs` bunun ve `CALCULATE(SUM(…))`'un kabul edildiğini, sahte sabit cevabın reddedildiğini sınar.
+- **Denetçinin denetimi:** `tests/hiddenval.js` doğru çözümleri bilerek bozar (`ALL` yerine `ALLSELECTED` gibi). 24 Aralık 2026'da 63 bozmanın 63'ü yakalandı.
+
+### 5c. "Şunu değiştirmek istersem" haritası
+
+Bütün değişiklikler `kaynak` dalında yapılır.
+
+| İstek | Dosya ve sıra |
+|---|---|
+| Ders metni | İlgili `app/c*.js` ya da `x_*.js` → `sh app/build/build.sh` → `node tests/hiddenval.js` |
+| Yeni ders | `add(after, ders)` → `yollar.js` (aşama) → `node tests/yolval.js` |
+| Yeni DAX işlevi | `app/dax.js`: `ARITY` ve `FN` → `extra.js` kataloğu → `node tests/argval.js` → Desktop karşılaştırması |
+| Görsel ya da model görevi | `app/x_gorsel.js` → `node tests/gvval.js` |
+| Şık | İlgili dosya → `node tests/soru-denetimi.cjs` |
+| Yeni JS dosyası | `app/build/build.sh` listesine doğru sıraya yaz |
+| Yayına almak | `sh app/build/ghpack.sh` → çıkan klasör `main` dalına PR ile (§6) |
+
 ## 6. Sunucu ve yayın
 
-Sunucu yok. `kaynak` dalında `sh app/build/ghpack.sh` → `scratchpad/gh/kesit-powerbi/` → içerik `main` dalına PR ile gelir → GitHub Pages yayınlar. Ortak altyapı (Cloudflare, alan adı) için `ysfdurak.com` › `docs/NASIL-CALISIR.md`.
+Uygulama sunucusu yok. İki dal, iki iş:
+
+1. `kaynak`: düzenlenen kod, testler ve bu belge. Değişiklik önce buraya PR olur.
+2. `sh app/build/ghpack.sh` paketi üretir: dosyaları birleştirir, küçültür, 161 ders okuma sayfasını yazar, README ve `content-manifest.json` sayılarını içerikten üretir, paket boyutunu sınırla karşılaştırır.
+3. Paket `main` dalına ikinci bir PR ile gelir ("yayın kopyası"). `main` elle düzenlenmez.
+4. Cloudflare Workers `main`'i yayınlar (`wrangler.jsonc`).
+
+- **Neden iki dal?** Ziyaretçi tek büyük dosya indirir, biz 100'den çok küçük dosyada çalışırız. Bedeli: bir düzeltme iki PR ister ve biri unutulursa yayındaki sürüm geride kalır.
+- **Mühür:** `release-manifest.json` dosyaların parmak izini (SHA-256) tutar. Test edilen dosya ile yayınlanan dosya farklıysa CI durur.
+- **Kurum kurulumu:** `KURULUM.md`; paket bir web sunucusuna kopyalanır.
+
+### 6a. Sorun giderme
+
+| Belirti | Olası neden | Bak / yap |
+|---|---|---|
+| Düzeltme `kaynak`'ta var, sitede yok | Yayın kopyası PR'ı açılmamış | `ghpack.sh`, sonra `main`'e PR |
+| CI "test edilen dosyadan farklı" diyor | Dosya değişti, mühür yenilenmedi | `release-manifest.json` › `files` özetini güncelle |
+| `ghpack.sh` "JS paketi … aşıyor" deyip duruyor | Açılış paketi 5,1 MB ya da sıkıştırılmış 1,56 MB sınırını geçti | Bağımsız bir bölümü `EK=` listesine al (§14.3) |
+| Uygulama bomboş, konsolda CSP uyarısı | Satır içi betik değişti, özeti eski | `main`'de `node tools/csp-ozet.mjs index.html` |
+| Yeni ders hiçbir yolda görünmüyor | `yollar.js` aşaması o dersi kapsamıyor | `node tests/yolval.js` |
+| Bir sorgu saniyeler sürüyor | Büyük tabloda satır satır bağlam geçişi (Pedal İzmir) | Ölçüyü değişkenle (`VAR`) yeniden yaz |
 
 ## 7. Testler
 
-Node doğrulayıcıları `tests/` (NASIL.md › Testler). Bu turun örneklem testi:
+Node doğrulayıcıları `tests/` klasöründedir (NASIL.md › Testler). 24 Aralık 2026'da yerelde yeniden koşulanlar:
+
+| Komut | Sonuç |
+|---|---|
+| `node tests/hiddenval.js` | 414 DAX ölçüsü ve 143 sorgu; bozulmuş çözüm 63/63 yakalandı; SORUN 0 |
+| `node tests/gvval.js` | 59 görsel ve model görevi, 9 görsel hesaplama; SORUN 0 |
+| `node tests/yolval.js` | 12 yol, 161 ders; SORUN 0 |
+| `node tests/argval.js` | 8.580 ifade; SORUN 0 |
+| `node tests/mval.js` | 847 Power Query denetimi; SORUN 0 |
+| `node tests/exval.js` | 498 DAX görevi çözülebiliyor; hata 0 |
+| `node tests/soru-denetimi.cjs` | 1.178 soru; konuyu bilmeyen çözücü %32 (şans %25) |
+
+CI her PR'da bunların bir bölümünü, tarayıcı ön testini ve ekran testini koşar (`progress-quality.yml`).
+
+**Ölçülmüş sayılar.** Açılış paketi 4,67 MB, sıkıştırılmış 1,43 MB (sınır 5,1 / 1,56 MB); açılıştan sonra gelen bölüm 0,5 MB. Desktop karşılaştırması 6 tur: 1.112 ölçü ve 237 sorgu, 187 vaka ölçüsü, 207 Power Query sorgusu. Yük testi yok: hesap tarayıcıda, sunucu yalnız dosya veriyor.
+
+Kasım turunun örneklem testi:
 
 | Adım | Beklenen | Gözlenen | Durum |
 |---|---|---|---|
@@ -88,7 +206,9 @@ Node doğrulayıcıları `tests/` (NASIL.md › Testler). Bu turun örneklem tes
 - Görsel alıştırması grafik biçimlendirmesini (renk, başlık, eksen) denetlemez; yalnız görselin taşıdığı veriyi denetler.
 - 17 derste 3'ten az uygulamalı görev kaldı: tarayıcıda gerçeği yapılamayan Service konuları (çalışma alanı, paylaşım, yorum, kullanım izleme) ve iki görevli Fabric dersleri. Bunlara arayüz taklidi eklenmedi.
 - Çalışma paketinde ham tablolar yok; Power Query temizliği için vaka paketleri kullanılır.
-- **Şöyle daha iyi olur:** görev kâğıdı .md yerine doğrudan PBIP içine bir "Görevler" sayfası (metin kutularıyla) olarak da gömülebilir; Desktop'ta tek dosyadan çalışılır. Önce G40 doğrulaması.
+- **İngilizce turda eski sayı:** `en-tour.js` hâlâ "158 lessons, 1,438 exercises" diyor; içerikte 161 ve 1.459 var. README içerikten üretiliyor, bu dosya elle yazılmış. Düzeltilecek; sayı testi de eklenmeli.
+- Sınır değeri: sorudaki "500 ve üstü" gibi koşulda `>` yazan ölçünün yakalanıp yakalanmadığı ayrıca ölçülmedi. **Burada bir test daha yapalım:** Kesit Excel'de aynı deneme 8 görevde açık buldu.
+- **Şöyle daha iyi olur:** görev kâğıdı .md yerine doğrudan PBIP içine bir "Görevler" sayfası (metin kutularıyla) olarak da gömülebilir; Desktop'ta tek dosyadan çalışılır.
 
 ## 9. Mülakat soruları
 
@@ -99,6 +219,13 @@ Node doğrulayıcıları `tests/` (NASIL.md › Testler). Bu turun örneklem tes
 5. **PBIP'yi neden seçtin, .pbix değil?** PBIP metin tabanlı ve belgeli (model.bim/TMSL, PBIR); kodla üretilebilir, git'te farkı okunur. .pbix ikili.
 6. **Veri neden M ifadesine gömülü?** Dosya yolu değişince kırılan bağlantı ve izin sorunları olmasın; paket her bilgisayarda "aç ve yenile" ile çalışsın.
 7. **Görsel hesaplama ile ölçü arasındaki fark nedir?** Görsel hesaplama görselin kendi sonuç tablosu üzerinde çalışır (RUNNINGSUM, PREVIOUS); modelde ölçü olarak yaşamaz, başka görselde kullanılamaz. Ölçü filtre bağlamıyla modelden hesaplanır.
+
+**Zor sorular**
+
+8. **Kodu yapay zekâ yazdıysa sen ne yaptın?** Ürün kararlarını, hedef kitleyi ve kurguyu ben verdim; kod, motor ve içerik Claude ile geliştirildi. README bunu açıkça yazıyor. Gerçek Power BI ile karşılaştırma benim bilgisayarımda koştu; motorun nerede yanıldığını oradan öğrendik.
+9. **Motorun Power BI'dan farklı sonuç verirse ne olur?** Öğrenci yanlış öğrenir; en büyük risk bu. Bu yüzden altı tur karşılaştırma yapıldı, bulunan farklar motora işlendi, kalanlar uygulamada "Bilinen sınırlar" olarak yazıyor. "Birebir aynı" demiyorum, "şu sayıda ölçüde aynı çıktı" diyorum.
+10. **Neden iki dal, neden tek dal değil?** Derlenmiş dosyayı kaynakla aynı yerde tutmak her değişiklikte 4,6 MB'lık okunmaz fark üretirdi. Bedelini biliyorum: iki PR ve geride kalma riski. Bugün baştan kursam `main`'i kaynak yapar, paketi yayın sırasında Cloudflare'e ürettirirdim.
+11. **1000 öğrenci aynı anda girerse?** Her öğrencinin ölçüsü kendi tarayıcısında hesaplanır. Sunucu yalnız dosya verir. Öğretmen paneli istenirse sunucu ve veritabanı gerekir; o zaman yük testi de gerekir.
 
 ## 10. Kendini test et
 
@@ -121,10 +248,33 @@ Node doğrulayıcıları `tests/` (NASIL.md › Testler). Bu turun örneklem tes
 4. Ders sayfasında "Desktop'ta çalış": görev kâğıdını aç, beklenen tabloları göster (1 dk).
 5. Mimari: motor + model + denetim; Desktop karşılaştırma turları (1,5 dk).
 
+**Bozarak öğren:** Yerel kopyada `app/x_gorsel.js`'teki bir görevin `degerler` adını yanlış yaz, `node tests/gvval.js` çalıştır. Hangi görevin düştüğünü adıyla söylemeli. Sonra geri al.
+
+## 11a. Kavram sözlüğü
+
+| Terim | Sade anlamı |
+|---|---|
+| Ölçü (measure) | Tablonun her hücresinde o anki filtreye göre yeniden hesaplanan formül |
+| Filtre bağlamı | O hücrede hangi satırların görünür olduğu: "Kitap, 2024, Web" |
+| Satır bağlamı | Formülün tabloyu satır satır gezerken üstünde durduğu satır |
+| Bağlam geçişi | Üstünde durulan satırın filtreye çevrilmesi; `CALCULATE` yapar |
+| Yıldız şema | Ortada olay tablosu, çevresinde tanım kartları |
+| Yarı toplanabilir | Şubeler arasında toplanır, günler arasında toplanmaz: stok |
+| Dilimleyici | Rapordaki süzme düğmeleri |
+| PBIP | Power BI raporunun metin dosyalarından oluşan biçimi; kodla üretilebilir |
+| M | Power Query'nin arka planda yazdığı dil |
+| Mutasyon testi | Doğru cevabı bilerek bozup denetçinin fark edip etmediğine bakmak |
+| SHA-256 özeti | Dosyanın parmak izi; bir harf değişse değişir |
+
 ## 12. Değişiklik günlüğü
 
 | Tarih | Değişiklik |
 |---|---|
+| 2026-12-24 | Belge `docs/PROJE.md` oldu ve bugünkü koda göre güncellendi: sayılar, veri modeli dersi, filtre bağlamı turu, denetim kademeleri, değiştirme haritası, sorun giderme, zor sorular, sözlük. Aynı gün: ortak gezinme |
+| 2026-12-22 / 23 | Şıklar yedi turda yeniden yazıldı, kör çözücü denetimi CI'da; dolu depoda yedek uyarısı |
+| 2026-12-18 / 19 | İki sekmede ilerleme kaybı, geri alınamaz "Baştan başla", toplamsız alıştırmada yanlış gizli test düzeldi; Fabric Apps dersi |
+| 2026-12-14 / 15 | Olay günlüğünden KPI dersi; kesit.ysfdurak.com adresine geçiş |
+| 2026-12-05 | Power BI ve MCP dersi; hazır karşılama ekranı |
 | 2026-11-08 | Dört etap planı (KALAN-GOREVLER.md), yayın bütünlüğü ve release-manifest |
 | 2026-11-22 | Lezzet Kurye PBIP referans paketi Desktop'ta doğrulandı (G04); 6. tur Desktop karşılaştırması |
 | 2026-11-27 | Kesit ailesine Kesit Excel bağlantısı |
