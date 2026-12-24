@@ -5,6 +5,9 @@ const skip=f=>/^(app|pq|practice|examui|arena|guides|career|sync|portfolio|vdata
 if(fs.existsSync(root+'/kesit.js')){
  const blocks=fs.readFileSync(root+'/kesit.js','utf8').split(/\/\* ===== ([^\n]+) ===== \*\//);
  for(let i=1;i<blocks.length;i+=2)if(!skip(blocks[i]))vm.runInThisContext(blocks[i+1],{filename:blocks[i]});
+ // Ders metinleri ve alıştırmaları pakette ayrı durur (govde/*.js)
+ global.PBI_GOVDE=(g,o)=>Object.keys(o).forEach(id=>Object.assign(PBI_LESSONS.find(l=>l.id===id),o[id]));
+ if(fs.existsSync(root+'/govde'))for(const f of fs.readdirSync(root+'/govde'))vm.runInThisContext(fs.readFileSync(root+'/govde/'+f,'utf8'),{filename:f});
 }else{
  const app=root+'/app',files=[...fs.readFileSync(app+'/index.html','utf8').matchAll(/src="([^"]+\.js)"/g)].map(m=>m[1]);
  for(const f of files)if(!skip(f))vm.runInThisContext(fs.readFileSync(app+'/'+f,'utf8'),{filename:f});

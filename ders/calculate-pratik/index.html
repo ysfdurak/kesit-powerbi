@@ -25,7 +25,7 @@ CALCULATE([Net Satış], KEEPFILTERS(Urunler[Kategori] = "Kitap"))</pre>
 <p>REMOVEFILTERS ile ALL'ın CALCULATE içindeki etkisi aynıdır; REMOVEFILTERS niyeti daha açık söyler. ALL ayrıca tablo döndüren bir işlev olarak da kullanılır (ör. COUNTROWS(ALL(Urunler))).</p>
 <pre class="dax">Kategori Payı =
 DIVIDE([Net Satış], CALCULATE([Net Satış], REMOVEFILTERS(Urunler[Kategori])))</pre>
-<div class="warn"><b>Ölçünün kendi filtresi</b>[Net Satış] içinde <code>Satislar[Durum] &lt;&gt; "İptal"</code> filtresi var. Bu yüzden görselde Durum dilimleyicisiyle "İptal" seçerseniz [Net Satış] yine iptal dışını gösterir: CALCULATE aynı sütundaki filtreyi değiştirir. Ölçünün içindeki filtreyi bilmeden dilimleyici sonucu şaşırtır.</div>
+<div class="warn"><b>Ölçünün kendi filtresi</b>[Net Satış] içinde <code>Satislar[Durum] &lt;&gt; "İptal"</code> filtresi var. Bu yüzden görselde Durum dilimleyicisiyle "İptal" seçersen [Net Satış] yine iptal dışını gösterir: CALCULATE aynı sütundaki filtreyi değiştirir. Ölçünün içindeki filtreyi bilmeden dilimleyici sonucu şaşırtır.</div>
 </article>
 <div class="st-c"><a class="st-p" href="../../#ders-calculate-pratik/1">Alıştırmalara geç (8)</a></div>
 <nav class="st-n" aria-label="Ders sırası"><a href="../calculate/">← CALCULATE: filtre bağlamını değiştirmek</a><a href="../filter-all/">FILTER, ALL, ALLEXCEPT, ALLSELECTED: pay ve oranlar →</a></nav></main>

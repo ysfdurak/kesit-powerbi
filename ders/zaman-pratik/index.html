@@ -24,8 +24,8 @@ CALCULATE([Net Satış], DATESINPERIOD(Tarih[Tarih], MAX(Tarih[Tarih]), -3, MONT
 
 <h2>Eksik dönem tuzağı</h2>
 <p>Veri ayın ortasında bitiyorsa son ay “düşmüş” görünür; gerçekte yarım aydır. Yıl başından bugüne (YTD) karşılaştırmada bu yıl 10 ay, geçen yıl 12 ay toplanırsa büyüme yanlış çıkar. Çözüm: geçen yılı da aynı güne kadar kesmek ya da yalnız tamamlanmış ayları karşılaştırmak.</p>
-<h2>Tarih tablosu olmadan olmaz</h2><p>Zaman işlevleri kesintisiz bir tarih sütunu ister: her gün bir satır, boşluk yok. Satislar[Tarih] sütununu doğrudan kullanırsanız satış olmayan günler eksik olduğu için DATEADD ve SAMEPERIODLASTYEAR beklenmedik sonuç verir. Modeldeki Tarih tablosu “tarih tablosu olarak işaretli” olduğu için bu derste her zaman Tarih[Tarih] kullanılır.</p>
-<div class="tip"><b>Kural</b>Her zaman ölçüsünün yanına “hangi tarih aralığını topladım?” sorusunu soran bir kontrol koyun: <code>MIN(Tarih[Tarih])</code> ve <code>MAX(Tarih[Tarih])</code> kartları.</div>
+<h2>Tarih tablosu olmadan olmaz</h2><p>Zaman işlevleri kesintisiz bir tarih sütunu ister: her gün bir satır, boşluk yok. Satislar[Tarih] sütununu doğrudan kullanırsan satış olmayan günler eksik olduğu için DATEADD ve SAMEPERIODLASTYEAR beklenmedik sonuç verir. Modeldeki Tarih tablosu “tarih tablosu olarak işaretli” olduğu için bu derste her zaman Tarih[Tarih] kullanılır.</p>
+<div class="tip"><b>Kural</b>Her zaman ölçüsünün yanına “hangi tarih aralığını topladım?” sorusunu soran bir kontrol koy: <code>MIN(Tarih[Tarih])</code> ve <code>MAX(Tarih[Tarih])</code> kartları.</div>
 </article>
 <div class="st-c"><a class="st-p" href="../../#ders-zaman-pratik/1">Alıştırmalara geç (8)</a></div>
 <nav class="st-n" aria-label="Ders sırası"><a href="../zaman-donem/">← Dönem fonksiyonları: DATESMTD, DATESQTD, STARTOF, ENDOF, OPENING ve CLOSINGBALANCE</a><a href="../hizli-olcu/">Hızlı ölçüler (quick measures) ve Copilot ile DAX →</a></nav></main>

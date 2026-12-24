@@ -8,24 +8,24 @@
 <p class="st-not">Bu sayfa dersin okuma sürümüdür. Metin bir kutuyu çalıştırmanı ya da adıma geçmeni söylüyorsa dersi uygulamada aç.</p>
 <article class="panel theory">
 <h2>RANKX ve eşitlik</h2>
-<p><code>RANKX(ALL(Urunler[Urun]), [Net Satış])</code> her ürünün tüm ürünler içindeki sırasını verir. Eşit değerler aynı sırayı alır; sonraki sıra atlanır (1, 2, 2, 4). Atlamasız sıra için beşinci bağımsız değişken <code>DENSE</code> yazılır. <code>ALL</code> yerine <code>ALLSELECTED</code> kullanırsanız sıra yalnız dilimleyicide seçilen ürünler arasında yapılır.</p>
+<p><code>RANKX(ALL(Urunler[Urun]), [Net Satış])</code> her ürünün tüm ürünler içindeki sırasını verir. Eşit değerler aynı sırayı alır; sonraki sıra atlanır (1, 2, 2, 4). Atlamasız sıra için beşinci bağımsız değişken <code>DENSE</code> yazılır. <code>ALL</code> yerine <code>ALLSELECTED</code> kullanırsan sıra yalnız dilimleyicide seçilen ürünler arasında yapılır.</p>
 <pre class="dax">Ürün Sırası (Seçili) =
 RANKX(ALLSELECTED(Urunler[Urun]), [Net Satış])</pre>
 
 <h2>TOPN ve katkı</h2>
-<p><code>TOPN(5, ALL(Urunler[Urun]), [Net Satış])</code> en çok satan 5 ürünün tablosunu döndürür. Bu tabloyu CALCULATE'e filtre olarak verirseniz “ilk 5 ürünün satışı”, bunu toplama bölerseniz “ilk 5'in payı” çıkar.</p>
+<p><code>TOPN(5, ALL(Urunler[Urun]), [Net Satış])</code> en çok satan 5 ürünün tablosunu döndürür. Bu tabloyu CALCULATE'e filtre olarak verirsen “ilk 5 ürünün satışı”, bunu toplama bölersen “ilk 5'in payı” çıkar.</p>
 <pre class="dax">İlk 5 Ürün Payı =
 DIVIDE(CALCULATE([Net Satış], TOPN(5, ALL(Urunler[Urun]), [Net Satış])), CALCULATE([Net Satış], ALL(Urunler)))</pre>
 
 <h2>Pareto ve ABC</h2>
-<p>Pareto: ürünleri büyükten küçüğe sıraladığınızda, bu ürüne kadar olanların toplam içindeki birikimli payı. Bir ürünün birikimli satışı = satışı kendisininkinden büyük ya da eşit olan ürünlerin satışı. ABC sınıfı bu paya göre verilir: ilk %80 A, sonraki %15 B, kalan C. Kategorinin kendi satışına göre değil, birikimli paya göre sınıflandırmak gerekir.</p>
+<p>Pareto: ürünleri büyükten küçüğe sıraladığında, bu ürüne kadar olanların toplam içindeki birikimli payı. Bir ürünün birikimli satışı = satışı kendisininkinden büyük ya da eşit olan ürünlerin satışı. ABC sınıfı bu paya göre verilir: ilk %80 A, sonraki %15 B, kalan C. Kategorinin kendi satışına göre değil, birikimli paya göre sınıflandırmak gerekir.</p>
 <pre class="dax">Birikimli Pay =
 VAR s = [Net Satış]
 RETURN DIVIDE(
   SUMX(FILTER(ALL(Urunler[Urun]), [Net Satış] >= s), [Net Satış]),
   CALCULATE([Net Satış], ALL(Urunler)))</pre>
-<h2>Hangisini ne zaman?</h2><p>Sıra numarası bir listeyi okumayı kolaylaştırır ama tek başına karar vermez: 1. ile 2. arasında büyük fark olabilir. Katkı payı ve birikimli pay ise “ilk 5 ürün satışın ne kadarını yapıyor?”, “stokta hangi ürünlere öncelik vermeliyim?” gibi soruları cevaplar. ABC sınıfını stok ve tedarik kararlarında, Pareto'yu sorunların önceliklendirilmesinde kullanın.</p>
-<div class="tip"><b>Görsel hesaplama ile</b>Aynı Pareto'yu bir tablo görselinde <code>RUNNINGSUM</code> ile de kurabilirsiniz (Görsel hesaplamalar dersi). Model ölçüsü ise her görselde ve dışa aktarmada çalışır.</div>
+<h2>Hangisini ne zaman?</h2><p>Sıra numarası bir listeyi okumayı kolaylaştırır ama tek başına karar vermez: 1. ile 2. arasında büyük fark olabilir. Katkı payı ve birikimli pay ise “ilk 5 ürün satışın ne kadarını yapıyor?”, “stokta hangi ürünlere öncelik vermeliyim?” gibi soruları cevaplar. ABC sınıfını stok ve tedarik kararlarında, Pareto'yu sorunların önceliklendirilmesinde kullan.</p>
+<div class="tip"><b>Görsel hesaplama ile</b>Aynı Pareto'yu bir tablo görselinde <code>RUNNINGSUM</code> ile de kurabilirsin (Görsel hesaplamalar dersi). Model ölçüsü ise her görselde ve dışa aktarmada çalışır.</div>
 </article>
 <div class="st-c"><a class="st-p" href="../../#ders-katki-analizi/1">Alıştırmalara geç (8)</a></div>
 <nav class="st-n" aria-label="Ders sırası"><a href="../siralama/">← Sıralama ve ilk N: RANKX ve TOPN</a><a href="../secime-gore/">Seçime göre çalışan hesaplar: SELECTEDVALUE, ISINSCOPE, ölçü seçici ve dinamik metin →</a></nav></main>

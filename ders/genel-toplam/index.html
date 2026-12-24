@@ -20,8 +20,8 @@ SUMX(VALUES(Urunler[Kategori]), IF([Net Satış] > 200000, [Net Satış]))</pre>
 
 <h2>Toplamda göstermemek</h2>
 <p>Bazı ölçülerin toplamı anlamsızdır (ör. “en çok satan ürünün adı”, sıra numarası). <code>HASONEVALUE(Urunler[Kategori])</code> satırda tek kategori varsa DOĞRU döner; toplamda YANLIŞ. <code>IF(HASONEVALUE(…), [Ölçü])</code> toplamı boş bırakır.</p>
-<h2>Matrisin ara toplamları</h2><p>Aynı kural matrisin ara toplamlarında da geçerlidir: kategori ara toplamı, o kategorideki ürün satırlarının toplamı değil, ölçünün o kategori bağlamındaki hesabıdır. Ürün düzeyinde eşik uygulayan bir ölçü, ara toplamda yeniden “kategori” için sınanır. Bu yüzden eşik ve ortalama ölçülerinde SUMX(VALUES(Urunler[Urun]), …) ile hangi düzeyde topladığınızı açıkça yazın.</p>
-<div class="tip"><b>Kural</b>Toplam satırını gördüğünüzde kendinize sorun: “Bu sayı, satırların toplamı mı olmalı, yoksa tüm veri üzerinden aynı hesap mı?” Cevaba göre SUMX(VALUES(…)) ya da HASONEVALUE kullanın.</div>
+<h2>Matrisin ara toplamları</h2><p>Aynı kural matrisin ara toplamlarında da geçerlidir: kategori ara toplamı, o kategorideki ürün satırlarının toplamı değil, ölçünün o kategori bağlamındaki hesabıdır. Ürün düzeyinde eşik uygulayan bir ölçü, ara toplamda yeniden “kategori” için sınanır. Bu yüzden eşik ve ortalama ölçülerinde SUMX(VALUES(Urunler[Urun]), …) ile hangi düzeyde topladığını açıkça yaz.</p>
+<div class="tip"><b>Kural</b>Toplam satırını gördüğünde kendine sor: “Bu sayı, satırların toplamı mı olmalı, yoksa tüm veri üzerinden aynı hesap mı?” Cevaba göre SUMX(VALUES(…)) ya da HASONEVALUE kullan.</div>
 </article>
 <div class="st-c"><a class="st-p" href="../../#ders-genel-toplam/1">Alıştırmalara geç (6)</a></div>
 <nav class="st-n" aria-label="Ders sırası"><a href="../iteratorler/">← Yineleyiciler (iterators): SUMX, AVERAGEX ve RELATED</a><a href="../iliski-fonk/">İlişkilerle hesap: RELATED, RELATEDTABLE, LOOKUPVALUE, USERELATIONSHIP →</a></nav></main>

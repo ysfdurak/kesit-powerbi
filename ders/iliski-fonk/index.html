@@ -23,7 +23,7 @@ COUNTROWS(FILTER(Urunler, COUNTROWS(RELATEDTABLE(Satislar)) > 0))</pre>
 LOOKUPVALUE(Urunler[Fiyat], Urunler[Urun], "Kablosuz Kulaklık")</pre>
 
 <h2>USERELATIONSHIP: pasif ilişkiyi açmak</h2>
-<p>Satislar[TeslimTarihi] Tarih tablosuna <b>pasif</b> bir ilişkiyle bağlı. Teslim tarihine göre satış için ölçünün içinde bu ilişkiyi açarsınız. Açılan ilişki, o ölçü hesaplanırken etkin ilişkinin yerini alır.</p>
+<p>Satislar[TeslimTarihi] Tarih tablosuna <b>pasif</b> bir ilişkiyle bağlı. Teslim tarihine göre satış için ölçünün içinde bu ilişkiyi açarsın. Açılan ilişki, o ölçü hesaplanırken etkin ilişkinin yerini alır.</p>
 <pre class="dax">Teslim Tarihine Göre Satış =
 CALCULATE([Net Satış], USERELATIONSHIP(Satislar[TeslimTarihi], Tarih[Tarih]))</pre>
 <div class="note"><b>TREATAS</b>Fiziksel ilişki olmayan iki tablo arasında filtreyi aktarmak için <code>TREATAS(VALUES(Kaynak[Sütun]), Hedef[Sütun])</code> kullanılır (Seçime göre çalışan hesaplar dersi).</div>
