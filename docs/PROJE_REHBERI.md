@@ -183,3 +183,12 @@ Ders: bunları teknik testler değil, görevle gezinti buldu (gvval ve tarayıc�
 - Kariyer: Projeler (geciken proje, bütçe kullanımı) ve Talepler (ilk yanıt süresi) üzerinde ölçü.
 - İlk taslakta sonucu 0 ya da boş çıkan üç görev (eşleşmeyen satır, tekrar eden anahtar, tekrar eden olay) değiştirildi: sabit cevabı tahmin edilebilen görev öğretmez. Teslim tarihi kuralında boş tarihin karşılaştırmada en küçük sayılması tuzağı görev metnine yazıldı.
 
+## Ortak gezinme (24 Aralık 2026)
+
+Ortak gezinme (kullanıcı kararı, 24 Aralık 2026): sol üstte "‹ Kesit", alt menünün ilk adı uygulamanın adı, her dersin sonunda Önceki/Sonraki (ders bitmese de), kaldığın ders `kesit.son.*` anahtarına yazılır ve Kesit ana sayfasındaki kart doğrudan o dersi açar. Uygulamanın ana sayfası da aynı dersi önerir.
+
+- **Neden ortak dosya?** `ortak-gezinme.js` beş depoda aynıdır. Çıkışta (`pagehide` ve ekran gizlenince) son ders yazılır; her tıklamada yazmak gereksiz iş olurdu, yalnız kapanışa güvenmek telefonda kayıp yaratırdı.
+- **Neden ayrı anahtar?** İlerleme kaydına karışmaz: yedeğe girmez, bozulursa yalnız kart sadeleşir. Kart adresi `#` ile başlamıyorsa kullanılmaz.
+- **Kurum kurulumu:** uygulama başka adresteyse "‹ Kesit" gizlenir; kullanıcı kurum ağının dışına götürülmez.
+- **Çakışma neden yok?** Ana sayfanın service worker'ı kök kapsamdadır, uygulamalarınki daha dardır; tarayıcı dar olanı seçer. Herkes yalnız kendi adlı önbelleği siler.
+- **Mülakat sorusu:** "Beş ayrı uygulamayı tek uygulama gibi nasıl gösterdin?" Tek alan adı, tek manifest, ortak küçük bir sözleşme (`kesit.son.*`, `kesit.ozet.*`); kodlar ayrı depolarda kaldı.
