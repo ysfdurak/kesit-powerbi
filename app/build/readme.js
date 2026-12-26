@@ -56,7 +56,7 @@ Dört Kesit uygulaması tek bir iş sorusunda birleşir: Anadolu Market Gebze de
 - Veri ve sayfa üreteci: [ysfdurak.github.io › vaka/depo-kaynak](https://github.com/ysfdurak/ysfdurak.github.io/tree/main/vaka/depo-kaynak). Sayfayı elle düzenleme; üreteçte değiştirip dört depoya yeniden yaz.
 
 ## Kardeş projeler
-Aynı mantıkla hazırlanmış diğer eğitimler: **[Kesit SQL](https://kesit.ysfdurak.com/sql/)**, **[Kesit Python](https://kesit.ysfdurak.com/python/)**, **[Kesit İstatistik](https://kesit.ysfdurak.com/istatistik/)** ve **[Kesit Excel](https://kesit.ysfdurak.com/excel/)**. Beş vaka veri seti üç uygulamada satır satır aynıdır. Anadolu Market, Kesit SQL ile aynı şirket ve siparişleri kullanır; Power BI modeli zenginleştirildi.
+Aynı mantıkla hazırlanmış diğer eğitimler: **[Kesit SQL](https://kesit.ysfdurak.com/sql/)**, **[Kesit Python](https://kesit.ysfdurak.com/python/)**, **[Kesit İstatistik](https://kesit.ysfdurak.com/istatistik/)** ve **[Kesit Excel](https://kesit.ysfdurak.com/excel/)**. Beş vaka veri seti SQL, Power BI ve Python uygulamalarında satır satır aynıdır. Anadolu Market, Kesit SQL ile aynı şirket ve siparişleri kullanır; Power BI modeli zenginleştirildi.
 
 ## Geri bildirim
 Hata ve önerileri bu deponun [Issues](https://github.com/ysfdurak/kesit-powerbi/issues) sayfasına yazabilirsin. Uygulamadaki “Sorun bildir” ve “Bu ders hakkında geri bildirim” düğmeleri ders adı dolu bir kayıt açar.
