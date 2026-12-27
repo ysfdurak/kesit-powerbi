@@ -585,8 +585,30 @@
     if (!isTable(tb)) err(fname + ' filtre bağımsız değişkeni bir tablo ya da koşul olmalı.');
     return tableToFilter(tb);
   }
+  /* Genişletilmiş tablo: tablo filtresi, tablonun satırlarıyla birlikte bire-çok ilişkilerin "bir" tarafındaki tabloları da
+     (zincir boyunca: Satislar → Urunler → Kategoriler) o satırların bağlı olduğu satırlara indirir. Eskiden bu tablolardaki dış filtre
+     kaldırılıyor ama yerine bir şey konmuyordu: CALCULATE(COUNTROWS(Urunler), Satislar) satılmamış ürünleri de sayıyordu (38 yerine 40).
+     Satır bağlamındaki karşılığı transition() içindeki relRows'tur; burada aynı iş küme olarak yapılır. */
+  function expandedRows(t, idx) {
+    const out = new Map(); const q = [[t, idx]];
+    while (q.length) {
+      const [x, xi] = q.shift();
+      for (const r of relsFrom[x]) {
+        if (out.has(r.to)) continue;
+        const fk = colKeys(x, r.fromCol), ki = keyIndex(r.to, r.toCol), bl = BLANKI[r.to], nul = keyOf(null), rs = new Set();
+        /* boş ya da boyutta karşılığı olmayan anahtar, boyutun boş satırına bağlanır (varsa) */
+        for (const i of xi) { const k = fk[i]; let ui = k === nul ? undefined : ki.get(k); if (ui === undefined) ui = bl; if (ui !== undefined) rs.add(ui); }
+        out.set(r.to, rs); q.push([r.to, [...rs]]);
+      }
+    }
+    return out;
+  }
   function tableToFilter(tb) {
-    if (tb.base) return { filters: [{ t: tb.base, c: '*', rows: new Set(tb.idx) }], over: [...EXP[tb.base]].map(t => ({ t })) };
+    if (tb.base) {
+      const filters = [{ t: tb.base, c: '*', rows: new Set(tb.idx) }];
+      expandedRows(tb.base, tb.idx).forEach((rows, u) => filters.push({ t: u, c: '*', rows }));
+      return { filters, over: [...EXP[tb.base]].map(t => ({ t })) };
+    }
     const lcols = tb.cols.map((c, j) => [c, j]).filter(([c]) => c.lin);
     if (!lcols.length) err('Bu tablo modeldeki hiçbir sütuna bağlı değil (soy bağı yok), filtre olarak kullanılamaz.');
     const filters = [], over = [];

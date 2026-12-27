@@ -24,7 +24,7 @@
     "Örnek rapor ayarları, ön koşul sırası, açılış bütçesi ve içerik sayımı"
   ],
   "files": {
-    ".github/workflows/progress-quality.yml": "9aeda8b6c0434df3cf67c364072539c6e2021b0668622be5b0e527a0560f296e",
+    ".github/workflows/progress-quality.yml": "df57b19a2aa585a2993ae810efd0782c63b7f4631e45558bf0d8d92f8f71e5c0",
     "app/recovery.js": "bc4837bc0f35c9c14bac78cf9fe794640509662faecc44e67cbd018fc2069914",
     "tests/artifact.cjs": "1ab82740817f37d2934e90f25997c4a6e7d07d50138d538c70de82f27fa0ddfc",
     "tests/newdata.cjs": "ba60a7b7bb49f12968765239a35d922743ddb82848bcb0ef80035600adf4e33f",
@@ -35,7 +35,7 @@
     "app/build/ghpack.sh": "8e5aae00123b80bdf660abf20000156ee1359ab717837bf0af034554d02db6d2",
     "app/build/readme.js": "2da1ce4fcf10fee2f7eee385cdeb10568b3f3a593640bb07f54ae07daea74260",
     "app/build/vdpack.js": "0096cf6a54a363e91f8178826b27292fca2434f6f1870883e208b17da3b17303",
-    "app/dax.js": "aeb8b6099d8e4576f44abf8dedc28a658d4d391b352441a11fc2639c6fdab725",
+    "app/dax.js": "d4037d5cb8271f2c42292d69a84d232ef93ba68743aa3a37c9e3e0803d0148e4",
     "app/denetim.js": "2242dad255806cd92964a3fb060fad8c863a33389f8ca958db81433499c3148a",
     "app/index.html": "c9f56dae3dd466b027671d441a10594cebb32fe61b8d9618d605a72ca1d8fd1d",
     "app/sync.js": "647002070913e7ff58d3b529e9aa89c5c66b241daa39090904abbc9b1227f4c7",
