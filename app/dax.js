@@ -208,6 +208,7 @@
   let FID = 0, CACHE = null;
   function fsig(f) {
     if (f._sig) return f._sig;
+    if (f.grp) { const y = Object.assign({}, f, { grp: null }); delete y._sig; return (f._sig = fsig(y) + '&' + f.gm + '@' + f.grp.sig); }
     if (f.c === '*') f._sig = f.rows.size <= 64 ? f.t + '|*' + (f.cols ? '(' + f.cols.join(',') + ')' : '') + '|' + [...f.rows].sort((a, b) => a - b).join(',') : f.t + '|*|#' + (++FID);
     else f._sig = f.keys.size <= 64 ? f.t + '|' + f.c + '|' + [...f.keys].sort().join(',') : f.t + '|' + f.c + '|#' + (++FID);
     return f._sig;
@@ -244,13 +245,55 @@
   }
   function withCache(fn) { if (CACHE) return fn(); CACHE = new Map(); try { return fn(); } finally { CACHE = null; } }
   function mkCtx(filters, base) { return { filters, shadow: base ? base.shadow : filters, scope: base ? base.scope : [], user: base ? base.user : null, relOn: base ? base.relOn : [], relOff: base ? base.relOff : [], bidir: base ? base.bidir : MODEL_BIDIR, _vis: new Map() }; }
-  const affects = (f, t, c) => (f.t === t && (c === undefined || f.c === c || (f.c === '*' && !f.xcols && (!f.cols || f.cols.includes(c))))) || (c !== undefined && !!f.xcols && f.xcols.includes(t + '|' + c));
+  const affects = (f, t, c) => (f.t === t && (c === undefined || f.c === c || (f.c === '*' && (!f.cols || f.cols.includes(c)))));
   // bağlamdaki etkin ilişkiler (USERELATIONSHIP / CROSSFILTER NONE ile değişebilir)
   function rels(ctx, t) {
     if (!ctx.relOn.length && !ctx.relOff.length) return relsFrom[t];
     let out = relsFrom[t].filter(r => !ctx.relOff.includes(r) && !ctx.relOn.some(o => o.from === r.from && o.to === r.to && o !== r));
     ctx.relOn.forEach(o => { if (o.from === t && !out.includes(o) && !ctx.relOff.includes(o)) out = out.concat([o]); });
     return out;
+  }
+  /* Birlikte süzme (keyfi biçimli filtre): iki ya da daha çok tabloya yayılan bir tablo filtresi sütunlarını ayrı ayrı değil, SATIR SATIR
+     birlikte süzer. Filtre her tablo (ya da sütun) için ayrı bir parça olarak durur, çünkü ALL(Tarih) gibi değiştiriciler parçaları tek tek kaldırır;
+     parçalar ortak grp nesnesiyle bağlıdır. Bir tablonun satırı, ilişkilerle ulaştığı parçaların değer BİRLEŞİMİ filtre tablosunun bir satırında
+     geçiyorsa kalır; kaldırılmış parça birleşimden düşer. Eskiden parçalar ayrı ayrı uygulanıyordu: CALCULATE(SUM(Hedefler[Hedef]), Satislar)
+     318.200 yerine 871.900 veriyordu (kategori kümesi x gün kümesi). */
+  function reach(ctx, t) { // t'den çoktan bire ulaşılan tablolar: Map(tablo → t'nin satırı i için o tablonun satır numarası)
+    const sabit = !ctx.relOn.length && !ctx.relOff.length; if (sabit && reachCache[t]) return reachCache[t];
+    const out = new Map([[t, allIdx[t]]]); const q = [t];
+    while (q.length) {
+      const x = q.shift(), xi = out.get(x);
+      for (const r of rels(ctx, x)) {
+        if (out.has(r.to)) continue;
+        const fk = colKeys(x, r.fromCol), ki = keyIndex(r.to, r.toCol), nul = keyOf(null), bl = BLANKI[r.to];
+        const m = fk.map(k => { const u = k === nul ? undefined : ki.get(k); return u === undefined ? bl : u; });
+        out.set(r.to, xi.map(j => j === undefined ? undefined : m[j])); q.push(r.to);
+      }
+    }
+    if (sabit) reachCache[t] = out; return out;
+  }
+  const reachCache = {};
+  /* parçanın satır anahtarı: tek sütun, izdüşürülmüş sütunlar ya da satırın kendisi */
+  function partKey(f) {
+    if (f.c !== '*') { const a = colKeys(f.t, f.c); return i => i === undefined ? keyOf(null) : a[i]; }
+    if (f.cols && !f.cols.some(c => isUniqueCol(f.t, c))) { const ks = f.cols.map(c => colKeys(f.t, c)); return i => i === undefined ? '' : ks.map(a => a[i]).join('\u0002'); }
+    return i => String(i);
+  }
+  function jointFilter(ctx, t, idx) {
+    if (!ctx.filters.some(f => f.grp)) return idx;
+    const rch = reach(ctx, t), groups = new Map();
+    for (const f of ctx.filters) if (f.grp && rch.has(f.t)) { if (!groups.has(f.grp)) groups.set(f.grp, []); groups.get(f.grp).push(f); }
+    for (const [g, fs] of groups) {
+      /* başka bir parçanın satırıyla zaten belirlenen parça ek kısıt getirmez (Urunler satırı belliyse kategorisi de bellidir) */
+      const tam = fs.filter(f => f.c === '*' && !f.cols && g.base);
+      const live = fs.filter(f => !tam.some(x => x !== f && EXP[x.t].has(f.t)));
+      if (live.length < 2) continue;
+      const sig = live.map(f => f.gm + (f.cols ? '(' + f.cols.join(',') + ')' : '')).join('|');
+      let want = g.cache.get(sig); if (!want) { want = new Set(); const n = g.len, val = live.map(f => g.part(f)); for (let i = 0; i < n; i++) want.add(val.map(v => v(i)).join('\u0001')); g.cache.set(sig, want); }
+      const get = live.map(f => { const m = rch.get(f.t), k = partKey(f); return i => k(m[i]); });
+      idx = idx.filter(i => want.has(get.map(v => v(i)).join('\u0001')));
+    }
+    return idx;
   }
   function tableFiltered(ctx, t, depth) {
     depth = depth || 0; if (depth > 12) return false;
@@ -282,6 +325,7 @@
       const fk0 = colKeys(b.from, b.fromCol); const ks = new Set(visible(c2, b.from).map(i => fk0[i]));
       const tk = colKeys(t, b.toCol); idx = idx.filter(i => ks.has(tk[i]));
     }
+    idx = jointFilter(ctx, t, idx);
     ctx._vis.set(t, idx); if (ck) CACHE.set(ck, idx);
     return idx;
   }
@@ -294,14 +338,13 @@
   function dropCol(filters, t, c) {
     const out = [];
     for (const f of filters) {
-      if (f.xcols && f.xcols.includes(t + '|' + c)) { f.xproj.filter(p => !(p.t === t && p.c === c)).forEach(p => out.push({ t: p.t, c: p.c, keys: p.keys })); continue; }
       if (!affects(f, t, c)) { out.push(f); continue; }
       if (f.c !== '*') continue;
       const cols = (f.cols || T[t].cols).filter(x => x !== c); if (!cols.length) continue;
-      if (cols.some(x => isUniqueCol(t, x))) { out.push({ t, c: '*', rows: f.rows, cols }); continue; }
+      if (cols.some(x => isUniqueCol(t, x))) { out.push({ t, c: '*', rows: f.rows, cols, grp: f.grp, gm: f.gm }); continue; }
       const ks = cols.map(x => colKeys(t, x)); const key = i => { let s = ''; for (const a of ks) s += a[i] + '\u0001'; return s; };
       const keep = new Set(); f.rows.forEach(i => keep.add(key(i)));
-      out.push({ t, c: '*', rows: new Set(allIdx[t].filter(i => keep.has(key(i)))), cols });
+      out.push({ t, c: '*', rows: new Set(allIdx[t].filter(i => keep.has(key(i)))), cols, grp: f.grp, gm: f.gm });
     }
     return out;
   }
@@ -603,33 +646,40 @@
     }
     return out;
   }
+  const NOREL = { relOn: [], relOff: [] };
   function tableToFilter(tb) {
     if (tb.base) {
-      const filters = [{ t: tb.base, c: '*', rows: new Set(tb.idx) }];
-      expandedRows(tb.base, tb.idx).forEach((rows, u) => filters.push({ t: u, c: '*', rows }));
+      const rows0 = new Set(tb.idx), ex = expandedRows(tb.base, tb.idx);
+      if (!ex.size) return { filters: [{ t: tb.base, c: '*', rows: rows0 }], over: [{ t: tb.base }] };
+      /* parçalar birlikte süzer (jointFilter): boyutların satırları bu tablonun satırlarıyla eşli kalır */
+      const relo = reach(NOREL, tb.base), ix = tb.idx;
+      const grp = { base: tb.base, len: ix.length, cache: new Map(), sig: rows0.size <= 64 ? tb.base + [...rows0].sort((a, b) => a - b).join(',') : '#' + (++FID), part: f => { const m = relo.get(f.t), k = partKey(f); return i => k(m[ix[i]]); } };
+      const filters = [{ t: tb.base, c: '*', rows: rows0, grp, gm: tb.base }];
+      ex.forEach((rows, u) => filters.push({ t: u, c: '*', rows, grp, gm: u }));
       return { filters, over: [...EXP[tb.base]].map(t => ({ t })) };
     }
     const lcols = tb.cols.map((c, j) => [c, j]).filter(([c]) => c.lin);
     if (!lcols.length) err('Bu tablo modeldeki hiçbir sütuna bağlı değil (soy bağı yok), filtre olarak kullanılamaz.');
-    const filters = [], over = [];
+    const filters = [], over = []; let grp = null;
     if (lcols.length >= 2) {
       const per = lcols.map(([c, j]) => new Set(tb.rows.map(r => keyOf(r[j]))).size);
       const tkey = r => lcols.map(([c, j]) => keyOf(r[j])).join('\u0001'); const tuples = new Set(tb.rows.map(tkey));
       const tabs = [...new Set(lcols.map(([c]) => c.lin.t))];
       if (tuples.size < per.reduce((x, y) => x * y, 1)) {
-        const B = tabs.length === 1 ? tabs[0] : (tabs.find(x => tabs.every(y => EXP[x].has(y))) || TNAMES.filter(x => tabs.every(y => EXP[x].has(y))).sort((x, y) => T[x].rows.length - T[y].rows.length)[0]);
-        if (B) {
-          const getters = lcols.map(([c]) => { if (c.lin.t === B) { const ks = colKeys(B, c.lin.c); return i => ks[i]; } const path = relPath(B, c.lin.t); return i => { let row = T[B].rows[i]; for (const r of path) { const j = keyIndex(r.to, r.toCol).get(keyOf(row[r.fromCol])); if (j === undefined) return keyOf(null); row = T[r.to].rows[j]; } return keyOf(row[c.lin.c]); }; });
+        if (tabs.length === 1) {
+          const B = tabs[0]; const getters = lcols.map(([c]) => { const ks = colKeys(B, c.lin.c); return i => ks[i]; });
           const rows = new Set(allIdx[B].filter(i => tuples.has(getters.map(g => g(i)).join('\u0001'))));
-          const f = { t: B, c: '*', rows };
-          if (tabs.length === 1) f.cols = lcols.map(([c]) => c.lin.c);
-          else { f.cols = lcols.filter(([c]) => c.lin.t === B).map(([c]) => c.lin.c); f.xcols = lcols.map(([c]) => c.lin.t + '|' + c.lin.c); f.xproj = lcols.map(([c, j]) => ({ t: c.lin.t, c: c.lin.c, keys: new Set(tb.rows.map(r => keyOf(r[j]))) })); }
+          const f = { t: B, c: '*', rows, cols: lcols.map(([c]) => c.lin.c) };
           lcols.forEach(([c]) => { over.push({ t: c.lin.t, c: c.lin.c }); if (T[c.lin.t].dateTable === c.lin.c) over.push({ t: c.lin.t }); });
           return { filters: [f], over };
         }
+        /* Birden çok tabloya yayılan birleşimler (CROSSJOIN, SUMMARIZE çıktısı) her olgu tablosunu birlikte süzer. Eskiden yalnız bu tabloların
+           hepsine ulaşan EN KÜÇÜK tablo süzülüyordu; Satislar filtresiz kalıyordu (kategori x ay birleşimleriyle süzülen toplam genel toplamı veriyordu). */
+        const keys = lcols.map(([c, j]) => tb.rows.map(r => keyOf(r[j])));
+        grp = { len: tb.rows.length, cache: new Map(), sig: '#' + (++FID), part: f => { const a = keys[f.gm]; return i => a[i]; } };
       }
     }
-    lcols.forEach(([c, j]) => { const keys = new Set(tb.rows.map(r => keyOf(r[j]))); filters.push({ t: c.lin.t, c: c.lin.c, keys }); over.push({ t: c.lin.t, c: c.lin.c }); if (T[c.lin.t].dateTable === c.lin.c) over.push({ t: c.lin.t }); });
+    lcols.forEach(([c, j], gm) => { const keys = new Set(tb.rows.map(r => keyOf(r[j]))); filters.push(grp ? { t: c.lin.t, c: c.lin.c, keys, grp, gm } : { t: c.lin.t, c: c.lin.c, keys }); over.push({ t: c.lin.t, c: c.lin.c }); if (T[c.lin.t].dateTable === c.lin.c) over.push({ t: c.lin.t }); });
     return { filters, over };
   }
   function applyMod(eng, mod, ctx, st) {
@@ -656,7 +706,7 @@
       f.forEach(y => { if (!ex.has(y.t)) { out.push(y); return; } if (y.c !== '*') { if (keep.some(k => k.t === y.t && k.c === y.c)) out.push(y); return; }
         const kc = keep.filter(k => k.t === y.t).map(k => k.c).filter(c => !y.cols || y.cols.includes(c)); if (!kc.length) return;
         const ks = kc.map(c => colKeys(y.t, c)); const key = i => ks.map(a => a[i]).join('\u0001'); const want = new Set(); y.rows.forEach(i => want.add(key(i)));
-        out.push({ t: y.t, c: '*', rows: new Set(allIdx[y.t].filter(i => want.has(key(i)))), cols: kc }); });
+        out.push({ t: y.t, c: '*', rows: new Set(allIdx[y.t].filter(i => want.has(key(i)))), cols: kc, grp: y.grp, gm: y.gm }); });
       f = out;
     } else if (mod.mod === 'ALLSELECTED') {
       const sh = ctx.shadow || [];

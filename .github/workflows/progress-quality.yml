@@ -27,7 +27,7 @@ jobs:
       - run: node tests/vaka-depo-kaynak.cjs
       - run: node tests/artifact.cjs
       - run: node tests/hiddenval.js # her çözüm kendi gizli testlerini geçer, ALL/ALLSELECTED mutasyonları yakalanır
-      - run: pip install pandas && python3 tests/genis_tablo_test.py # tablo filtresi genişletilmiş tabloyu süzer: 34 değer pandas ile bağımsız (zor veri turu 27 Aralık 2026)
+      - run: pip install pandas && python3 tests/genis_tablo_test.py # tablo filtresi genişletilmiş tabloyu süzer, boyutlar birlikte: değerler elle ve pandas ile bağımsız (zor veri turu 27 Aralık 2026)
       - run: node tests/yolval.js # doğrulayıcıların ders listesi derleme listesiyle aynı (hata defteri korumasıydı ama CI'da koşmuyordu)
       - run: node tests/kesit-cekirdek.cjs # ortak kayıt ve tekrar parçası kaynakla aynı (ysfdurak.com/sablonlar/kesit-cekirdek)
       - run: node tests/ortak-sozluk.cjs # beş Kesit'te aynı düğme ve ileti adları (karar 19 Aralık 2026)
