@@ -928,8 +928,8 @@
   };
   const vnCache = {};
   function virtualNull(t, c) { const k = t + '|' + c; if (!(k in vnCache)) vnCache[k] = t in BLANKI && !M.tables[t].rows.some(r => r[c] === null || r[c] === undefined); return vnCache[k]; }
-  function groupBy(eng, st, srcT, g, nb) {
-    const idx = nb ? noBlank(srcT, visible(st.ctx, srcT)) : visible(st.ctx, srcT); const seen = new Map();
+  function groupBy(eng, st, srcT, g, nb, satirlar) {
+    const idx = satirlar || (nb ? noBlank(srcT, visible(st.ctx, srcT)) : visible(st.ctx, srcT)); const seen = new Map();
     for (const i of idx) {
       let row = T[srcT].rows[i]; const vals = g.map(gc => { if (gc.t === srcT) return row[gc.c]; const path = relPath(srcT, gc.t); if (!path) err(gc.t + '[' + gc.c + '] sütunu ' + srcT + ' tablosuna ilişkiyle bağlı değil.'); let r = row; for (const rel of path) { const j = keyIndex(rel.to, rel.toCol).get(keyOf(r[rel.fromCol])); if (j === undefined) return null; r = T[rel.to].rows[j]; } return r[gc.c]; });
       const k = vals.map(keyOf).join('|'); if (!seen.has(k)) seen.set(k, vals);
@@ -937,8 +937,8 @@
     return [...seen.values()];
   }
   /* Sanal tablo (değişken, DATATABLE, ifade) üzerinde gruplama: SUMMARIZE(sanal, [A], ...) ve GROUPBY(..., "Ad", X(CURRENTGROUP(), ...)) */
-  function groupVirtual(eng, a, st, fn) {
-    const tb = evT(eng, a[0], st, fn), cs = tCols(tb), gi = []; let i = 1;
+  function groupVirtual(eng, a, st, fn, tb0) {
+    const tb = tb0 || evT(eng, a[0], st, fn), cs = tCols(tb), gi = []; let i = 1;
     const idxOf = n => { const nm = String(n.type === 'col' ? n.c : n.name).toLowerCase(); return cs.findIndex(c => String(c.short || '').toLowerCase() === nm || (c.lin && String(c.lin.c).toLowerCase() === nm)); };
     while (i < a.length && (a[i].type === 'col' || a[i].type === 'mref')) { const k = idxOf(a[i]); if (k < 0) err(fn + ': “' + (a[i].c || a[i].name) + '” sütunu bu tabloda yok.'); gi.push(k); i++; }
     const pairs = namePairs(eng, a.slice(i), st, fn), groups = new Map();
@@ -947,11 +947,32 @@
     groups.forEach(ix => { const first = tRow(tb, ix[0]); const sub = { kind: 'table', cols: cs, rows: ix.map(r => tRow(tb, r)) }; const s2 = Object.assign({}, st, { frames: st.frames.concat([tFrame(tb, ix[0])]), cg: sub }); rows.push(gi.map(k => first[k]).concat(pairs.map(([, e]) => evS(eng, e, s2)))); });
     return { kind: 'table', cols, rows };
   }
+  /* SUMMARIZE(FILTER(Satislar, ...), Urunler[UrunNo]): süzülmüş model tablosu (FILTER, CALCULATETABLE, TOPN, ALL sonucu) soy bağını korur.
+     Grup sütunu ilişki üzerinden kendi tablosundan okunur; eskiden sütun yalnız ADIYLA aranıyor, Satislar[UrunNo] sanılıyor ve filtre
+     Urunler'e hiç ulaşmıyordu (40, doğrusu 37; kesit-4-08). Ek sütunlar grubun satırlarının filtre bağlamında hesaplanır. */
+  function groupBase(eng, tb, a, st) {
+    const g = []; let i = 1;
+    for (; i < a.length && (a[i].type === 'col' || a[i].type === 'mref'); i++) {
+      if (a[i].type === 'col') { g.push(resolveCol(a[i])); continue; }
+      const c = tCols(tb).find(x => String(x.short || '').toLowerCase() === String(a[i].name).toLowerCase()); if (!c) err('SUMMARIZE: “' + a[i].name + '” sütunu bu tabloda yok.'); g.push(c.lin);
+    }
+    const pairs = namePairs(eng, a.slice(i), st, 'SUMMARIZE'), groups = new Map();
+    for (const ix of tb.idx) { const v = groupBy(eng, st, tb.base, g, false, [ix])[0], k = v.map(keyOf).join('|'); if (!groups.has(k)) groups.set(k, { v, ix: [] }); groups.get(k).ix.push(ix); }
+    const out = colTable(g, [...groups.values()].map(x => x.v)); if (!pairs.length) return out;
+    const yeni = pairs.map(([n]) => ({ name: '[' + n + ']', short: n, lin: null })), dis = transition(st);
+    out.rows = [...groups.values()].map(({ v, ix }) => {
+      const fl = tableToFilter(baseTable(tb.base, ix)); let f = dis.filters; fl.over.forEach(o => { f = removeFilters(f, y => y.t === o.t); });
+      const ctx = mkCtx(f.concat(fl.filters), dis), row = v.slice();
+      pairs.forEach(([, e], k) => row.push(evS(eng, e, Object.assign({}, st, { ctx, frames: st.frames.concat([{ cols: out.cols.concat(yeni.slice(0, k)), vals: row.slice() }]) }))));
+      return row;
+    });
+    out.cols = out.cols.concat(yeni); return out;
+  }
   FN.GROUPBY = (eng, a, st) => { need(a, 2, 'GROUPBY', 'GROUPBY(Tablo, GrupSütunu, ..., "Ad", SUMX(CURRENTGROUP(), İfade))'); return groupVirtual(eng, a, st, 'GROUPBY'); };
   FN.CURRENTGROUP = (eng, a, st) => st.cg || err('CURRENTGROUP() yalnızca GROUPBY içindeki bir X fonksiyonunda kullanılabilir.');
   FN.SUMMARIZE = (eng, a, st) => {
     need(a, 2, 'SUMMARIZE', 'SUMMARIZE(Tablo, GrupSütunu, ..., ["Ad", İfade])');
-    if (a[0].type !== 'id' || !(T[a[0].name] || TLOW[a[0].name.toLowerCase()])) return groupVirtual(eng, a, st, 'SUMMARIZE');
+    if (a[0].type !== 'id' || !(T[a[0].name] || TLOW[a[0].name.toLowerCase()])) { const tb = evT(eng, a[0], st, 'SUMMARIZE'); return tb.base ? groupBase(eng, tb, a, st) : groupVirtual(eng, a, st, 'SUMMARIZE', tb); }
     const tn = T[a[0].name] ? a[0].name : TLOW[a[0].name.toLowerCase()];
     const [g, k] = groupCols(eng, a.slice(1), st, 'SUMMARIZE');
     const tb = colTable(g, groupBy(eng, st, tn, g, true));
