@@ -52,6 +52,21 @@ ISTEK = {
         'capraz_kat_ay': 'CALCULATE(SUM(Satislar[Tutar]), FILTER(CROSSJOIN(VALUES(Kategoriler[Kategori]), VALUES(Tarih[YilAy])), CALCULATE(SUM(Satislar[Tutar])) > 10000))',
         'capraz_sehir_ay': 'CALCULATE(COUNTROWS(Satislar), FILTER(CROSSJOIN(VALUES(Musteriler[Sehir]), VALUES(Tarih[YilAy])), CALCULATE(COUNTROWS(Satislar)) >= 5))',
         'ozet_urun_gun': 'CALCULATE(COUNTROWS(Urunler), FILTER(SUMMARIZE(Satislar, Urunler[UrunNo], Tarih[Tarih]), Urunler[UrunNo] = 27))',
+        # süzülmüş tablonun SUMMARIZE'ı: grup sütunu ilişkiyle kendi tablosundan okunur (kesit-4-08)
+        'ozet_web_urun': f'CALCULATE(COUNTROWS(Urunler), SUMMARIZE({WEB}, Urunler[UrunNo]))',
+        'ozet_web_hedef': f'CALCULATE(COUNTROWS(Hedefler), SUMMARIZE({WEB}, Tarih[Tarih]))',
+        'ozet_tek_stok': f'SUMX(SUMMARIZE({TEK_URUN}, Urunler[UrunNo]), CALCULATE(SUM(Urunler[Stok])))',
+        'ozet_web_kategori_yil': f'COUNTROWS(SUMMARIZE({WEB}, Urunler[Kategori], Tarih[Yil]))',
+        'ozet_web_topla': f'SUMX(SUMMARIZE({WEB}, Urunler[Kategori], "x", SUM(Satislar[Tutar])), [x])',
+        'ozet_web_enbuyuk': f'MAXX(SUMMARIZE({WEB}, Urunler[Kategori], "x", SUM(Satislar[Tutar])), [x])',
+        'ozet_web_kendi': f'SUMX(SUMMARIZE({WEB}, Satislar[Kanal], "x", SUM(Satislar[Tutar])), [x])',
+        'ozet_topn': 'CALCULATE(COUNTROWS(Urunler), SUMMARIZE(TOPN(1, Satislar, Satislar[Tutar]), Urunler[UrunNo]))',
+        # aynı ölçüde iki ayrı birleşim filtresi: önbellek ikisini karıştırmaz (kesit-4-09)
+        'iki_birlesim': '10000 * CALCULATE(COUNTROWS(Satislar), TREATAS({("Elektronik","Web"),("Kitap","Mobil")}, Urunler[Kategori], Satislar[Kanal])) + CALCULATE(COUNTROWS(Satislar), TREATAS({("Elektronik","Mobil"),("Kitap","Web")}, Urunler[Kategori], Satislar[Kanal]))',
+        # ALLEXCEPT koruduğu sütunların birlikte süzme bağını koparmaz (kesit-4-09)
+        'allexcept_bag': f'CALCULATE(CALCULATE(SUM(Hedefler[Hedef]), ALLEXCEPT(Satislar, Kategoriler[Kategori], Tarih[Tarih])), {WEB})',
+        # Urunler[Kategori] korunur ama Kategoriler'in filtresi kalkar: Hedefler'e yalnız gün ulaşır
+        'allexcept_gun': f'CALCULATE(CALCULATE(SUM(Hedefler[Hedef]), ALLEXCEPT(Satislar, Urunler[Kategori], Tarih[Tarih])), {WEB})',
         'hedef_hepsi': 'SUM(Hedefler[Hedef])',
         # değişmemesi gerekenler
         'urun_hepsi': 'COUNTROWS(Urunler)',
@@ -106,6 +121,17 @@ def main():
         'capraz_kat_ay': round(float(kat_ay[kat_ay > 10000].sum()), 2),
         'capraz_sehir_ay': int(seh_ay[seh_ay >= 5].sum()),
         'ozet_urun_gun': 1,
+        'ozet_web_urun': int(web.UrunNo.nunique()),  # 37 (sütun adıyla aranınca 40)
+        'ozet_web_hedef': int(H.Tarih.isin(web.Tarih).sum()),  # 70 (252)
+        'ozet_tek_stok': int(U[U.UrunNo == 27].Stok.sum()),  # 9 (311)
+        'ozet_web_kategori_yil': len(set(zip(web.UrunNo.map(kat), web.Tarih.map(yil)))),
+        'ozet_web_topla': float(web.Tutar.sum()),
+        'ozet_web_enbuyuk': float(web.groupby(web.UrunNo.map(kat)).Tutar.sum().max()),
+        'ozet_web_kendi': float(web.Tutar.sum()),  # 510.773 (süzgeçsiz genel toplam çıkıyordu)
+        'ozet_topn': int(S[S.Tutar == S.Tutar.max()].UrunNo.nunique()),
+        'iki_birlesim': 10000 * int((((ka.k == 'Elektronik') & (ka.Kanal == 'Web')) | ((ka.k == 'Kitap') & (ka.Kanal == 'Mobil'))).sum()) + int((((ka.k == 'Elektronik') & (ka.Kanal == 'Mobil')) | ((ka.k == 'Kitap') & (ka.Kanal == 'Web'))).sum()),  # 2.840.267
+        'allexcept_bag': float(hed(web).Hedef.sum()),  # 134.700
+        'allexcept_gun': float(H[H.Tarih.isin(web.Tarih)].Hedef.sum()),  # 519.200
         'hedef_hepsi': float(H.Hedef.sum()),
         'urun_hepsi': len(U),
         'satir': len(S),
