@@ -1652,6 +1652,9 @@ main p code, main li code, main td code{overflow-wrap:anywhere}
 @media (max-width:560px){
   :is(.msblock,#onkosul,.moddet) .litem{grid-template-columns:28px minmax(0,1fr)}
   :is(.msblock,#onkosul,.moddet) .litem[data-lesson]>.row{grid-column:2; flex-wrap:wrap}
+  /* Aranan ya da süzülen ders listesi bölüm başlığı olmadan gelir; rozet sütunu ders adına 80 px bırakıyordu */
+  .lessons .litem[data-lesson]:has(>.row){grid-template-columns:28px minmax(0,1fr)}
+  .lessons .litem[data-lesson]>.row{grid-column:2; flex-wrap:wrap}
 }
 
 /* Pratik listesi telefonda: rozetler başlığın altına iner, başlık sütunu daralmaz */
