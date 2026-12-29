@@ -29,10 +29,10 @@
     "553 referans çözüm (newdata)"
   ],
   "files": {
-    "index.html": "9293e76ac374525d4b13032bb6257551e2e94647bb16e3c79d23569e841989f3",
+    "index.html": "0bbf2840d96ea0e1ca0ffde2629eaab86c20fdbbf639ba38d435010e0069b3ef",
     "kesit.js": "e262cd23f437351e0ee9638a1708e56f91ddb907642c468e4ee4f8672428df43",
     "config.js": "52eec5e4a5b9bd6ef42b41f004d985ada5a70b9e4761858da57f76e1228b0ddf",
-    "sw.js": "5f67a3bbb4b570f79c0b9cd627f6c15bf846d0a17719f7ad8c5b4a1ec7542695",
+    "sw.js": "e719d3a6fc2552b5d72b1c79285196202cdf0e7ebee02984f318cf56d3c5b674",
     "veri/wms-sevkiyat/sevkiyat.csv": "01e1d34773073f013b630a031abb992d5b8b2387e79a77c14caad4733020444a",
     "veri/wms-sevkiyat/BRIF-UAT.md": "6c20ca28f337328b0f2db26ef4b261bd895f9ab16d9926f17dfcc07876d14664",
     "ders/dp600/index.html": "155368d4f4e44b44d4ca9ed972798710ca32b73704c2890ca248a5f52a77a064",
