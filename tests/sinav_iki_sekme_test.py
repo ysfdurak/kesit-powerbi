@@ -57,6 +57,17 @@ def main():
         baslat(b); cevapla(b, 0); c.click('[data-exback]'); c.wait_for_timeout(3500)
         bekle('sonuç ekranından dönen sekme yeni sınavı silmez', b.evaluate(DURUM), [ad, 0, 1])
         baslat(c); bekle('süren sınavın üstüne yenisi yazılmaz', [c.locator('.exgrid .ans').count(), c.evaluate(DURUM)], [1, [ad, 0, 1]])
+        # Depo doluyken yazılamayan cevap, öbür sekme yazınca ekrandan gitmez; yer açılınca kayda geçer
+        b.close(run_before_unload=False); c.close(run_before_unload=False); ctx = t.new_context(service_workers='block'); ctx.set_default_timeout(60000)
+        DOLU = "() => { window.asil = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { if (k === 'pbipatika.exam') throw new Error('QuotaExceededError'); return asil.call(this, k, v); }; }"
+        a = sekme(); baslat(a); cevapla(a, 0); a.wait_for_timeout(300); b = sekme(); b.wait_for_selector('.exgrid')
+        a.evaluate(DOLU); cevapla(a, 1); cevapla(a, 2); a.wait_for_timeout(300)
+        cevapla(b, 5); a.wait_for_timeout(1500)
+        bekle('depo doluyken verilen cevap ekranda kalır, öbür sekmeninki eklenir', a.locator('.exgrid .ans').count(), 4)
+        a.evaluate("() => { Storage.prototype.setItem = asil; }"); a.wait_for_timeout(4000)
+        bekle('yer açılınca hepsi kayda ve öbür sekmeye geçer', [b.evaluate(DURUM)[2], b.locator('.exgrid .ans').count()], [4, 4])
+        a.evaluate(DOLU); cevapla(a, 3); a.wait_for_timeout(300); b.click('[data-exfin="ask"]'); b.click('[data-exfin="yes"]'); a.wait_for_timeout(1500)
+        bekle('sınav öbür sekmede bitince kaydedilemeyen cevap söylenir', 'kaydedilemedi' in a.evaluate("document.getElementById('live').textContent"), True)
         t.close()
     srv.shutdown()
     if hata: sorun.append('sayfa hatası: ' + hata[0][:200])

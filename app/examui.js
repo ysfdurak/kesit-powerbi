@@ -291,13 +291,21 @@ const EXKEY = 'pbipatika.exam';
 let EXSON = null;
 const exMetin = () => JSON.stringify(Object.assign({}, EX, { def: null, end: isFinite(EX.end) ? EX.end : null }));
 function exCoz(raw) { const o = JSON.parse(raw); const def = EXMAP[o.id] || (String(o.id).startsWith('mad:') ? skillExam(o.id.slice(4)) : null); if (!def || o.done) return null; o.def = def; if (o.end == null) o.end = Infinity; return o.end < Date.now() - 6 * 3600e3 ? null : o; }
+/** Depo doluyken yazılamayan cevaplar öbür sekmenin kaydına katılır: bu sekmenin son yazdığından (EXSON) sonra burada değişen soru buradan alınır. */
+function exKat(o) {
+  let t = null; try { t = EXSON && JSON.parse(EXSON); } catch (e) {}
+  for (const k of ['ans', 'flag', 'checked', 'ok', 'tries']) if (Array.isArray(EX[k])) EX[k].forEach((x, i) => { if (JSON.stringify(x) !== JSON.stringify(t ? t[k][i] : o[k][i])) o[k][i] = x; });
+}
 /** Süren sınavı öbür sekmenin kaydına eşitler; bu sekmedeki sınav değiştiyse true döner. */
 function exEsitle() {
   if (!EX || EX.done) return false;
   let raw, o = null; try { raw = localStorage.getItem(EXKEY); } catch (e) { return false; }
   if (raw === EXSON) return false;
   try { o = raw && exCoz(raw); } catch (e) { return false; }
-  EXSON = raw; EX = o; if (!o) C.toast('Sınav öbür sekmede bitti.');
+  const eksik = exMetin() !== EXSON; // bu sekmenin yazılamamış değişikliği var (depo dolu)
+  if (eksik && o && o.id === EX.id && o.start === EX.start) exKat(o);
+  else if (eksik || !o) C.toast((o ? 'Öbür sekmede başka bir sınav sürüyor; o açıldı.' : 'Sınav öbür sekmede bitti.') + (eksik ? ' Tarayıcı deposu dolu olduğu için bu sekmedeki son cevaplar kaydedilemedi.' : ''));
+  EXSON = raw; EX = o;
   if (C.state().view === 'sinav') C.render();
   return true;
 }
