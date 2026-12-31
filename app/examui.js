@@ -97,6 +97,7 @@ function pickCert(e) {
 function start(id) {
   const e = EXMAP[id] || (id.startsWith('mad:') ? skillExam(id.slice(4)) : null); if (!e) return;
   if (e.kind !== 'code' && !e.qs.length) { C.toast('Bu madde için henüz soru yok'); return; }
+  if (!EX || EX.done) { restoreEx(); if (EX && !EX.done) { C.go('sinav'); return; } } // öbür sekmede süren sınavın üstüne yenisi yazılmaz
   /* Ders soruları karışan sınavda önce ders gövdeleri iner; soru havuzu boş metinle kurulmaz */
   const eksik = e.kind !== 'code' && (e.fam === 'seviye' || EXMAP[id] && isPrac(e)) ? C.govdesiz(C.LESSONS) : [];
   if (eksik.length) { C.toast('Sorular yükleniyor…'); C.govdeYukle(eksik).then(() => start(id), () => C.toast('Sorular yüklenemedi; bağlantını kontrol edip yeniden dene.')); return; }
@@ -110,7 +111,7 @@ function start(id) {
     items.forEach(it => Object.assign(it, prep(it.x)));
     EX = { id, def: e, kind: 'mc', qs: items, ans: items.map(it => emptyAns(it.x)), flag: items.map(() => false), checked: items.map(() => false), cur: 0, start: now, end: e.min ? now + e.min * 60000 : Infinity, done: false, cs, secList: secs, sec: 0, tab: 0 };
   }
-  C.go('sinav'); window.scrollTo(0, 0);
+  persistEx(); C.go('sinav'); window.scrollTo(0, 0);
 }
 const left = () => EX ? Math.max(0, Math.round((EX.end - Date.now()) / 1000)) : 0;
 const secOf = i => EX.secList.findIndex(s => i >= s.a && i <= s.b);
@@ -132,7 +133,7 @@ function points(x, a) {
 }
 const answered = (x, a) => x.type === 'click' ? a.pick !== null : x.type === 'mc' || x.type === 'serq' ? a !== null : x.type === 'yesno' || x.type === 'hot' ? a.every(v => v !== null) : a.length > 0;
 function finish() {
-  if (!EX || EX.done) return; const e = EX.def;
+  exEsitle(); if (!EX || EX.done) return; const e = EX.def;
   if (EX.kind === 'code') { const ok = EX.ok.filter(Boolean).length; EX.score = Math.round(ok / EX.tasks.length * 100); EX.okN = ok; Object.keys(P.drafts).forEach(k => { if (k.startsWith('ex:' + EX.run)) delete P.drafts[k]; }); C.addXP(ok * 15); }
   else {
     EX.pts = EX.qs.map((it, i) => points(it.x, EX.ans[i])); const sum = EX.pts.reduce((a, b) => a + b, 0);
@@ -285,11 +286,38 @@ function codeResult() {
 }
 /* Yarım kalan sınavı koru: sayfa yenilense de kapanıp açılsa da kaldığı yerden devam eder (süre işlemeye devam eder) */
 const EXKEY = 'pbipatika.exam';
-function persistEx() { try { if (!EX || EX.done) { localStorage.removeItem(EXKEY); return; } const o = Object.assign({}, EX, { def: null, end: isFinite(EX.end) ? EX.end : null }); localStorage.setItem(EXKEY, JSON.stringify(o)); } catch (e) {} }
-function restoreEx() { try { const raw = localStorage.getItem(EXKEY); if (!raw || EX) return; const o = JSON.parse(raw); const def = EXMAP[o.id] || (String(o.id).startsWith('mad:') ? skillExam(o.id.slice(4)) : null); if (!def || o.done) { localStorage.removeItem(EXKEY); return; } o.def = def; if (o.end == null) o.end = Infinity; if (o.end < Date.now() - 6 * 3600e3) { localStorage.removeItem(EXKEY); return; } EX = o; setTimeout(() => C.toast('Yarım kalan sınavın geri yüklendi: ' + def.name), 400); } catch (e) { try { localStorage.removeItem(EXKEY); } catch (x) {} } }
+/* İki sekme (1 Ocak 2027): iki sekme de 3 saniyede bir kendi hâlini yazıyor, öbüründe işaretlenen cevaplar siliniyordu. EXSON: bu sekmenin en son
+   yazdığı ya da okuduğu kayıt. Sekme yalnız kendisi değiştiyse yazar; kayıt o zamandan beri değiştiyse önce onu alır (exEsitle). */
+let EXSON = null;
+const exMetin = () => JSON.stringify(Object.assign({}, EX, { def: null, end: isFinite(EX.end) ? EX.end : null }));
+function exCoz(raw) { const o = JSON.parse(raw); const def = EXMAP[o.id] || (String(o.id).startsWith('mad:') ? skillExam(o.id.slice(4)) : null); if (!def || o.done) return null; o.def = def; if (o.end == null) o.end = Infinity; return o.end < Date.now() - 6 * 3600e3 ? null : o; }
+/** Süren sınavı öbür sekmenin kaydına eşitler; bu sekmedeki sınav değiştiyse true döner. */
+function exEsitle() {
+  if (!EX || EX.done) return false;
+  let raw, o = null; try { raw = localStorage.getItem(EXKEY); } catch (e) { return false; }
+  if (raw === EXSON) return false;
+  try { o = raw && exCoz(raw); } catch (e) { return false; }
+  EXSON = raw; EX = o; if (!o) C.toast('Sınav öbür sekmede bitti.');
+  if (C.state().view === 'sinav') C.render();
+  return true;
+}
+function persistEx() {
+  try {
+    if (!EX) return;
+    if (EX.done) { const raw = localStorage.getItem(EXKEY), o = raw && JSON.parse(raw); if (o && o.id === EX.id && o.start === EX.start) localStorage.removeItem(EXKEY); EXSON = null; return; } // öbür sekmede başlayan başka sınav silinmez
+    if (exEsitle()) return;
+    const m = exMetin(); if (m !== EXSON) { localStorage.setItem(EXKEY, m); EXSON = m; }
+  } catch (e) {}
+}
+function restoreEx() { try { const raw = localStorage.getItem(EXKEY); if (!raw || (EX && !EX.done)) return; const o = exCoz(raw); if (!o) { localStorage.removeItem(EXKEY); return; } EX = o; EXSON = raw; setTimeout(() => C.toast('Yarım kalan sınavın geri yüklendi: ' + o.def.name), 400); } catch (e) { try { localStorage.removeItem(EXKEY); } catch (x) {} } }
 restoreEx();
 setInterval(() => { if (EX && !EX.done) persistEx(); }, 3000);
 window.addEventListener('pagehide', persistEx);
+window.addEventListener('storage', ev => { if (ev.key === EXKEY || ev.key === null) exEsitle(); });
+window.addEventListener('pageshow', ev => { if (ev.persisted) exEsitle(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) persistEx(); else exEsitle(); });
+/* Cevap hemen yazılır: 3 saniyelik ara, öbür sekmeye geçen kişiye eski hâli gösterirdi */
+for (const tur of ['click', 'change']) document.addEventListener(tur, () => { if (EX && !EX.done) setTimeout(persistEx, 0); });
 window.addEventListener('beforeunload', ev => { if (EX && !EX.done && EX.kind) { persistEx(); ev.preventDefault(); ev.returnValue = ''; } });
 C.view('sinav', { render: viewSinav, mount: () => { if (EX && !EX.done) { runClock(); if (EX.kind === 'code') C.exMount(); } }, hash: 'sinavlar' });
 
@@ -306,7 +334,7 @@ function goQ(i) {
   if (EX.secList[sc].type === 'series' && i < EX.cur) return;
   EX.cur = i; C.render(); window.scrollTo(0, 0);
 }
-document.addEventListener('change', ev => { const s = ev.target.closest('[data-exh]'); if (!s || !EX || EX.done) return; if (isPrac(EX.def) && EX.checked[EX.cur]) return; EX.ans[EX.cur][+s.dataset.exh] = s.value === '' ? null : +s.value; markGrid(); });
+document.addEventListener('change', ev => { const s = ev.target.closest('[data-exh]'); if (!s || !EX || EX.done || exEsitle()) return; if (isPrac(EX.def) && EX.checked[EX.cur]) return; EX.ans[EX.cur][+s.dataset.exh] = s.value === '' ? null : +s.value; markGrid(); });
 document.addEventListener('input', ev => { if (ev.target.id !== 'termQ') return; TERMQ = ev.target.value; const T = window.PBI_EN_TERMS || []; const q = trFold(TERMQ); $('#termRows').innerHTML = termRows(T.filter(t => !q || trFold(t[0] + ' ' + t[1]).includes(q))); });
 document.addEventListener('click', ev => {
   const t = ev.target.closest('[data-exct],[data-excb],[data-exstart],[data-exq],[data-exa],[data-exm],[data-exy],[data-exo],[data-exor],[data-extab],[data-exsec],[data-exs],[data-excheck],[data-exflag],[data-exfin],[data-exback],[data-covx],[data-term],[data-jump]'); if (!t) return;
@@ -315,8 +343,8 @@ document.addEventListener('click', ev => {
   if (d.covx) { COVX = d.covx; C.render(); const el = document.getElementById('kapsam'); if (el) el.scrollIntoView(); return; }
   if (d.term) { const n = (window.PBI_EN_TERMS || []).length || 1; if (d.term === 'open') TERMOPEN = true; else { TERMOPEN = false; TERMI = d.term === 'next' ? TERMI + 1 : d.term === 'prev' ? TERMI + n - 1 : Math.floor(Math.random() * n); } const y = window.scrollY; C.render(); window.scrollTo(0, y); return; }
   if (d.exstart) { start(d.exstart); return; }
-  if (d.exback) { EX = null; persistEx(); C.render(); return; }
-  if (!EX) return;
+  if (d.exback) { EX = null; C.render(); return; }
+  if (exEsitle() || !EX) return;
   if (d.exq !== undefined) { goQ(+d.exq); return; }
   if (d.exsec) { if (d.exsec !== 'no') { const si = +d.exsec; EX.sec = si; EX.cur = EX.secList[si].a; EX.tab = 0; C.render(); window.scrollTo(0, 0); } else $('#exAsk').innerHTML = ''; return; }
   if (EX.done) return;
