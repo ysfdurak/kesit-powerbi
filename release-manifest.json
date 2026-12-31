@@ -86,7 +86,7 @@
     "app/build/gh/static/tests/vaka-depo.cjs": "70b57822b845fc2b8583f3c5dd7213b1f1b1eeaaad33590e34a6ed6d309838c1",
     "tests/vaka-depo-kaynak.cjs": "8d23e50973e4ae4ff5d10963881d484dab225e6679e94d7378ab0130ac30f02f",
     "app/c30.js": "9174da14ec93c360f6285d72e3489cce8e99c5453ccca2039c43a7cfe0fbf5e4",
-    "app/ortak-gezinme.js": "0f51430964d2d4c3db9a02a06dc3404f5f255e8bf95490d99d79e2fa0b10b78b"
+    "app/ortak-gezinme.js": "6985402468b906fdcdca37b4008538c72375c927828f350bab706553f9ef4d25"
   },
   "patches": [
     {
