@@ -2,6 +2,8 @@
    Arama motorları ve JavaScript'siz okuyucu için dersin okuma sürümü; alıştırmalar uygulamada çözülür.
    Biçim, main dalındaki elle üretilmiş ilk sürümle aynıdır (ders/statik.css main'de durur). */
 const fs = require('fs'), path = require('path');
+// Liste sayfasının girişi (konu arama, üç kısa giriş) ortak şablondan: ysfdurak.com/sablonlar/ders-listesi
+require('./ders-listesi.js');
 global.window = global; global.document = { addEventListener() {}, querySelector() { return null; } };
 const APP = path.join(__dirname, '..');
 const files = fs.readFileSync(path.join(__dirname, 'build.sh'), 'utf8').match(/for f in ([^;]+);/)[1].trim().split(/\s+/);
@@ -52,7 +54,8 @@ function dizin() {
     + '<body class="st"><a class="st-skip" href="#icerik">Ana içeriğe geç</a><header class="st-h"><a class="st-b" href="../">Kesit Power BI</a></header><main id="icerik" class="st-m"><h1>Power BI dersleri</h1><p class="st-l">' + n + ' ücretsiz Türkçe ders. Metni burada oku, alıştırmaları uygulamada çöz.</p><div class="st-c"><a class="st-p" href="../">Uygulamayı aç</a></div><div class="st-d">' + h + '</div></main><footer class="st-f"><a href="/">Kesit ana sayfası</a> · <a href="https://ysfdurak.com/tr/gizlilik/">Anonim kullanım ölçümü</a></footer></body></html>';
 }
 ORDER.forEach((id, i) => { const d = path.join(OUT, 'ders', id); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, 'index.html'), sayfa(BY[id], i)); });
-fs.writeFileSync(path.join(OUT, 'ders', 'index.html'), dizin());
+fs.writeFileSync(path.join(OUT, 'ders', 'index.html'), globalThis.DERS_LISTESI.uygula(dizin(), 'kesit-powerbi'));
+fs.copyFileSync(path.join(__dirname, 'ders-listesi.js'), path.join(OUT, 'ders', 'ders-listesi.js'));
 // sitemap: var olan ders dışı adresleri koru, ders adreslerini yeniden yaz
 const sm = path.join(OUT, 'sitemap.xml');
 if (fs.existsSync(sm)) {
