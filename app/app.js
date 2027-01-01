@@ -35,6 +35,9 @@ function load() { try { return JSON.parse(KESIT_STORAGE.getItem(KEY)) || {}; } c
 const FRESH = () => ({ weak: {}, skillStat: {}, rv: {}, rvc: 0, reports: [], exams: {}, arena: null, theme: 'auto', welcomed: false, bkDone: 0, vd: {}, done: {}, ex: {}, xp: 0, days: {}, placement: null, drafts: {}, last: null, seen: {}, dashboardViews: {}, mine: [], studio: null, gclosed: {}, final: {}, labSeen: {}, trickSeen: {}, goal: null, cap: {}, ready: {}, cert: {}, name: '', navc: {}, ivr: {}, testDone: null, pilot: { tests: [], aktifDk: 0, dersBaslangic: {}, dersBitis: {} }, _v: 2, _ts: 0 });
 /* Kayıtlı ilerlemeyi şemaya göre temizle: bozuk ya da eski biçimli alanlar varsayılana döner, uygulama asla beyaz ekranda kalmaz */
 const kindOf = v => v === null ? 'null' : Array.isArray(v) ? 'array' : typeof v;
+/* Ölçülerim: bir ad bir kez. İki sekme hatası aynı adı iki kez yazmıştı; hesapta kullanılan (sondaki) formül kalır */
+const olcuAd = m => String(m.name).toLowerCase();
+function tekOlcu(a) { const o = new Map(); a.forEach(m => { if (m && typeof m.name === 'string' && typeof m.expr === 'string') o.set(olcuAd(m), m); }); return [...o.values()]; }
 function sanitize(o) {
   const base = FRESH(); if (!o || kindOf(o) !== 'object') return base;
   const out = {};
@@ -45,6 +48,7 @@ function sanitize(o) {
     else if (kb === kv) out[k] = v; else out[k] = b; });
   if (!isFinite(out.xp)) out.xp = 0; if (!isFinite(out.rvc)) out.rvc = 0;
   out.pilot = cleanPilot(out.pilot, out.testDone);
+  out.mine = tekOlcu(out.mine);
   return out;
 }
 /* Pilot özeti: sunucu yok, kişisel veri yok. tests en fazla 20 kayıt; ilk test hep kalır (ilk + son 19). Eski tek kayıtlı testDone ilk test sayılır */
@@ -76,8 +80,26 @@ function kayitMetni(o) { return JSON.stringify(o, (k, v) => { if (typeof v === '
 /* Yazma, "kaydedilemedi" uyarısı, yer dolunca önce taslakların bırakılması, kalıcı saklama ve yedek hatırlatması beş Kesit'in ortak
    parçasındadır (kesit-kayit.js, KGH-01). Burada kalan: alan listesi, bekletme süresi, kurtarma katmanı (KESIT_STORAGE), birleştirme. */
 const KAYIT = KESIT_KAYIT.kur({ uygulama: 'powerbi', anahtar: KEY, depo: KESIT_STORAGE, uyar: m => toast(m) });
-function yazKayit() { const s = KAYIT.yaz(() => kayitMetni(P), () => kayitMetni(Object.assign({}, P, { drafts: {} }))); STORE_OK = s.tamam; return s.tamam; }
-function save() { if (KESIT_STORAGE.isBlocked()) return; clearTimeout(saveT); saveT = setTimeout(() => { P._ts = Date.now(); writeOzet(); yazKayit(); try { window.dispatchEvent(new CustomEvent('pbi-saved')); } catch (e) {} }, 150); }
+/* Değişme zamanı (1 Ocak 2027): ölçü, taslak, tema, hedef ve DAX Playground kodu ne zaman değişti (P.damga; silinende eksi). İki sekmede yenisi
+   kazanır: eskiden silinen ölçü geri geliyor, düzeltilen ölçü eskisiyle birlikte iki kez listeleniyordu. Damgasız eski kayıt okunur. */
+const AYAR = ['theme', 'goal', 'studio'], damgaOku = p => p && kindOf(p.damga) === 'object' ? p.damga : {};
+function izAl(p) { const o = {}; (Array.isArray(p.mine) ? p.mine : []).forEach(m => { if (m && typeof m.name === 'string') o['m:' + olcuAd(m)] = JSON.stringify(m); }); Object.keys(p.drafts || {}).forEach(k => { o['d:' + k] = p.drafts[k]; }); AYAR.forEach(k => { if (p[k] != null) o['a:' + k] = JSON.stringify(p[k]); }); return o; }
+let IZ = izAl(P);
+function damgala() { const y = izAl(P), z = P.damga = Object.assign({}, damgaOku(P)); new Set(Object.keys(IZ).concat(Object.keys(y))).forEach(k => { if (y[k] !== IZ[k]) z[k] = (k in y ? 1 : -1) * Math.max(Date.now(), Math.abs(+z[k] || 0) + 1); }); IZ = y; }
+/* n: birleşmiş kayıt. Öbür sekmede (o) daha yeni değişen alan ondan gelir; burada silinmiş olan geri gelmez. Kayda sığmadığı için
+   yazılmamış metinde bu sekmedeki kalır. */
+function yeniOlan(n, o) {
+  const a = damgaOku(P), b = damgaOku(o), y = izAl(o), z = Object.assign({}, a), olcu = new Map(tekOlcu(n.mine || []).map(m => [olcuAd(m), m]));
+  const kaldir = (t, ad) => { if (t === 'm') olcu.delete(ad); else if (t === 'd') delete n.drafts[ad]; };
+  new Set(Object.keys(a).concat(Object.keys(b))).forEach(k => { const t = k[0], ad = k.slice(2);
+    if (!(Math.abs(+b[k] || 0) > Math.abs(+a[k] || 0))) { if (a[k] < 0) kaldir(t, ad); return; }
+    if (k in y) { if (t === 'm') olcu.set(ad, JSON.parse(y[k])); else if (t === 'd') n.drafts[ad] = y[k]; else if (AYAR.includes(ad)) n[ad] = o[ad]; else return; }
+    else if (b[k] < 0) kaldir(t, ad); else return;
+    z[k] = b[k]; });
+  n.mine = [...olcu.values()]; n.damga = z; return n;
+}
+function yazKayit() { damgala(); const s = KAYIT.yaz(() => kayitMetni(P), () => kayitMetni(Object.assign({}, P, { drafts: {} }))); STORE_OK = s.tamam; return s.tamam; }
+function save() { if (KESIT_STORAGE.isBlocked()) return; damgala(); clearTimeout(saveT); saveT = setTimeout(() => { P._ts = Date.now(); writeOzet(); yazKayit(); try { window.dispatchEvent(new CustomEvent('pbi-saved')); } catch (e) {} }, 150); }
 function flushSave() { if (KESIT_STORAGE.isBlocked()) return; clearTimeout(saveT); P._ts = Date.now(); writeOzet(); yazKayit(); }
 /* Aktif süre: sayfa görünür ve son 60 saniyede etkileşim varken dakika sayılır */
 let actAt = Date.now(), actSn = 0;
@@ -91,9 +113,10 @@ window.addEventListener('pagehide', flushSave); document.addEventListener('visib
 KAYIT.dinle(o => {
   if (KESIT_STORAGE.isBlocked() || !window.PBI_SYNC) return;
   const sifir = (+o.sifirlandi || 0) > (+P.sifirlandi || 0);
-  const n = sanitize(sifir ? o : window.PBI_SYNC.merge(P, o)); if (!sifir && (+o.sifirlandi || 0) > 0) n.sifirlandi = Math.max(+P.sifirlandi || 0, +o.sifirlandi);
-  Object.keys(P).forEach(k => { delete P[k]; }); Object.assign(P, n); writeOzet();
-  if (sifir) render(); else try { renderStats(); } catch (x) { /* yan çubuk yoksa geç */ }
+  damgala(); const n = sanitize(sifir ? o : yeniOlan(window.PBI_SYNC.merge(P, o), o)); if (!sifir && (+o.sifirlandi || 0) > 0) n.sifirlandi = Math.max(+P.sifirlandi || 0, +o.sifirlandi);
+  Object.keys(P).forEach(k => { delete P[k]; }); Object.assign(P, n); IZ = izAl(P); writeOzet(); window.dispatchEvent(new CustomEvent('pbi-sekme'));
+  /* Ölçü listesindeki Sil ve Düzenle sıra numarasıyla çalışır: liste değiştiyse yeniden çizilir */
+  if (sifir) render(); else try { const l = $('#sideList'); if (l && ST.side !== 'fields') l.innerHTML = sideList(); renderStats(); } catch (x) { /* yan çubuk yoksa geç */ }
 });
 /* Dışarıdan gelen ilerlemeyi (dosya ya da bulut) yerine koy; yazılamadıysa false döner (KPB-01: "birleştirildi" deyip kaydetmiyordu) */
 function replaceProgress(o) { const n = sanitize(o); Object.keys(P).forEach(k => { delete P[k]; }); Object.assign(P, n); writeOzet(); yazKayit(); render(); return STORE_OK; }
