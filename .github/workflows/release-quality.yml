@@ -51,6 +51,7 @@ jobs:
       - run: pip install playwright==1.* && python3 -m playwright install chromium
       - run: python3 tests/kayit_test.py . # önceki yayının dolu kaydı ve yedeği eksiksiz açılsın, dolu depo, iki sekme (24 Aralık 2026)
       - run: python3 tests/tarayici_on_test.py . # iki sekme, Sıfırla geri al, toplamsız alıştırmada gizli test (ön test 18 Aralık 2026)
+      - run: python3 tests/olcu_iki_sekme_test.py . # silinen ve düzeltilen ölçü, taslak, tema iki sekmede; yaz saatinde seri (1 Ocak 2027)
   ekran:
     # Ortak ekran testi (ysfdurak.com/sablonlar/ekran-testleri), karar 19 Aralık 2026
     runs-on: ubuntu-latest
