@@ -83,7 +83,9 @@ function flushSave() { if (KESIT_STORAGE.isBlocked()) return; clearTimeout(saveT
 let actAt = Date.now(), actSn = 0;
 ['pointerdown', 'pointermove', 'keydown', 'scroll', 'touchstart'].forEach(n => window.addEventListener(n, () => { actAt = Date.now(); }, { passive: true, capture: true }));
 setInterval(() => { if (document.visibilityState !== 'visible' || Date.now() - actAt > 60000) return; actSn += 15; if (actSn >= 60) { actSn -= 60; P.pilot.aktifDk++; save(); } }, 15000);
-document.addEventListener('pbi-lesson-done', ev => { const id = ev.detail && ev.detail.id; if (id && !P.pilot.dersBitis[id]) { P.pilot.dersBitis[id] = new Date().toISOString(); save(); } });
+/* Anonim ölçüm bağlayıcısı (olcum-ders.js) dinler: yalnız "çözdü" ve "şu dersi bitirdi"; DAX ve cevap gitmez. Kurum paketinde dinleyen yoktur. */
+function ilerlemeBildir(tur, ders) { try { window.dispatchEvent(new CustomEvent('kesit-ilerleme', { detail: { tur, ders } })); } catch (e) { /* ölçüm uygulamayı durdurmaz */ } }
+document.addEventListener('pbi-lesson-done', ev => { const id = ev.detail && ev.detail.id; if (id) ilerlemeBildir('ders', id); if (id && !P.pilot.dersBitis[id]) { P.pilot.dersBitis[id] = new Date().toISOString(); save(); } });
 window.addEventListener('pagehide', flushSave); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushSave(); });
 /* Aynı tarayıcıda iki sekme: öbür sekmenin kaydı bu sekmenin belleğine birleştirilir (PBI_SYNC.merge: hiçbir şey silinmez).
    Yoksa son yazan sekme (sekme gizlenirken flushSave de yazar) öbüründe çözülen alıştırmaları silerdi. Birleştirme kendi başına
@@ -689,7 +691,7 @@ const RV_GAPS = KESIT_TEKRAR.ARALIK;
 const addDaysYmd = n => KESIT_TEKRAR.ekle(today(), n);
 function trackRv(k) { P.rv = P.rv || {}; KESIT_TEKRAR.ilk(P.rv, k); }
 function solved(l, i, k, quiet) {
-  if (!P.ex[k]) { P.ex[k] = true; trackRv(k); addXP(l.ex[i].t === 'mc' ? 5 : 10); if (!quiet) toast('+' + (l.ex[i].t === 'mc' ? 5 : 10) + ' XP'); save(); }
+  if (!P.ex[k]) { P.ex[k] = true; ilerlemeBildir('alistirma'); trackRv(k); addXP(l.ex[i].t === 'mc' ? 5 : 10); if (!quiet) toast('+' + (l.ex[i].t === 'mc' ? 5 : 10) + ' XP'); save(); }
   const b = document.querySelector('.steps button[data-step="' + (i + 1) + '"]'); if (b) b.classList.add('done');
   if (checkLessonDone(l)) { const p = document.querySelector('.pager'); if (p) p.lastElementChild.outerHTML = nextBtn(l); const dg = document.querySelector('.ders-gecis'); if (dg) dg.outerHTML = dersGecis(l, true); }
 }
@@ -1071,5 +1073,5 @@ function start() {
   const onceden = () => setTimeout(() => { const l = P.last && LMAP[P.last] ? LMAP[P.last] : LESSONS[0], n = nextLesson(goalPath()); govdeYukle(govdesiz([l, n])).catch(() => {}); }, 1500);
   if (document.readyState === 'complete') onceden(); else window.addEventListener('load', onceden);
 }
-window.PBI_CORE = { KAYIT, navflat: NAVFLAT, navsub: NAVSUB, govdesiz, govdeYukle, copyText, mergePilot, pilotSummary, hasProgress, startedIn, tipsTabs, nextOpen: firstOpen, isSkipped, skippedLv, goalPath, SITE, REPO_URL, sureDk, dkAralik, saatAralik, setStep, views: VIEWS, daxErrHTML, sanitize, replaceProgress, KEY, storeOk: () => STORE_OK, lessonRow, PMAP, PATHS, noteWrong, trackRv, RV_GAPS, addDaysYmd, solvedLesson: solved, nextBtn, FRESH, exView, exMount, curX, optOrder, hintsOf, exKey, streak, today, ymd, renderStats, lessonState, pct, myLevel, X, V, MODEL, $, esc, hl, enhance, go, render, view, P, save, toast, addXP, measureSet, fmtOf, guessFmt, LIB, LIBMAP, LEVELS, LVI, lvBadge, lvName, LESSONS, LMAP, ic, head, guide, spanW, mainW, bindMarks, openInStudio, daxBlock, daxDeps, resultTable, parseCol, fmtVal, start, state: () => S };
+window.PBI_CORE = { KAYIT, ilerlemeBildir, navflat: NAVFLAT, navsub: NAVSUB, govdesiz, govdeYukle, copyText, mergePilot, pilotSummary, hasProgress, startedIn, tipsTabs, nextOpen: firstOpen, isSkipped, skippedLv, goalPath, SITE, REPO_URL, sureDk, dkAralik, saatAralik, setStep, views: VIEWS, daxErrHTML, sanitize, replaceProgress, KEY, storeOk: () => STORE_OK, lessonRow, PMAP, PATHS, noteWrong, trackRv, RV_GAPS, addDaysYmd, solvedLesson: solved, nextBtn, FRESH, exView, exMount, curX, optOrder, hintsOf, exKey, streak, today, ymd, renderStats, lessonState, pct, myLevel, X, V, MODEL, $, esc, hl, enhance, go, render, view, P, save, toast, addXP, measureSet, fmtOf, guessFmt, LIB, LIBMAP, LEVELS, LVI, lvBadge, lvName, LESSONS, LMAP, ic, head, guide, spanW, mainW, bindMarks, openInStudio, daxBlock, daxDeps, resultTable, parseCol, fmtVal, start, state: () => S };
 })();

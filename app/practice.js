@@ -46,7 +46,7 @@ function viewPratikSoru(id) {
   const p = PRMAP[id]; if (!p) return viewPratik();
   const ls = prList(); const i = ls.indexOf(p); const prev = i > 0 ? ls[i - 1] : null; const next = i >= 0 && i < ls.length - 1 ? ls[i + 1] : PR.find(x => x._i > p._i && !prDone(x));
   let h = '<div class="wrap" style="gap:18px"><div class="lhead"><div class="crumbs"><button data-go="pratik">Pratik</button><span>/</span>' + C.lvBadge(p.L) + '<span>' + esc(PRT[p.tp] || '') + '</span></div><div class="row" style="justify-content:space-between;align-items:end"><h1 style="font-size:clamp(1.4rem,3vw,1.9rem)">' + esc(p.name || plain(p.q).split('.')[0]) + '</h1><span class="chip' + (p.t === 'pq' ? ' pqc' : ' dx') + '">' + TYPEN[p.t] + '</span></div></div>';
-  h += C.exView(p, prKey(p), q => { const k = prKey(p); if (!P.ex[k]) { P.ex[k] = true; C.trackRv(k); C.addXP(p.L === 'ileri' ? 15 : 10); if (!q) C.toast('+' + (p.L === 'ileri' ? 15 : 10) + ' XP'); C.save(); } });
+  h += C.exView(p, prKey(p), q => { const k = prKey(p); if (!P.ex[k]) { P.ex[k] = true; C.ilerlemeBildir('alistirma'); C.trackRv(k); C.addXP(p.L === 'ileri' ? 15 : 10); if (!q) C.toast('+' + (p.L === 'ileri' ? 15 : 10) + ' XP'); C.save(); } });
   h += '<div class="pager"><span>' + (prev ? '<button class="btn" data-prgo="' + prev.id + '">Önceki</button>' : '') + '</span><span class="row" style="gap:8px">' + reportBtn('Pratik görevi ' + p.id) + '<button class="btn ghost" data-go="pratik">Listeye dön</button>' + (next ? '<button class="btn pri" data-prgo="' + next.id + '">Sonraki görev</button>' : '') + '</span></div>';
   return h + '</div>';
 }
