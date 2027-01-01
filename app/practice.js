@@ -11,7 +11,7 @@ P.rv = P.rv || {}; P.reports = P.reports || []; P.exams = P.exams || {};
 
 /* ---------- Tema (Otomatik / Açık / Koyu) ---------- */
 function applyTheme() { const t = P.theme || 'auto'; if (t === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', t); }
-applyTheme();
+applyTheme(); window.addEventListener('pbi-sekme', applyTheme); /* tema öbür sekmede değişti */
 
 /* ---------- Ortak: alıştırma anahtarından alıştırmayı bul ---------- */
 function exByKey(k) {
@@ -95,7 +95,7 @@ const BADGES = [
   ['PQ', 'Veri temizlikçisi', '5 Power Query alıştırması çöz', s => s.pq >= 5], ['TK', 'Tekrarın gücü', '20 tekrar yap', s => s.rvc >= 20], ['P', 'Öğrenme yolu bitti', 'Bir öğrenme yolunu tamamla', s => s.paths >= 1],
   ['SN', 'Sınava hazır', 'Bir deneme sınavını geç', s => s.passed >= 1], ['AR', 'Arena çaylağı', 'Arena’da 100 puan topla', s => s.pts >= 100], ['ST', 'Kendini tanı', 'Seviye testini çöz', s => !!P.placement]
 ];
-function bestStreak() { const ds = Object.keys(P.days || {}).filter(k => P.days[k] > 0).sort(); let best = 0, cur = 0, prev = null; ds.forEach(k => { const d = new Date(k + 'T00:00:00'); if (prev && (d - prev) / 86400000 === 1) cur++; else cur = 1; best = Math.max(best, cur); prev = d; }); return best; }
+function bestStreak() { const ds = Object.keys(P.days || {}).filter(k => P.days[k] > 0).sort(); let best = 0, cur = 0, prev = null; ds.forEach(k => { const d = new Date(k + 'T00:00:00'); if (prev && Math.round((d - prev) / 86400000) === 1) cur++; /* yaz saatine geçilen gün 23 saattir */  else cur = 1; best = Math.max(best, cur); prev = d; }); return best; }
 function stats() {
   const lv = {}; C.LEVELS.forEach(L => lv[L.id] = C.pct(C.LESSONS.filter(l => l.lvl === L.id).map(l => l.id)));
   const exK = Object.keys(P.ex).filter(k => !k.startsWith('rv:') && exByKey(k));
