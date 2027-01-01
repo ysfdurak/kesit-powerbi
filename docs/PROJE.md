@@ -275,6 +275,7 @@ Kasım turunun örneklem testi:
 
 | Tarih | Değişiklik |
 |---|---|
+| 2027-01-01 | Yarım sınav iki sekmede açıksa birinde verilen cevaplar siliniyordu; sekme artık yalnız kendi değişikliğini yazar, öbürünün kaydını önce alır (`tests/sinav_iki_sekme_test.py`) |
 | 2026-12-24 | Ortak kayıt ve tekrar parçası (KGH-01, KGH-05), yer dolunca önce taslakların bırakılması, 30 günlük yedek hatırlatması, iki sekmede tekrar kaybı düzeldi. **Ders:** kayıt kodunu değiştirmeden önce yayındaki sürümün kendi koduyla dolu bir kayıt üretildi (882 alıştırma) ve yeni sürümde alan alan karşılaştırıldı (`tests/kayit_test.py`) |
 | 2026-12-24 | Kalan bulgular: ders metinleri ayrı dosyalarda (§14.5), Ctrl+K araması ve menüde açık duran iki araç (KPB-04), İngilizce turdaki sayılar içerikten, rapor grafiklerinde kesilen eksen etiketi (24 raporun 11'i), `c29.js`'te "siz" kipi |
 | 2026-12-24 | Belge `docs/PROJE.md` oldu ve bugünkü koda göre güncellendi: sayılar, veri modeli dersi, filtre bağlamı turu, denetim kademeleri, değiştirme haritası, sorun giderme, zor sorular, sözlük. Aynı gün: ortak gezinme |
