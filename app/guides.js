@@ -144,7 +144,7 @@ function critBoard() {
 function ivCrit() {
   const n = Object.keys(CFOUND).length;
   let h = '<p class="muted" style="margin:0;max-width:80ch">Mülakatlarda sık gelen bir görev: “Bu rapora bak, neyi değiştirirdin?” Aşağıdaki sayfada bilerek yapılmış <b>8 tasarım ve doğruluk hatası</b> var. Şüphelendiğin alana tıkla; bulduğun her sorun açıklamasıyla listelenir.</p>';
-  h += '<div class="cr-wrap">' + critBoard() + '<div class="panel cr-found"><span class="eyebrow">Bulduğun sorunlar · ' + n + ' / 8</span>' + CRIT.filter(c => CFOUND[c[0]] || CSHOW).map(c => '<div class="cr-item"><b>' + (CRIT.indexOf(c) + 1) + '. ' + esc(c[1]) + '</b><p>' + fm(c[2]) + '</p><p><b>Düzeltme:</b> ' + fm(c[3]) + '</p></div>').join('') + (n < 8 && !CSHOW ? '<button class="btn sm ghost" data-crall="1">Hepsini göster</button>' : '') + (n || CSHOW ? '<button class="btn sm ghost" data-crreset="1">Baştan başla</button>' : '') + '</div></div>';
+  h += '<div class="cr-wrap">' + critBoard() + '<div class="panel cr-found"><span class="eyebrow">Bulduğun sorunlar · ' + n + ' / 8</span>' + CRIT.filter(c => CFOUND[c[0]] || CSHOW).map(c => '<div class="cr-item"><b>' + (CRIT.indexOf(c) + 1) + '. ' + esc(c[1]) + '</b><p>' + fm(c[2]) + '</p><p><b>Düzeltme:</b> ' + fm(c[3]) + '</p></div>').join('') + (n < 8 && !CSHOW ? '<button class="btn sm ghost" data-crall="1">Hepsini göster</button>' : '') + (n || CSHOW ? '<button class="btn sm ghost" data-crreset="1">Sıfırla</button>' : '') + '</div></div>';
   return h;
 }
 function viewIV() {
